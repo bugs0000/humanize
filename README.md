@@ -20,7 +20,7 @@ Several humanizer skills follow the same Wikipedia guide. humanize adds four thi
 - Tests that every fact, number and name in a rewrite survives, and that no number appears unless you gave it.
 - A dependency-free Python checker the agent runs on its own draft before handing it back.
 
-Project page: [nudarofficial.github.io/humanize](https://nudarofficial.github.io/humanize/) · Also on [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs)
+Project page: [nudarofficial.github.io/humanize](https://nudarofficial.github.io/humanize/) · Also on [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) and [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize)
 
 ## Contents
 
