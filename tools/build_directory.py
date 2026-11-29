@@ -29,6 +29,17 @@ def absolute(m):
 readme = (root / 'README.md').read_text(encoding='utf-8')
 readme = re.sub(r'(!?\[[^\]]*\])\(([^)\s]+)\)', absolute, readme)
 readme = re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{RAW}{m.group(1).lstrip("./")}"', readme)
+# The directory flags commands that download and run a package, and asks for a link to the
+# tool's own instructions instead, so this edition points to them.
+readme = readme.replace(
+    'With the open skills CLI:\n\n```bash\nnpx skills add nudarofficial/humanize\n```',
+    'Use the open skills CLI and add `nudarofficial/humanize`; see its install guide at https://skills.sh/docs/cli.')
+readme = readme.replace(
+    'pip install skills-ref && agentskills validate skills/humanize\n',
+    '')
+readme = readme.replace(
+    'python3 -m unittest discover -s tests -v\n```',
+    'python3 -m unittest discover -s tests -v\n```\n\nValidate the skill with the [skills-ref](https://github.com/agentskills/agentskills) validator.')
 (out / 'README.md').write_text(readme, encoding='utf-8')
 
 skill_readme = out / 'skills' / 'humanize' / 'README.md'
