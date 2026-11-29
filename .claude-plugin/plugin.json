@@ -1,7 +1,7 @@
 {
   "name": "humanize",
   "version": "1.2.0",
-  "description": "Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts, based on Wikipedia's Signs of AI writing guide.",
+  "description": "Agent Skill that rewrites robotic, AI-generated text into natural human writing in English and Arabic without changing the facts, based on Wikipedia's Signs of AI writing guide.",
   "author": {
     "name": "nudarofficial",
     "url": "https://github.com/nudarofficial"
