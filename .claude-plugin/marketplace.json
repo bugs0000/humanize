@@ -1,0 +1,14 @@
+{
+  "name": "humanize",
+  "owner": {
+    "name": "nudarofficial",
+    "url": "https://github.com/nudarofficial"
+  },
+  "plugins": [
+    {
+      "name": "humanize",
+      "source": "./",
+      "description": "Rewrites robotic, AI-generated text into natural human writing in English and Arabic without changing the facts."
+    }
+  ]
+}
