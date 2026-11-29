@@ -1,4 +1,4 @@
-# humanize: AI text humanizer skill for Claude and other AI agents
+# humanize: free AI text humanizer skill for Claude, in English and Arabic
 
 ![humanize: an Agent Skill that turns robotic AI text into natural writing without changing the facts](assets/social-preview.png)
 
@@ -9,12 +9,22 @@
 
 humanize is an open-source Claude Agent Skill that rewrites robotic, AI-generated writing into natural human writing without changing the facts or the meaning. It follows Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide as it stood in November 2026, works in Claude Code, claude.ai and other agents that read `SKILL.md` files, and comes with a small Python checker that flags AI writing patterns in a draft.
 
-Use it to humanize AI text, clean up drafts that sound like ChatGPT, or check whether a piece of writing reads as AI-generated.
+Use it to humanize AI text, clean up drafts that sound like ChatGPT, or check whether a piece of writing reads as AI-generated. It also catches the stock phrases of Arabic chatbot output, such as "يلعب دورًا محوريًا" and "تجدر الإشارة إلى", which English-only humanizers miss.
+
+## What's different
+
+Several humanizer skills follow the same Wikipedia guide. humanize adds four things:
+
+- An Arabic pattern list and checker rules, for Modern Standard Arabic and Gulf social posts.
+- A review mode that quotes each suspect phrase, names the pattern and rates the signal, so you can fix a draft yourself.
+- Tests that every fact, number and name in a rewrite survives, and that no number appears unless you gave it.
+- A dependency-free Python checker the agent runs on its own draft before handing it back.
 
 Project page: [nudarofficial.github.io/humanize](https://nudarofficial.github.io/humanize/) · Also on [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs)
 
 ## Contents
 
+- [What's different](#whats-different)
 - [Example](#example)
 - [Features](#features)
 - [Install](#install)
@@ -123,9 +133,9 @@ To match your own voice, paste two or three paragraphs you wrote yourself and as
 
 English gets everything: the full pattern catalog, all three modes and every checker rule.
 
-Arabic and other languages get the language-independent rules: keeping facts, cutting inflated claims and vague attribution, and removing chatbot leftovers, placeholders, decorative formatting and emoji. The checker still catches em dashes, emoji, formatting, chatbot markup and placeholders (and understands Arabic punctuation), but its word lists are English only.
+Arabic gets its own pattern list ([references/patterns-ar.md](skills/humanize/references/patterns-ar.md)) and checker rules: inflated importance ("يلعب دورًا محوريًا", "علامة فارقة"), vague experts ("يرى الخبراء"), filler ("تجدر الإشارة إلى", "لا شك أن"), wrap-ups ("في الختام"), chatbot leftovers ("أتمنى أن يكون هذا مفيدًا") and hype words. The checker ignores diacritics and alef forms and allows a leading و or ف. This list is nudarofficial's editorial work; Wikipedia's guide covers English only.
 
-Wikipedia's guide describes English text, and this project doesn't invent equivalent word lists for other languages. The test suite includes Arabic rewrite and review cases.
+Other languages get the language-independent rules: keeping facts, cutting inflated claims and vague attribution, and removing chatbot leftovers, placeholders, decorative formatting and emoji. The test suite includes Arabic rewrite, review and checker cases.
 
 ## The pattern checker
 
@@ -163,7 +173,8 @@ humanize/
 │   ├── examples/
 │   │   └── examples.md       # finished rewrites and a review, English and Arabic
 │   ├── references/
-│   │   └── patterns.md       # full pattern catalog from Wikipedia's guide
+│   │   ├── patterns.md       # full pattern catalog from Wikipedia's guide
+│   │   └── patterns-ar.md    # Arabic stock phrases (editorial list)
 │   └── scripts/
 │       └── check_patterns.py # pattern checker (Python 3, no dependencies)
 ├── tests/                    # unit tests, test cases and fixtures
@@ -203,7 +214,7 @@ That isn't the goal, and the project makes no such promise. Detectors have real 
 
 ### Does it work for Arabic?
 
-Partly. The fact-keeping and clarity rules apply in any language, and the checker catches language-neutral problems, but the AI vocabulary lists are English. See [Supported languages](#supported-languages).
+Yes. Since 1.2.0 it has an Arabic pattern list and checker rules for the stock phrases of Arabic chatbot output, on top of the language-independent rules. See [Supported languages](#supported-languages).
 
 ### Can I add my own rules?
 

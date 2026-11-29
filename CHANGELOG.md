@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (30 November 2026)
+
+- Arabic support: references/patterns-ar.md and checker rules for the stock phrases of Arabic chatbot output (inflated importance, vague experts, filler, wrap-ups, chatbot leftovers, contrast framing, hype words, connector stacking). Matching ignores diacritics and alef forms and allows a leading و or ف.
+- README: what's different from other humanizer skills.
 
 - humanize.zip is no longer kept in the repository; a workflow builds it and attaches it to each GitHub release.
 - A plugin icon, and a `directory` branch with a plugin-only edition for the Claude directory, built automatically from main.

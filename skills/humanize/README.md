@@ -11,6 +11,7 @@ What it does:
 Files:
 
 - SKILL.md: the workflow, output format and rules.
+- references/patterns-ar.md: Arabic stock phrases common in chatbot output (editorial list).
 - references/patterns.md: the full pattern catalog, adapted from Wikipedia's Signs of AI writing guide (November 2026).
 - examples/examples.md: finished rewrites and a review, in English and Arabic.
 - scripts/check_patterns.py: an optional checker that flags AI writing patterns in a draft. Python 3, no dependencies, no network access. Run: python3 scripts/check_patterns.py draft.txt

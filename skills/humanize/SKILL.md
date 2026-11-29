@@ -4,7 +4,7 @@ description: Use when asked to humanize AI text, make writing sound natural or l
 license: Instructions and references CC-BY-SA-4.0; scripts MIT. See LICENSE.
 metadata:
   author: nudarofficial
-  version: "1.1.1"
+  version: "1.2.0"
   repository: https://github.com/nudarofficial/humanize
 ---
 
@@ -16,6 +16,7 @@ Files in this skill:
 
 - references/patterns.md is the full pattern catalog. Read it when rewriting or reviewing anything longer than a short paragraph, or when you're unsure whether something counts.
 - scripts/check_patterns.py flags the surface patterns in a draft. It needs Python 3 and nothing else. It's optional, and some editions (such as the Claude directory one) leave it out; it's always at https://github.com/nudarofficial/humanize.
+- references/patterns-ar.md lists the Arabic stock phrases. Read it for Arabic text.
 - examples/examples.md shows finished rewrites and a review in English and Arabic. Read it when you want to see the expected output.
 
 ## Why it works this way
@@ -83,7 +84,7 @@ The catalog has the full lists. These come up most often in 2026 text:
 
 ## Other languages
 
-The catalog describes English text. In other languages, Arabic included, apply the language-independent rules: keep every fact and the author's meaning, prefer specifics to praise, drop inflated significance and vague attribution, remove chatbot leftovers and placeholders, avoid decorative formatting and emoji, and follow the punctuation norms of that language. Write in the language the user wrote in. Don't translate English stock phrases into "AI vocabulary" lists for other languages; the page doesn't provide them. The checker's word lists are English, so for other languages it only checks punctuation, emoji, formatting, markup and placeholders.
+The main catalog describes English text. For Arabic, read references/patterns-ar.md: an editorial list of stock phrases common in Arabic chatbot output (inflated importance such as "يلعب دورًا محوريًا", vague experts, "تجدر الإشارة", wrap-ups such as "في الختام", chatbot leftovers), and the checker flags them. In other languages, apply the language-independent rules: keep every fact and the author's meaning, prefer specifics to praise, drop inflated significance and vague attribution, remove chatbot leftovers and placeholders, avoid decorative formatting and emoji, and follow the punctuation norms of that language. Write in the language the user wrote in. Don't translate English stock phrases into made-up vocabulary lists for languages the skill has no list for.
 
 ## Guardrails
 

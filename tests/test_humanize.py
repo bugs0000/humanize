@@ -133,6 +133,15 @@ class SkillFileTests(unittest.TestCase):
             self.assertIn(ref, text)
             self.assertTrue((SKILL / ref).exists(), ref)
 
+    def test_arabic_patterns(self):
+        dirty = 'تجدر الإشارة إلى أن المنصة تلعب دورًا محوريًا في عالمنا المتسارع. في الختام، أتمنى أن يكون هذا مفيدًا!'
+        found = tags(dirty)
+        for tag in ('ar-filler', 'ar-significance', 'ar-chatbot', 'ar-summary-ending (review)'):
+            self.assertIn(tag, found)
+        self.assertIn('ar-significance', tags('ويلعب دورا محوريا'))
+        clean = 'افتتحنا المكتبة يوم الخميس، وفيها ٣٠٠ كتاب للأطفال. الدخول مجاني حتى نهاية الشهر.'
+        self.assertEqual(tags(clean), [])
+
     def test_license_ships_with_skill(self):
         self.assertEqual((SKILL / 'LICENSE').read_text(encoding='utf-8'), (ROOT / 'LICENSE').read_text(encoding='utf-8'))
 

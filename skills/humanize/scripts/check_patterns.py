@@ -2,8 +2,9 @@
 # Part of the humanize skill. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 # Usage: python3 check_patterns.py draft.txt   (or pipe text in). Exits 1 if anything is flagged.
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
-# The word and phrase lists are English. For other languages (Arabic included) only the
-# language-neutral checks apply: punctuation, emoji, formatting, chatbot markup and placeholders.
+# English lists follow Wikipedia. The Arabic lists (AR_PHRASES) are nudarofficial's editorial list of
+# stock phrases common in Arabic chatbot output; Wikipedia's page covers English only. Other languages
+# get the language-neutral checks: punctuation, emoji, formatting, chatbot markup and placeholders.
 import sys
 
 APOS = chr(39)
@@ -78,6 +79,53 @@ attempted|passed away''',
  'social-hook (talk page)': '''here's the thing|the truth is|here's the best part|here's the crazy part|
 part nobody tells you|part no one tells you|no one talks about|nobody talks about''',
 }
+# Arabic: matched after removing diacritics and tatweel and unifying alef and ya forms, so
+# "دورًا محوريًا" and "دورا محوريا" match the same entry. A leading و or ف is allowed.
+AR_PHRASES = {
+ 'ar-significance': '''يلعب دورا محوريا|يلعب دورا حيويا|يلعب دورا هاما|يلعب دورا مهما|تلعب دورا محوريا|تلعب دورا حيويا|
+دورا محوريا|دورا حيويا|حجر الزاوية|حجر الاساس|شاهدا علي|شاهد علي|شهادة علي|علامة فارقة|نقطة تحول|
+في عالمنا المتسارع|في عصرنا الحالي|في ظل التطورات المتسارعة|في عالم اليوم|مما يعكس|مما يؤكد|مما يبرز|
+مما يسهم في|بصمة واضحة|اثرا لا يمحي|يجسد|تجسيدا ل|رحلة ملهمة|افاقا جديدة|اعادة تعريف''',
+ 'ar-promotional': '''يقع في قلب|وجهة مثالية|تجربة فريدة من نوعها|لا مثيل لها|تراث ثقافي غني|مزيج فريد|
+بكل فخر|يسعدني ان اعلن|يسعدنا ان نعلن|بفخر كبير''',
+ 'ar-weasel': '''يري الخبراء|يري العديد من الخبراء|يؤكد الخبراء|يري البعض|يعتقد الكثيرون|تشير التقارير|
+وفقا لبعض المصادر|حسب العديد من المصادر|يري المراقبون''',
+ 'ar-filler': '''تجدر الاشارة الي|من الجدير بالذكر|من المهم ان نلاحظ|من المهم الاشارة|لا شك ان|لا يخفي علي احد|
+مما لا شك فيه|بلا شك''',
+ 'ar-summary-ending': '''في الختام|ختاما|في النهاية|خلاصة القول|باختصار|بشكل عام|في نهاية المطاف''',
+ 'ar-chatbot': '''امل ان يكون هذا مفيدا|اتمني ان يكون هذا مفيدا|هل تريد ان|هل ترغب في|لا تتردد في|يسعدني مساعدتك|
+بالتاكيد!|سؤال رائع|كنموذج لغوي|بصفتي ذكاء اصطناعي|اليك ''',
+ 'ar-parallelism': '''ليس فقط|لا يقتصر علي|ليس مجرد|بل ايضا''',
+ 'ar-hype': '''اطلاق العنان|الارتقاء ب|نسيج|غير مسبوق|ثوري|ثورية|ثورة في''',
+ 'ar-connector': '''علاوة علي ذلك|بالاضافة الي ذلك|فضلا عن ذلك|من ناحية اخري''',
+}
+AR_REVIEW = {'ar-summary-ending', 'ar-connector', 'ar-hype'}
+
+
+def ar_norm(text):
+    out = []
+    for c in text:
+        o = ord(c)
+        if 0x064B <= o <= 0x0652 or o in (0x0670, 0x0640):
+            continue
+        out.append({chr(0x0623): chr(0x0627), chr(0x0625): chr(0x0627), chr(0x0622): chr(0x0627),
+                    chr(0x0649): chr(0x064A)}.get(c, c))
+    return ''.join(out)
+
+
+def ar_has(text, phrase):
+    i = text.find(phrase)
+    while i != -1:
+        j = i + len(phrase)
+        lead = i == 0 or not text[i - 1].isalnum() or (
+            text[i - 1] in (chr(0x0648), chr(0x0641)) and (i == 1 or not text[i - 2].isalnum()))
+        right = j == len(text) or not phrase[-1].isalnum() or not text[j].isalnum() or len(phrase.split()[-1]) == 1
+        if lead and right:
+            return True
+        i = text.find(phrase, i + 1)
+    return False
+
+
 REVIEW = {'vague-link', 'notability', 'identifies-as', 'is-has-dodge', 'summary-ending', 'change-note', 'stiff-word'}
 SMALL = {'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'to', 'for', 'with', 'at', 'by', 'vs', 'from'}
 SUBJECTS = {'i', 'we', 'you', 'they', 'he', 'she', 'it', 'then'}
@@ -145,6 +193,7 @@ def check(text):
     hits, lines = [], text.splitlines()
     vocab, soft = split(WORDS), split(SOFT)
     phrases = {tag: split(block) for tag, block in PHRASES.items()}
+    ar_phrases = {tag: [ar_norm(p) for p in split(block)] for tag, block in AR_PHRASES.items()}
     soft_seen, heads, table, prose = set(), [], [], []
     for n, line in enumerate(lines, 1):
         s = line.strip()
@@ -187,6 +236,11 @@ def check(text):
         for tag, plist in phrases.items():
             if any(has(low, p) for p in plist):
                 add(tag + (' (review)' if tag in REVIEW else ''))
+        if any(0x0600 <= ord(c) <= 0x06FF for c in line):
+            arl = ar_norm(line)
+            for tag, plist in ar_phrases.items():
+                if any(ar_has(arl, p) for p in plist):
+                    add(tag + (' (review)' if tag in AR_REVIEW else ''))
         for i in range(len(line)):
             if line[i] == '[':
                 j = line.find(']', i)

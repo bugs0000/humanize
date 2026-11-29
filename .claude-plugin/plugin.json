@@ -1,6 +1,6 @@
 {
   "name": "humanize",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts, based on Wikipedia's Signs of AI writing guide.",
   "author": {
     "name": "nudarofficial",
@@ -16,7 +16,9 @@
     "writing",
     "editing",
     "agent-skills",
-    "claude-skills"
+    "claude-skills",
+    "arabic",
+    "arabic-humanizer"
   ],
   "icon": ".claude-plugin/icon.png",
   "supportUrl": "https://github.com/nudarofficial/humanize/issues",
