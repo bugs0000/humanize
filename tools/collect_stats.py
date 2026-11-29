@@ -1,7 +1,7 @@
 # Appends one row of public GitHub stats to stats.csv and prints any newly crossed star milestone.
 # Run by .github/workflows/stats.yml. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 # Usage: python3 tools/collect_stats.py OWNER/REPO path/to/stats.csv
-import csv, datetime, json, os, sys, urllib.request
+import csv, datetime, json, os, re, sys, urllib.request
 from pathlib import Path
 
 repo, path = sys.argv[1], Path(sys.argv[2])
@@ -26,12 +26,21 @@ try:  # views and clones need a token with push access; skip quietly without one
 except Exception:
     row['views_14d'] = row['clones_14d'] = ''
 
-fields = ['date', 'stars', 'forks', 'watchers', 'open_issues', 'zip_downloads', 'views_14d', 'clones_14d']
+AGENSI = 'https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs'
+try:  # public listing page; the count is in the server-rendered HTML
+    req = urllib.request.Request(AGENSI, headers={'User-Agent': 'Mozilla/5.0 (humanize-stats)'})
+    page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+    m = re.search(r'>(\d[\d,]*) uses</p>', page)
+    row['agensi_uses'] = m.group(1).replace(',', '') if m else ''
+except Exception:
+    row['agensi_uses'] = ''
+
+fields = ['date', 'stars', 'forks', 'watchers', 'open_issues', 'zip_downloads', 'views_14d', 'clones_14d', 'agensi_uses']
 rows = list(csv.DictReader(path.open())) if path.exists() else []
 previous = int(rows[-1]['stars']) if rows else 0
 rows = [r for r in rows if r['date'] != row['date']] + [row]
 with path.open('w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(f, fieldnames=fields, restval=''); w.writeheader(); w.writerows(rows)
 crossed = [m for m in MILESTONES if previous < m <= row['stars']]
 print(json.dumps(row))
 if crossed and os.environ.get('GITHUB_OUTPUT'):

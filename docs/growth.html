@@ -22,7 +22,7 @@ th{color:#5b6070;font-weight:600} a{color:#1a56db} .note{color:#5b6070;font-size
 <p class="sub">Live numbers from the public GitHub API for <a href="https://github.com/nudarofficial/humanize">nudarofficial/humanize</a>. History is recorded daily by a GitHub Action.</p>
 <div class="tiles" id="tiles"><div class="tile"><div class="n">…</div><div class="l">Loading</div></div></div>
 <h2>Daily history</h2>
-<table id="history"><thead><tr><th>Date</th><th>Stars</th><th>Forks</th><th>Watchers</th><th>ZIP downloads</th><th>Views (14 days)</th><th>Clones (14 days)</th></tr></thead><tbody><tr><td colspan="7">Loading</td></tr></tbody></table>
+<table id="history"><thead><tr><th>Date</th><th>Stars</th><th>Forks</th><th>Watchers</th><th>ZIP downloads</th><th>Views (14 days)</th><th>Clones (14 days)</th><th>Agensi uses</th></tr></thead><tbody><tr><td colspan="8">Loading</td></tr></tbody></table>
 <p class="note">Other sources: <a href="https://github.com/nudarofficial/humanize/graphs/traffic">GitHub traffic</a> (owner only), <a href="https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs">Agensi listing</a>, <a href="https://skills.sh">skills.sh</a> installs once listed, and Google Search Console.</p>
 <script>
 const REPO = 'nudarofficial/humanize';
@@ -43,10 +43,14 @@ async function history() {
     const text = await fetch(`https://raw.githubusercontent.com/${REPO}/stats/stats.csv`, {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.text(); });
     const [head, ...rows] = text.trim().split('\n').map(l => l.split(','));
     const idx = k => head.indexOf(k);
-    body.innerHTML = rows.reverse().map(r => `<tr><td>${r[idx('date')]}</td>${['stars','forks','watchers','zip_downloads','views_14d','clones_14d'].map(k => `<td>${fmt(r[idx(k)])}</td>`).join('')}</tr>`).join('');
-  } catch (e) { body.innerHTML = '<tr><td colspan="7">No history yet. The first row is recorded after the daily job runs.</td></tr>'; }
+    await window.__live;
+    const last = rows[rows.length - 1] || [];
+    const uses = idx('agensi_uses') >= 0 ? last[idx('agensi_uses')] : '';
+    if (uses !== undefined && uses !== '') document.getElementById('tiles').insertAdjacentHTML('beforeend', `<div class="tile"><div class="n">${fmt(uses)}</div><div class="l">Agensi uses</div></div>`);
+    body.innerHTML = rows.reverse().map(r => `<tr><td>${r[idx('date')]}</td>${['stars','forks','watchers','zip_downloads','views_14d','clones_14d','agensi_uses'].map(k => `<td>${fmt(r[idx(k)])}</td>`).join('')}</tr>`).join('');
+  } catch (e) { body.innerHTML = '<tr><td colspan="8">No history yet. The first row is recorded after the daily job runs.</td></tr>'; }
 }
-live().catch(() => { document.getElementById('tiles').innerHTML = '<div class="tile"><div class="l">GitHub API unavailable right now</div></div>'; });
+window.__live = live().catch(() => { document.getElementById('tiles').innerHTML = '<div class="tile"><div class="l">GitHub API unavailable right now</div></div>'; });
 history();
 </script>
 </body>
