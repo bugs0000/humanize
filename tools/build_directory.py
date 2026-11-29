@@ -19,28 +19,9 @@ shutil.copytree(root / 'skills', out / 'skills',
 shutil.copy2(root / 'LICENSE', out / 'LICENSE')
 shutil.copy2(root / 'PRIVACY.md', out / 'PRIVACY.md')
 
-def absolute(m):
-    label, url = m.group(1), m.group(2)
-    if re.match(r'(https?:|#|mailto:)', url) or url == 'LICENSE':
-        return m.group(0)
-    base = RAW if label.startswith('!') else REPO + '/blob/main/'
-    return f'{label}({base}{url.lstrip("./")})'
-
-readme = (root / 'README.md').read_text(encoding='utf-8')
-readme = re.sub(r'(!?\[[^\]]*\])\(([^)\s]+)\)', absolute, readme)
-readme = re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{RAW}{m.group(1).lstrip("./")}"', readme)
-# The directory flags commands that download and run a package, and asks for a link to the
-# tool's own instructions instead, so this edition points to them.
-readme = readme.replace(
-    'With the open skills CLI:\n\n```bash\nnpx skills add nudarofficial/humanize\n```',
-    'Use the open skills CLI and add `nudarofficial/humanize`; see its install guide at https://skills.sh/docs/cli.')
-readme = readme.replace(
-    'pip install skills-ref && agentskills validate skills/humanize\n',
-    '')
-readme = readme.replace(
-    'python3 -m unittest discover -s tests -v\n```',
-    'python3 -m unittest discover -s tests -v\n```\n\nValidate the skill with the [skills-ref](https://github.com/agentskills/agentskills) validator.')
-(out / 'README.md').write_text(readme, encoding='utf-8')
+# A README written for this edition: it describes only the files it contains and shows no
+# shell commands, since the directory flags commands that download and run code.
+shutil.copy2(root / 'tools' / 'directory-README.md', out / 'README.md')
 
 skill_readme = out / 'skills' / 'humanize' / 'README.md'
 text = skill_readme.read_text(encoding='utf-8')
