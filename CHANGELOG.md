@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Spanish checker: phrases that ordinary emails, instructions and news use ("aquí tienes", "¿quieres que...?", "no dudes en", "es importante tener en cuenta", "un hito", "lo que refleja") are now review-level instead of hard hits. A regression test covers them.
+- patterns-es.md: Latin American quotation marks (“ ”) are as valid as «» and are kept as the author wrote them.
+
 ## 1.3.0 (5 December 2026)
 
 - Spanish support: references/patterns-es.md and checker rules for Spanish chatbot phrasing (inflated importance, vague experts, filler, wrap-ups, chatbot leftovers, anglicism hype, connector stacking). Matching works with or without accents, and the rules switch on only for Spanish text.

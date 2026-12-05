@@ -156,6 +156,12 @@ class SkillFileTests(unittest.TestCase):
         found = tags(chr(8212) + '¿Y los sábados? ' + chr(8212) + 'preguntó Ana. Le dijimos que la biblioteca abre de diez a dos.')
         self.assertTrue(found and all('(review' in t for t in found), found)
 
+    def test_spanish_everyday_phrases_are_review_only(self):
+        # Ordinary emails and instructions use these; they must not be hard hits.
+        text = ("¿Quieres que te envíe el informe mañana por la mañana? Aquí tienes el enlace al formulario. "
+                "Es importante tener en cuenta el presupuesto antes de firmar. No dudes en llamarme si hace falta.")
+        self.assertEqual(hard(text), [])
+
     def test_spanish_rules_skip_english(self):
         self.assertFalse(cp.is_spanish('We met on Thursday at the library and talked about the plan for the term.'))
         self.assertTrue(cp.is_spanish('Nos vimos el jueves en la biblioteca y hablamos del plan para el curso.'))

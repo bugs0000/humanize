@@ -9,10 +9,10 @@ The checker runs these rules only when a text looks Spanish, matches them with o
 The Spanish version of "plays a pivotal role" and "stands as a testament". Replace it with what the thing did, with a date, number or name if the author gave one.
 
 - juega un papel crucial / fundamental / clave / vital; desempeña un papel crucial / fundamental
-- piedra angular, un hito, marca un antes y un después
+- piedra angular, marca un antes y un después
 - un testimonio de, se erige como
 - en el mundo actual, en el panorama actual, en un mundo cada vez más..., en la era digital, en el vertiginoso mundo de...
-- lo que refleja, lo que subraya, lo que pone de manifiesto, lo que evidencia (the Spanish "-ing tail" at the end of a sentence; also "..., subrayando su importancia")
+- lo que subraya, lo que pone de manifiesto (the Spanish "-ing tail" at the end of a sentence; also "..., subrayando su importancia"). "Lo que refleja", "lo que evidencia" and "un hito" are review-level in the checker, because news and reports use them plainly.
 - dejando una huella, huella imborrable, nuevos horizontes, redefinir la forma de...
 
 ## Promotional tone
@@ -30,7 +30,8 @@ Name the expert or the study, or drop the claim.
 ## Filler and certainty markers
 
 - cabe destacar, cabe señalar, cabe mencionar, cabe resaltar
-- es importante destacar / señalar / mencionar / tener en cuenta, vale la pena mencionar
+- es importante destacar / señalar / mencionar, vale la pena mencionar
+- es importante tener en cuenta (review-level: ordinary in instructions and contracts)
 - sin lugar a dudas, no cabe duda de que, sin duda alguna
 
 State the point directly. If it needs "sin lugar a dudas", it probably needs a source.
@@ -43,9 +44,9 @@ Normal in a long report or an essay with a real conclusion. In a short post or e
 
 ## Chatbot leftovers
 
-- espero que esto te sea útil, espero haberte ayudado, no dudes en..., si tienes alguna pregunta
-- aquí tienes, claro, aquí tienes, excelente pregunta, buena pregunta, ¿quieres que...?
-- como modelo de lenguaje, como inteligencia artificial
+- espero que esto te sea útil, espero haberte ayudado, excelente pregunta, buena pregunta
+- como modelo de lenguaje, como inteligencia artificial,
+- Review-level, because people write them in normal emails and support replies: aquí tienes, claro, aquí tienes, no dudes en..., si tienes alguna pregunta, ¿quieres que...? They point to a chatbot when they close a text that was not a reply to anyone.
 
 ## Contrast framing (review)
 
@@ -73,7 +74,7 @@ Spanish punctuation differs from English, so the English formatting rules don't 
 
 - The raya (the long dash) is standard Spanish for dialogue and for asides, as the RAE's style rules describe. The checker marks it for review instead of flagging it. What gives AI text away is the English habit of a dash in every other sentence, not the raya in dialogue.
 - Opening question and exclamation marks (¿ ¡) are required. A missing ¿ in a question is a sign of carelessness or machine translation, not of AI writing.
-- Angle quotes («») are the first-level quotes in Spain and in careful writing; curly double quotes are the second level. Don't "fix" either into straight quotes inside a Spanish text.
+- The RAE recommends angle quotes («») first and curly double quotes (“ ”) inside them. In much of Latin America “ ” are the everyday first-level quotes. Keep whichever the author uses, and don't "fix" either into straight quotes inside a Spanish text.
 - Spanish headings and titles use sentence case ("Cómo empezar con el curso"), so a Title Case Heading in Spanish is a stronger sign than in English.
 - Keep the author's variety: don't turn "ustedes" into "vosotros" or Latin American vocabulary into Spain's (or the other way round).
 

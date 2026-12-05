@@ -134,9 +134,9 @@ def ar_has(text, phrase):
 ES_PHRASES = {
  'es-significance': '''juega un papel crucial|juega un papel fundamental|juega un papel clave|juega un papel vital|
 desempena un papel crucial|desempena un papel fundamental|un papel crucial|un papel fundamental|piedra angular|
-marca un antes y un despues|un antes y un despues|un hito|un testimonio de|es testimonio de|se erige como|
+marca un antes y un despues|un antes y un despues|un testimonio de|es testimonio de|se erige como|
 en el mundo actual|en el panorama actual|en un mundo cada vez mas|en la era digital|en el vertiginoso mundo|
-lo que refleja|lo que subraya|lo que pone de manifiesto|lo que evidencia|subrayando su|dejando una huella|
+lo que subraya|lo que pone de manifiesto|subrayando su|dejando una huella|
 huella imborrable|nuevos horizontes|redefinir la forma''',
  'es-promotional': '''en el corazon de|enclavado en|enclavada en|una joya|joya escondida|una experiencia unica|
 sin igual|rico patrimonio|rica herencia|fascinante mundo|mundo fascinante|vibrante''',
@@ -144,20 +144,22 @@ sin igual|rico patrimonio|rica herencia|fascinante mundo|mundo fascinante|vibran
 algunos expertos|diversos estudios|numerosos estudios|segun algunas fuentes|muchos consideran|algunos criticos|
 se considera ampliamente''',
  'es-filler': '''cabe destacar|cabe senalar|cabe mencionar|cabe resaltar|es importante destacar|es importante senalar|
-es importante tener en cuenta|es importante mencionar|vale la pena mencionar|vale la pena destacar|sin lugar a dudas|
+es importante mencionar|vale la pena mencionar|vale la pena destacar|sin lugar a dudas|
 no cabe duda de que|sin duda alguna''',
  'es-summary-ending': '''en conclusion|en resumen|en definitiva|en sintesis|para concluir|en ultima instancia|
 a fin de cuentas''',
  'es-chatbot': '''espero que esto te sea util|espero que te sea util|espero que esto ayude|espero haberte ayudado|
-no dudes en|si tienes alguna pregunta|si necesitas mas|claro, aqui tienes|aqui tienes|excelente pregunta|
-buena pregunta|como modelo de lenguaje|como inteligencia artificial,|quieres que''',
+excelente pregunta|buena pregunta|como modelo de lenguaje|como inteligencia artificial,''',
  'es-parallelism': '''no solo|no se trata solo de|no es solo|sino tambien|no se trata de''',
  'es-hype': '''sumergirse en|sumergete en|adentrarse en|adentremonos|profundizar en|potenciar|revolucionar|
 revolucionario|revolucionaria|transformador|transformadora|desbloquear|llevar al siguiente nivel|sinergia|
 panorama|ecosistema''',
+ 'es-chatbot-soft': '''no dudes en|si tienes alguna pregunta|si necesitas mas|claro, aqui tienes|aqui tienes|quieres que''',
+ 'es-common': '''es importante tener en cuenta|un hito|lo que refleja|lo que evidencia''',
  'es-connector': '''ademas,|asimismo,|por otro lado,|por ultimo,|en este sentido,|de igual manera,|cabe anadir''',
 }
-ES_REVIEW = {'es-summary-ending', 'es-connector', 'es-hype', 'es-parallelism'}
+# Review-level: common in ordinary Spanish (emails, support replies, news), a sign only in bulk.
+ES_REVIEW = {'es-summary-ending', 'es-connector', 'es-hype', 'es-parallelism', 'es-chatbot-soft', 'es-common'}
 ES_WORDS = {'de', 'la', 'que', 'el', 'en', 'y', 'los', 'del', 'las', 'por', 'un', 'una', 'para', 'con', 'es',
             'se', 'su', 'al', 'lo', 'como', 'mas', 'pero', 'sus', 'este', 'esta', 'entre', 'cuando', 'muy',
             'sin', 'sobre', 'tambien', 'nos', 'tiene', 'son', 'fue', 'han', 'hay', 'donde', 'porque'}
