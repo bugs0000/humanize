@@ -1,9 +1,13 @@
 # Publishes the plugin-only edition to the `directory` branch, which the Claude directory tracks.
 # Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 name: directory-branch
+# Manual only while appeal CASE-2FB35C73 is open: a new commit on the `directory` branch
+# replaces the version under appeal (v1.2.0, 80d5674) and closes the appeal. Restore the
+# push trigger below once Anthropic has decided.
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
