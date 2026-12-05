@@ -5,7 +5,7 @@ license: Instructions and references CC-BY-SA-4.0; scripts MIT. See LICENSE.
 compatibility: Works in any agent that reads SKILL.md. The optional checker needs Python 3 and makes no network calls.
 metadata:
   author: nudarofficial
-  version: "1.3.0"
+  version: "1.3.1"
   repository: https://github.com/nudarofficial/humanize
 ---
 

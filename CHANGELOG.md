@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1 (not yet released)
 
 - Spanish checker: phrases that ordinary emails, instructions and news use ("aquí tienes", "¿quieres que...?", "no dudes en", "es importante tener en cuenta", "un hito", "lo que refleja") are now review-level instead of hard hits. A regression test covers them.
 - patterns-es.md: Latin American quotation marks (“ ”) are as valid as «» and are kept as the author wrote them.
