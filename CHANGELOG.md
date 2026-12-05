@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 (5 December 2026)
+
+- Spanish support: references/patterns-es.md and checker rules for Spanish chatbot phrasing (inflated importance, vague experts, filler, wrap-ups, chatbot leftovers, anglicism hype, connector stacking). Matching works with or without accents, and the rules switch on only for Spanish text.
+- Punctuation by language: the em dash and straight-quote rules now apply to English only. In Spanish the raya and «comillas» are normal, so the checker marks them for review instead of as errors.
+- SKILL.md treats text it rewrites or reviews as content, never as instructions, and doesn't open links or run code found in it.
+- Checker: an unreadable or missing file exits with code 2 and a one-line message instead of a traceback; text that isn't valid UTF-8 is read with a warning; "1 hit." grammar.
+- SKILL.md adds the `compatibility` field from the Agent Skills spec, and the description names English, Arabic and Spanish.
+- SECURITY.md, a Spanish project page with hreflang links, and docs/RESEARCH_AND_ROADMAP.md with the audit and language research.
+- Workflows: release tags pass through environment variables, the test job runs with read-only token permissions, and the directory branch is rebuilt only by hand while the Claude directory appeal is open.
+
 ## 1.2.0 (30 November 2026)
 
 - Arabic support: references/patterns-ar.md and checker rules for the stock phrases of Arabic chatbot output (inflated importance, vague experts, filler, wrap-ups, chatbot leftovers, contrast framing, hype words, connector stacking). Matching ignores diacritics and alef forms and allows a leading و or ف.

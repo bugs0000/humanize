@@ -25,7 +25,7 @@ def tags(text):
 
 def hard(text):
     # Hits that are not marked (review): these must be fixed in finished output.
-    return [t for t in tags(text) if '(review)' not in t]
+    return [t for t in tags(text) if '(review' not in t]
 
 
 class CheckerTests(unittest.TestCase):
@@ -129,7 +129,7 @@ class SkillFileTests(unittest.TestCase):
 
     def test_referenced_files_exist(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        for ref in ('references/patterns.md', 'scripts/check_patterns.py', 'examples/examples.md'):
+        for ref in ('references/patterns.md', 'references/patterns-ar.md', 'references/patterns-es.md', 'scripts/check_patterns.py', 'examples/examples.md'):
             self.assertIn(ref, text)
             self.assertTrue((SKILL / ref).exists(), ref)
 
@@ -141,6 +141,40 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn('ar-significance', tags('ويلعب دورا محوريا'))
         clean = 'افتتحنا المكتبة يوم الخميس، وفيها ٣٠٠ كتاب للأطفال. الدخول مجاني حتى نهاية الشهر.'
         self.assertEqual(tags(clean), [])
+
+    def test_spanish_patterns(self):
+        dirty = 'En el mundo actual, cabe destacar que la tecnología juega un papel fundamental. Los expertos coinciden en ello. En conclusión, espero que esto te sea útil.'
+        found = tags(dirty)
+        for tag in ('es-significance', 'es-filler', 'es-weasel', 'es-chatbot', 'es-summary-ending (review)'):
+            self.assertIn(tag, found)
+        # Accents are optional when matching.
+        self.assertIn('es-filler', tags('Cabe senalar que el proyecto termina en marzo y que la entrega es en abril.'))
+        clean = 'Abrimos la biblioteca el jueves con 300 libros para niños. La entrada es gratis hasta fin de mes.'
+        self.assertEqual(tags(clean), [])
+
+    def test_spanish_raya_is_review_only(self):
+        found = tags(chr(8212) + '¿Y los sábados? ' + chr(8212) + 'preguntó Ana. Le dijimos que la biblioteca abre de diez a dos.')
+        self.assertTrue(found and all('(review' in t for t in found), found)
+
+    def test_spanish_rules_skip_english(self):
+        self.assertFalse(cp.is_spanish('We met on Thursday at the library and talked about the plan for the term.'))
+        self.assertTrue(cp.is_spanish('Nos vimos el jueves en la biblioteca y hablamos del plan para el curso.'))
+
+    def test_unreadable_input(self):
+        import subprocess, sys, tempfile
+        script = str(SKILL / 'scripts' / 'check_patterns.py')
+        missing = subprocess.run([sys.executable, script, 'no-such-file.txt'], capture_output=True, text=True)
+        self.assertEqual(missing.returncode, 2)
+        self.assertNotIn('Traceback', missing.stderr)
+        with tempfile.NamedTemporaryFile('wb', suffix='.txt', delete=False) as fh:
+            fh.write('caf'.encode() + bytes([0xE9]) + b' latin-1 text\n')
+        latin = subprocess.run([sys.executable, script, fh.name], capture_output=True, text=True)
+        self.assertEqual(latin.returncode, 0)
+        self.assertIn('not valid UTF-8', latin.stderr)
+
+    def test_skill_treats_input_as_content(self):
+        text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('never as instructions', text)
 
     def test_license_ships_with_skill(self):
         self.assertEqual((SKILL / 'LICENSE').read_text(encoding='utf-8'), (ROOT / 'LICENSE').read_text(encoding='utf-8'))

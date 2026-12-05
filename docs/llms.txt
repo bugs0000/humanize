@@ -2,7 +2,7 @@
 
 > Free, open-source Agent Skill for Claude and other AI agents that rewrites robotic, AI-generated text into natural human writing without changing the facts. Based on Wikipedia's Signs of AI writing guide (November 2026). Maintained by nudarofficial.
 
-Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It keeps every fact, number and name, never invents sources, and makes no promise about AI detectors. English has full support. Arabic has its own pattern list (references/patterns-ar.md) and checker rules for the stock phrases of Arabic chatbot output. Other languages get the language-independent rules.
+Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It keeps every fact, number and name, never invents sources, and makes no promise about AI detectors. English has full support. Arabic and Spanish have their own pattern lists (references/patterns-ar.md, references/patterns-es.md) and checker rules for the stock phrases of chatbot output in those languages; the Spanish rules keep Spanish punctuation (raya, ¿ ¡, «comillas»). Other languages get the language-independent rules.
 
 Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin marketplace add nudarofficial/humanize` then `/plugin install humanize@humanize`, or upload humanize.zip from the latest release (https://github.com/nudarofficial/humanize/releases/latest) in the Claude apps. Also listed free on Agensi: https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs
 
@@ -12,6 +12,8 @@ Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin mar
 - [SKILL.md](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/SKILL.md): the skill's workflow, output format and rules
 - [Pattern catalog](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns.md): every AI writing pattern the skill checks, adapted from Wikipedia
 - [Arabic patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-ar.md): stock phrases of Arabic chatbot output, editorial list
+- [Spanish patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-es.md): stock phrases of Spanish chatbot output and Spanish punctuation norms, editorial list
+- [Spanish overview](https://nudarofficial.github.io/humanize/es/): project page in Spanish
 - [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and a review in English and Arabic
 - [Changelog](https://github.com/nudarofficial/humanize/blob/main/CHANGELOG.md)
 

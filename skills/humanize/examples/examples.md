@@ -1,6 +1,6 @@
 # Examples
 
-Finished results that follow this skill. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
+Finished results that follow this skill, in English, Arabic and Spanish. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
 ## Rewrite: formal paragraph (English)
 
@@ -94,6 +94,40 @@ Input:
 Output:
 
 > تأسست جامعة الشارقة عام ١٩٩٧، ولها دور مهم في التعليم.
+
+## Rewrite: social post (Spanish)
+
+Input:
+
+> ¡Estoy emocionado de compartir que terminé el curso de Marketing Digital de Adobe! 🚀 Este programa no solo me enseñó herramientas, sino también una nueva forma de pensar. Cabe destacar que el módulo de analítica jugó un papel fundamental en mi aprendizaje. En conclusión, espero que esto te sea útil si estás pensando en hacer el curso.
+
+Output:
+
+> Terminé el curso de Marketing Digital de Adobe. Aprendí las herramientas y también una forma distinta de pensar el trabajo. El módulo de analítica fue el que más me enseñó. Si estás pensando en hacer el curso, ojalá esto te sirva.
+
+## Rewrite: formal sentence (Spanish)
+
+Input:
+
+> La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
+
+Output:
+
+> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+
+## Review: social post (Spanish)
+
+Input: the Spanish social post above.
+
+Output:
+
+- "Cabe destacar que": filler that announces a point instead of making it. Strong.
+- "jugó un papel fundamental": inflated importance. Strong.
+- "no solo me enseñó herramientas, sino también": the "not only X but also Y" frame. Medium.
+- "En conclusión, espero que esto te sea útil": wrap-up ending plus a chatbot sign-off. Strong.
+- Rocket emoji and the excited opener "¡Estoy emocionado de compartir": social-post habits. Weak on their own.
+
+Several strong signs together; this reads as AI-written.
 
 ## Review: social post (English)
 

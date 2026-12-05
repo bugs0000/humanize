@@ -8,7 +8,7 @@
     {
       "name": "humanize",
       "source": "./",
-      "description": "Rewrites robotic, AI-generated text into natural human writing in English and Arabic without changing the facts."
+      "description": "Rewrites robotic, AI-generated text into natural human writing in English, Arabic and Spanish without changing the facts."
     }
   ]
 }

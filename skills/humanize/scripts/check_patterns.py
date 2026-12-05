@@ -1,11 +1,14 @@
 # check_patterns.py: flags AI-writing tells listed on Wikipedia's Signs of AI writing page (November 2026).
 # Part of the humanize skill. Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
-# Usage: python3 check_patterns.py draft.txt   (or pipe text in). Exits 1 if anything is flagged.
+# Usage: python3 check_patterns.py draft.txt   (or pipe text in).
+# Exit codes: 0 no hits, 1 hits found, 2 the file could not be read.
 # Hits marked (review) are often fine in context: judge them instead of deleting on sight.
-# English lists follow Wikipedia. The Arabic lists (AR_PHRASES) are nudarofficial's editorial list of
-# stock phrases common in Arabic chatbot output; Wikipedia's page covers English only. Other languages
-# get the language-neutral checks: punctuation, emoji, formatting, chatbot markup and placeholders.
+# English lists follow Wikipedia. The Arabic (AR_PHRASES) and Spanish (ES_PHRASES) lists are
+# nudarofficial's editorial lists of stock phrases common in chatbot output in those languages;
+# Wikipedia's page covers English only. Other languages get the language-neutral checks:
+# punctuation, emoji, formatting, chatbot markup and placeholders.
 import sys
+import unicodedata
 
 APOS = chr(39)
 EM, BULLET, ARROW = chr(0x2014), chr(0x2022), chr(0x21A9)
@@ -126,6 +129,61 @@ def ar_has(text, phrase):
     return False
 
 
+# Spanish: matched on lowercased text with accents removed, so "cabe señalar" and "cabe senalar"
+# match the same entry. Spanish rules run only when the text looks Spanish (see is_spanish).
+ES_PHRASES = {
+ 'es-significance': '''juega un papel crucial|juega un papel fundamental|juega un papel clave|juega un papel vital|
+desempena un papel crucial|desempena un papel fundamental|un papel crucial|un papel fundamental|piedra angular|
+marca un antes y un despues|un antes y un despues|un hito|un testimonio de|es testimonio de|se erige como|
+en el mundo actual|en el panorama actual|en un mundo cada vez mas|en la era digital|en el vertiginoso mundo|
+lo que refleja|lo que subraya|lo que pone de manifiesto|lo que evidencia|subrayando su|dejando una huella|
+huella imborrable|nuevos horizontes|redefinir la forma''',
+ 'es-promotional': '''en el corazon de|enclavado en|enclavada en|una joya|joya escondida|una experiencia unica|
+sin igual|rico patrimonio|rica herencia|fascinante mundo|mundo fascinante|vibrante''',
+ 'es-weasel': '''los expertos senalan|los expertos coinciden|los expertos afirman|segun los expertos|muchos expertos|
+algunos expertos|diversos estudios|numerosos estudios|segun algunas fuentes|muchos consideran|algunos criticos|
+se considera ampliamente''',
+ 'es-filler': '''cabe destacar|cabe senalar|cabe mencionar|cabe resaltar|es importante destacar|es importante senalar|
+es importante tener en cuenta|es importante mencionar|vale la pena mencionar|vale la pena destacar|sin lugar a dudas|
+no cabe duda de que|sin duda alguna''',
+ 'es-summary-ending': '''en conclusion|en resumen|en definitiva|en sintesis|para concluir|en ultima instancia|
+a fin de cuentas''',
+ 'es-chatbot': '''espero que esto te sea util|espero que te sea util|espero que esto ayude|espero haberte ayudado|
+no dudes en|si tienes alguna pregunta|si necesitas mas|claro, aqui tienes|aqui tienes|excelente pregunta|
+buena pregunta|como modelo de lenguaje|como inteligencia artificial,|quieres que''',
+ 'es-parallelism': '''no solo|no se trata solo de|no es solo|sino tambien|no se trata de''',
+ 'es-hype': '''sumergirse en|sumergete en|adentrarse en|adentremonos|profundizar en|potenciar|revolucionar|
+revolucionario|revolucionaria|transformador|transformadora|desbloquear|llevar al siguiente nivel|sinergia|
+panorama|ecosistema''',
+ 'es-connector': '''ademas,|asimismo,|por otro lado,|por ultimo,|en este sentido,|de igual manera,|cabe anadir''',
+}
+ES_REVIEW = {'es-summary-ending', 'es-connector', 'es-hype', 'es-parallelism'}
+ES_WORDS = {'de', 'la', 'que', 'el', 'en', 'y', 'los', 'del', 'las', 'por', 'un', 'una', 'para', 'con', 'es',
+            'se', 'su', 'al', 'lo', 'como', 'mas', 'pero', 'sus', 'este', 'esta', 'entre', 'cuando', 'muy',
+            'sin', 'sobre', 'tambien', 'nos', 'tiene', 'son', 'fue', 'han', 'hay', 'donde', 'porque'}
+EN_WORDS = {'the', 'and', 'of', 'to', 'is', 'in', 'that', 'it', 'for', 'was', 'with', 'as', 'on', 'are',
+            'this', 'be', 'by', 'have', 'from', 'at', 'not', 'but', 'they', 'you', 'we', 'his', 'her'}
+
+
+def es_norm(text):
+    out = []
+    for c in unicodedata.normalize('NFD', text.lower().replace(chr(0x2019), APOS)):
+        if unicodedata.category(c) != 'Mn':
+            out.append(c)
+    return unicodedata.normalize('NFC', ''.join(out))
+
+
+def is_spanish(text):
+    words = [w.strip('.,;:!?()[]{}"' + APOS + chr(0xBF) + chr(0xA1) + chr(0xAB) + chr(0xBB)) for w in es_norm(text).split()]
+    words = [w for w in words if w]
+    if len(words) < 5:
+        return False
+    es_n = sum(w in ES_WORDS for w in words)
+    en_n = sum(w in EN_WORDS for w in words)
+    marks = sum(text.count(c) for c in (chr(0xBF), chr(0xA1), chr(0xF1)))
+    return es_n + 2 * marks >= 3 and es_n + 2 * marks > 1.5 * en_n
+
+
 REVIEW = {'vague-link', 'notability', 'identifies-as', 'is-has-dodge', 'summary-ending', 'change-note', 'stiff-word'}
 SMALL = {'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'to', 'for', 'with', 'at', 'by', 'vs', 'from'}
 SUBJECTS = {'i', 'we', 'you', 'they', 'he', 'she', 'it', 'then'}
@@ -194,14 +252,16 @@ def check(text):
     vocab, soft = split(WORDS), split(SOFT)
     phrases = {tag: split(block) for tag, block in PHRASES.items()}
     ar_phrases = {tag: [ar_norm(p) for p in split(block)] for tag, block in AR_PHRASES.items()}
+    spanish = is_spanish(text)
+    es_phrases = {tag: split(block) for tag, block in ES_PHRASES.items()} if spanish else {}
     soft_seen, heads, table, prose = set(), [], [], []
     for n, line in enumerate(lines, 1):
         s = line.strip()
         low = line.lower().replace(chr(0x2019), APOS)
         add = lambda tag: hits.append((n, tag, s))
-        if EM in line: add('em-dash')
+        if EM in line: add('em-dash (review: the raya is normal in Spanish dialogue and asides)' if spanish else 'em-dash')
         if ' -- ' in line: add('double-hyphen dash')
-        if any(c in line for c in CURLY): add('curly quotes')
+        if any(c in line for c in CURLY): add('curly quotes (review: fine as second-level quotes in Spanish)' if spanish else 'curly quotes')
         if any(0x1F300 <= ord(c) <= 0x1FAFF or 0x2600 <= ord(c) <= 0x27BF or ord(c) in (0x2B50, 0x2705, 0x274C) for c in line):
             add('emoji')
         if line.count('**') >= 2 or line.count('__') >= 2: add('bold')
@@ -241,6 +301,11 @@ def check(text):
             for tag, plist in ar_phrases.items():
                 if any(ar_has(arl, p) for p in plist):
                     add(tag + (' (review)' if tag in AR_REVIEW else ''))
+        if spanish:
+            esl = es_norm(line)
+            for tag, plist in es_phrases.items():
+                if any(has(esl, p) for p in plist):
+                    add(tag + (' (review)' if tag in ES_REVIEW else ''))
         for i in range(len(line)):
             if line[i] == '[':
                 j = line.find(']', i)
@@ -280,13 +345,25 @@ def check(text):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        with open(sys.argv[1], encoding='utf-8') as fh:
-            src = fh.read()
+        try:
+            with open(sys.argv[1], 'rb') as fh:
+                raw = fh.read()
+        except OSError as err:
+            print('Cannot read ' + sys.argv[1] + ': ' + (err.strerror or str(err)), file=sys.stderr)
+            sys.exit(2)
+        src = raw.decode('utf-8', errors='replace')
+        if src.startswith(chr(0xFEFF)):
+            src = src[1:]
+        if chr(0xFFFD) in src and chr(0xFFFD).encode('utf-8') not in raw:
+            print('Warning: the file is not valid UTF-8; unreadable bytes were replaced. Save it as UTF-8 for an exact check.', file=sys.stderr)
     else:
         src = sys.stdin.read()
     found = check(src)
     for n, tag, s in found:
         print('L' + str(n).ljust(4), '[' + tag + ']', s[:100])
     print()
-    print(str(len(found)) + ' hits.' if found else 'No hits. Reread for inflated significance, vague claims and synonym cycling.')
+    if found:
+        print(str(len(found)) + (' hit.' if len(found) == 1 else ' hits.'))
+    else:
+        print('No hits. Reread for inflated significance, vague claims and synonym cycling.')
     sys.exit(1 if found else 0)

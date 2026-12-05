@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/build_zip.py . dist/humanize.zip
-      - run: gh release upload "${{ github.event.release.tag_name }}" dist/humanize.zip --clobber
+      - run: gh release upload "$TAG" dist/humanize.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

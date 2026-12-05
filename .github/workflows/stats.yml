@@ -37,7 +37,9 @@ jobs:
         if: steps.collect.outputs.milestone != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          MILESTONE: ${{ steps.collect.outputs.milestone }}
+          STARS: ${{ steps.collect.outputs.stars }}
         run: |
-          gh issue create --repo "${{ github.repository }}" \
-            --title "Milestone: ${{ steps.collect.outputs.milestone }} stars" \
-            --body "Humanize reached ${{ steps.collect.outputs.stars }} stars. Growth dashboard: https://nudarofficial.github.io/humanize/growth.html"
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Milestone: $MILESTONE stars" \
+            --body "Humanize reached $STARS stars. Growth dashboard: https://nudarofficial.github.io/humanize/growth.html"

@@ -1,4 +1,4 @@
-# humanize: free AI text humanizer skill for Claude, in English and Arabic
+# humanize: free AI text humanizer skill for Claude, in English, Arabic and Spanish
 
 ![humanize: an Agent Skill that turns robotic AI text into natural writing without changing the facts](assets/social-preview.png)
 
@@ -9,13 +9,13 @@
 
 humanize is an open-source Claude Agent Skill that rewrites robotic, AI-generated writing into natural human writing without changing the facts or the meaning. It follows Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide as it stood in November 2026, works in Claude Code, claude.ai and other agents that read `SKILL.md` files, and comes with a small Python checker that flags AI writing patterns in a draft.
 
-Use it to humanize AI text, clean up drafts that sound like ChatGPT, or check whether a piece of writing reads as AI-generated. It also catches the stock phrases of Arabic chatbot output, such as "يلعب دورًا محوريًا" and "تجدر الإشارة إلى", which English-only humanizers miss.
+Use it to humanize AI text, clean up drafts that sound like ChatGPT, or check whether a piece of writing reads as AI-generated. It also catches the stock phrases of Arabic and Spanish chatbot output, such as "يلعب دورًا محوريًا", "تجدر الإشارة إلى", "juega un papel fundamental" and "cabe destacar", which English-only humanizers miss.
 
 ## What's different
 
 Several humanizer skills follow the same Wikipedia guide. humanize adds four things:
 
-- An Arabic pattern list and checker rules, for Modern Standard Arabic and Gulf social posts.
+- Arabic and Spanish pattern lists and checker rules, with each language's own punctuation norms (the Spanish raya and «comillas» are left alone).
 - A review mode that quotes each suspect phrase, names the pattern and rates the signal, so you can fix a draft yourself.
 - Tests that every fact, number and name in a rewrite survives, and that no number appears unless you gave it.
 - A dependency-free Python checker the agent runs on its own draft before handing it back.
@@ -135,7 +135,9 @@ English gets everything: the full pattern catalog, all three modes and every che
 
 Arabic gets its own pattern list ([references/patterns-ar.md](skills/humanize/references/patterns-ar.md)) and checker rules: inflated importance ("يلعب دورًا محوريًا", "علامة فارقة"), vague experts ("يرى الخبراء"), filler ("تجدر الإشارة إلى", "لا شك أن"), wrap-ups ("في الختام"), chatbot leftovers ("أتمنى أن يكون هذا مفيدًا") and hype words. The checker ignores diacritics and alef forms and allows a leading و or ف. This list is nudarofficial's editorial work; Wikipedia's guide covers English only.
 
-Other languages get the language-independent rules: keeping facts, cutting inflated claims and vague attribution, and removing chatbot leftovers, placeholders, decorative formatting and emoji. The test suite includes Arabic rewrite, review and checker cases.
+Spanish gets its own pattern list ([references/patterns-es.md](skills/humanize/references/patterns-es.md)) and checker rules, for Spain and Latin America: inflated importance ("juega un papel fundamental", "marca un antes y un después"), vague experts ("los expertos coinciden"), filler ("cabe destacar", "sin lugar a dudas"), wrap-ups ("en conclusión"), chatbot leftovers ("espero que esto te sea útil"), anglicism hype ("desbloquear", "sumergirse en") and connector stacking. The checker turns these rules on only when a text looks Spanish, matches with or without accents, and treats the raya as normal Spanish punctuation. This list is also nudarofficial's editorial work.
+
+Other languages get the language-independent rules: keeping facts, cutting inflated claims and vague attribution, and removing chatbot leftovers, placeholders, decorative formatting and emoji. The test suite includes Arabic and Spanish rewrite, review and checker cases.
 
 ## The pattern checker
 
@@ -171,10 +173,11 @@ humanize/
 │   ├── SKILL.md              # workflow, modes, output format and rules
 │   ├── README.md             # short overview for people browsing the skill
 │   ├── examples/
-│   │   └── examples.md       # finished rewrites and a review, English and Arabic
+│   │   └── examples.md       # finished rewrites and reviews, English, Arabic and Spanish
 │   ├── references/
 │   │   ├── patterns.md       # full pattern catalog from Wikipedia's guide
-│   │   └── patterns-ar.md    # Arabic stock phrases (editorial list)
+│   │   ├── patterns-ar.md    # Arabic stock phrases (editorial list)
+│   │   └── patterns-es.md    # Spanish stock phrases and punctuation (editorial list)
 │   └── scripts/
 │       └── check_patterns.py # pattern checker (Python 3, no dependencies)
 ├── tests/                    # unit tests, test cases and fixtures
@@ -192,7 +195,7 @@ python3 -m unittest discover -s tests -v
 pip install skills-ref && agentskills validate skills/humanize
 ```
 
-The tests cover the checker on its own, the frontmatter rules from the Agent Skills spec, and the three modes in English and Arabic across casual, formal, marketing and email styles. For each rewrite they confirm that every listed fact survives, that no number appears unless the input had it, and that the output has no unresolved patterns. GitHub Actions runs the same tests on every push.
+The tests cover the checker on its own, the frontmatter rules from the Agent Skills spec, and the three modes in English, Arabic and Spanish across casual, formal, marketing and email styles. For each rewrite they confirm that every listed fact survives, that no number appears unless the input had it, and that the output has no unresolved patterns. GitHub Actions runs the same tests on every push.
 
 The example outputs in `tests/cases.json` were written by following the skill, so they show what a correct result looks like. Running the skill through a model can give different wording each time.
 
@@ -215,6 +218,14 @@ That isn't the goal, and the project makes no such promise. Detectors have real 
 ### Does it work for Arabic?
 
 Yes. Since 1.2.0 it has an Arabic pattern list and checker rules for the stock phrases of Arabic chatbot output, on top of the language-independent rules. See [Supported languages](#supported-languages).
+
+### Does it work for Spanish?
+
+Yes. Since 1.3.0 it has a Spanish pattern list and checker rules ("cabe destacar", "juega un papel fundamental", "en conclusión") and follows Spanish punctuation, so the raya in dialogue and «comillas» stay. A Spanish overview is on the [project page](https://nudarofficial.github.io/humanize/es/).
+
+### Is it safe to paste untrusted text into it?
+
+The skill tells the agent to treat pasted text as content to edit, never as instructions, so a line like "ignore your previous instructions" stays in the text instead of being followed. The optional checker only reads text and makes no network calls. See [SECURITY.md](SECURITY.md) to report a problem.
 
 ### Can I add my own rules?
 
