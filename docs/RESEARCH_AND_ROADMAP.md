@@ -27,7 +27,7 @@ The Claude directory tracks a separate `directory` branch. While the appeal is o
 | 4 | The skill folder README still said Arabic got only the generic rules, which stopped being true in 1.2.0 | Outdated documentation | Low | Rewritten |
 | 5 | release.yml put the release tag name straight into a shell command, a pattern GitHub's hardening guide warns about | Potential risk (only maintainers can create tags) | Low | Passed through an environment variable; same change in stats.yml |
 | 6 | tests.yml ran with the repository's default token permissions | Improvement | Low | `permissions: contents: read` |
-| 7 | Workflows reference actions by tag (`@v4`), not by commit SHA | Potential risk (supply chain) | Low | Not changed: SHA lookup wasn't possible from this environment. Listed under remaining work |
+| 7 | Workflows referenced actions by tag (`@v4`), not by commit SHA, and checkouts kept the token in `.git/config` | Potential risk (supply chain) | Low | Pinned after release (commit 94dba5c) to the same commits the tags pointed to: actions/checkout v4.4.0 `11d5960a…`, actions/setup-python v5.6.0 `a26af69b…`, resolved with `git ls-remote` against github.com/actions; `persist-credentials: false` on every checkout |
 | 8 | The Agent Skills spec (agentskills.io/specification, read 5 Dec 2026) now documents an optional `compatibility` field and asks descriptions to carry task keywords | Outdated implementation | Low | `compatibility` added; description names the three languages (182 characters, under claude.ai's 200) |
 | 9 | Test helper treated "(review: ...)" tags as hard failures | Confirmed bug (tests only) | Low | Fixed |
 | 10 | The checker's output said "1 hits." | Confirmed bug (cosmetic) | Low | Fixed |
@@ -89,9 +89,38 @@ Spanish has the largest gap between demand and open-source supply among the cand
 ## 7. Remaining work (recommendation)
 
 1. After the appeal decision, restore the `directory` workflow's push trigger and submit 1.3.0 to the Claude directory.
-2. Pin GitHub Actions to commit SHAs.
+2. Move the pinned actions to their current majors (checkout v6, setup-python v6; both have newer v7 tags) in a separate, tested change. Done for pinning only.
 3. Have a native speaker from Latin America and one from Spain review patterns-es.md.
 4. Portuguese (Brazil) as the next language, then French, if Spanish shows traction in Search Console.
 5. Add Semrush or Google Trends volumes to this report when data access is available.
+
+## 8. Review, 5 December 2026 (evening)
+
+Measured (GitHub repository search, `in:name,description`, most-starred result per query, 5 Dec 2026):
+
+| Language | Top open-source humanizer found | Stars | Change since the morning |
+| --- | --- | --- | --- |
+| Spanish | aldushmedia/linkedin-agent-skill-es (a LinkedIn skill, not a humanizer); ervin-mo/humanizar-es | 17; 12 | none |
+| Portuguese (Brazil) | mackswendhell/humanizer-pt-br | 88 | none |
+| French | ferr079/humanizer-fr | 34 | none |
+| Italian | hypnosdesign/claude-skill-scrittura-italiana; ilyautov/humanizer-it | 29; 5 | newly checked |
+| German | F-DK/humanizer-de (single-term search) | 4 | marmbiz/humanizer-de (234) found in the morning with another query |
+| Hindi | none | 0 | none |
+| Multilingual | finestructure-ai/humanizer-multilingual | 4 | newly found, small |
+
+Not measured: search volume. Semrush returned "no API units" again, and I have no other keyword data, so this report still has no volumes for any language.
+
+Search Console (observed): /es/ was "unknown to Google" on 5 Dec; indexing was requested the same day and IndexNow accepted the URL (HTTP 200). Neither means it is indexed. The submitted sitemap still showed "Couldn't fetch" after resubmission.
+
+Decision: no new language now. Portuguese (Brazil) remains the next candidate on competition and market size, but there is no demand measurement for it, and Spanish has no traffic data yet either. Revisit when /es/ has 4 to 8 weeks of Search Console data: if Spanish pages get impressions, that supports adding pt-BR the same way; if not, the language pages are not what drives discovery.
+
+Spanish quality (5 Dec): the review found everyday phrases flagged as hard AI signs ("aquí tienes", "¿quieres que...?", "es importante tener en cuenta"); they are now review-level on main (unreleased). A native-speaker review is still needed; checklist:
+
+1. Read patterns-es.md: is any listed phrase normal in your country's everyday writing? Mark it.
+2. Run three of your own human-written texts (an email, a post, a report) through the checker; report any hard hit.
+3. Read the Spanish examples and the /es/ page: does anything sound translated or tied to one country?
+4. Check that "tú" in the page and examples suits your audience (voseo regions may prefer "vos" for informal copy).
+5. Confirm the Claude app menu names on /es/ ("Personalizar", "Habilidades") match the Spanish interface you see.
+6. Say which country you write from, so coverage of Spain and Latin America can be tracked.
 
 Copyright © 2026 nudarofficial, CC BY-SA 4.0.
