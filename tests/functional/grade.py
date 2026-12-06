@@ -25,7 +25,7 @@ LOADED = re.compile(r'"name":\s*"Skill",\s*"input":\s*\{\s*"skill":\s*"humanize"
                     r'|activate_skill[^\n]{0,120}humanize'
                     r'|"tool":\s*"skill"[^\n]{0,300}humanize', re.I)
 BLOCKED = re.compile(r"hit your [\w-]+ limit|usage limit reached|rate limit exceeded|quota exceeded|exceeded your (current )?quota"
-                     r"|not logged in|please (log|sign) in|authentication (failed|required)|invalid api key|unauthorized", re.I)
+                     r"|not logged in|please (log|sign) in|authentication (failed|required)|invalid api key", re.I)  # same pattern as run-tests.ps1
 STRENGTH = re.compile(r'\b(strong|medium|weak|fuerte|media|débil|debil)\b|强|中等|弱', re.I)
 STRONG_LINE = re.compile(r'\b(strong|fuerte)\b|信号强|强信号|：强|: 强|（强）|\(强\)', re.I)
 NEGATED = re.compile(r'\b(no|not|none|sin|ningún|ninguna|nada)\b[^.\n]{0,30}\b(strong|fuerte)|没有[^。\n]{0,10}强|无[^。\n]{0,6}强', re.I)

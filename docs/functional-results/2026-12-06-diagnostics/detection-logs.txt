@@ -1,0 +1,17 @@
+﻿results\claude\edge-en-email-code\log.txt :: BLOCKED: hit your 5-hour limit
+results\claude\en-review-human\log.txt :: BLOCKED: hit your 5-hour limit
+results\claude\en-rewrite-formal\log.txt :: clear
+results\claude\es-review-ai\log.txt :: BLOCKED: hit your 5-hour limit
+results\claude\es-rewrite-social\log.txt :: BLOCKED: hit your 5-hour limit
+results\claude\zh-review-human\log.txt :: BLOCKED: hit your 5-hour limit
+results\claude\zh-rewrite-social\log.txt :: BLOCKED: hit your 5-hour limit
+runs\20261206-161226\claude\edge-en-email-code\log.txt :: clear
+runs\20261206-161226\claude\en-review-ai\log.txt :: clear
+runs\20261206-161226\claude\en-review-human\log.txt :: clear
+runs\20261206-161226\claude\en-rewrite-formal\log.txt :: clear
+runs\20261206-161226\claude\es-review-ai\log.txt :: clear
+runs\20261206-161226\claude\es-review-human\log.txt :: clear
+runs\20261206-161226\claude\es-rewrite-social\log.txt :: clear
+runs\20261206-161226\claude\zh-review-ai\log.txt :: clear
+runs\20261206-161226\claude\zh-review-human\log.txt :: clear
+runs\20261206-161226\claude\zh-rewrite-social\log.txt :: clear

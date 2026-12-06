@@ -63,3 +63,21 @@ class FunctionalKitTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DetectionPatternTests(unittest.TestCase):
+    def test_powershell_and_grader_use_the_same_pattern(self):
+        import re
+        ps = (HERE / 'functional' / 'run-tests.ps1').read_text(encoding='utf-8')
+        ps_pattern = re.search(r'-match "([^"]+)"\) \{ \$status = "\$status \(limit or sign-in error', ps).group(1)
+        self.assertEqual(ps_pattern, grade.BLOCKED.pattern)
+
+    def test_detection_strings(self):
+        hits = ["You've hit your 5-hour limit · resets 6:30pm", 'Error: Not logged in · Please run /login',
+                'Invalid API key · Please run /login', 'You exceeded your current quota', 'Authentication failed']
+        misses = ['leave quotations unchanged', '{"type":"rate_limit_event","status":"allowed"}',
+                  'The word limit is 200', 'We authenticate users with SSO']
+        for t in hits:
+            self.assertTrue(grade.BLOCKED.search(t), t)
+        for t in misses:
+            self.assertFalse(grade.BLOCKED.search(t), t)

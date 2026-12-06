@@ -1,0 +1,15 @@
+﻿pattern: hit your [\w-]+ limit|usage limit reached|rate limit exceeded|quota exceeded|exceeded your (current )?quota|not logged in|please (log|sign) in|authentication (failed|required)|invalid api key
+OK expect=True got=True :: You've hit your 5-hour limit Â· resets 6:30pm (Asia/Dubai)
+OK expect=True got=True :: You've hit your weekly limit Â· resets Mon 9:00am
+OK expect=True got=True :: Error: Not logged in Â· Please run /login
+OK expect=True got=True :: Invalid API key Â· Please run /login
+OK expect=True got=True :: ERROR: Quota exceeded for quota metric
+OK expect=True got=True :: You exceeded your current quota, please check your plan
+OK expect=True got=True :: Authentication failed: token expired
+OK expect=True got=True :: Please sign in to continue
+OK expect=False got=False :: leave quotations, code, citations unchanged
+OK expect=False got=False :: {"type":"rate_limit_event","rate_limit_info":{"status":"allowed"}}
+OK expect=False got=False :: Use straight quotes and quote the phrase
+OK expect=False got=False :: The word limit for this post is 200
+OK expect=False got=False :: We authenticate users with SSO in the app
+strings: 13 of 13 correct

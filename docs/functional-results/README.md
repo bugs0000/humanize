@@ -28,3 +28,11 @@ First kit (7 cases). en-rewrite-formal: Humanize loaded, all facts kept, no AI p
 ## Other agents
 
 Codex, GitHub Copilot CLI, Gemini CLI and OpenCode were not installed on the test PC in either run, so none of them has been functionally tested.
+
+## Diagnostics, 6 December 2026, 16:23 Dubai time (no functional tasks)
+
+Files: 2026-12-06-diagnostics/. One short Claude Code call plus local checks.
+
+- Detection pattern in run-tests.ps1, tested by PowerShell 5.1 on the PC: 13 of 13 strings correct (8 real limit and sign-in messages detected; "quotations", a rate_limit_event status line and 3 other ordinary sentences not detected). On the saved logs: run 1's 6 limit-blocked cases detected, its 1 completed case clear, all 10 run 2 cases clear. The Python grader gives the same results; a unit test now checks that both use the identical pattern.
+- Claude Code /context: 1M-token context; 57 skills in the listing using 8.4k tokens (0.8%), under the 1% listing budget.
+- Claude Code quoted its own listing: the Humanize description is present in full; no description was shortened or dropped. See proposals/activation-and-review-format.md.
