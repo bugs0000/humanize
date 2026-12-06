@@ -96,7 +96,8 @@ Tests: 32 pass (24 before), including false-positive tests in all four languages
 ### 3.3 Observed data (not estimates)
 
 - Google Search Console, 3 months to 5 December 2026: 133 impressions, 2 clicks, average position 11.3 across 46 countries; the largest were the United States (24 impressions), India (12), Egypt (8) and the United Kingdom (8). Too small to describe the audience.
-- Spanish page: "unknown to Google" on 5 December; indexing was requested the same day and IndexNow accepted the URL (HTTP 200). Neither confirms indexing.
+- Spanish page: "unknown to Google" on 5 December; indexing requested that day. On 6 December Search Console reported "URL is on Google, page is indexed" (confirmed).
+- Chinese page: "unknown to Google" on 6 December; indexing requested and IndexNow accepted the URL (HTTP 200). Not yet confirmed.
 - The submitted sitemap showed "Couldn't fetch" after resubmission on 5 December while the file returned HTTP 200. Not yet resolved.
 - Search volumes: none. The Semrush account returned "no API units" on 5 and 6 December.
 
@@ -113,16 +114,17 @@ No other language will be added. The earlier note that Brazilian Portuguese was 
 | Place | Version | Status |
 | --- | --- | --- |
 | GitHub main branch | 1.4.0 | All of the above |
-| GitHub releases | v1.3.1 latest until 1.4.0 is released | Release workflow attaches humanize.zip |
+| GitHub releases | v1.4.0 latest (6 December), humanize.zip sha256 ed02b5c4…73e0 | Built by the release workflow; contents identical to the skill folder |
 | Agensi | v1.3.1 submitted 6 December; review banner gone when checked in the early afternoon (Dubai time); no explicit approval message | Not updated to 1.4.0 until Agensi's review is confirmed |
 | Claude directory | 1.2.0 under appeal CASE-2FB35C73 | `directory` branch untouched at 80d5674 |
-| SkillsMP | Lists the GitHub repository | Updates from GitHub automatically, as far as I can tell |
+| SkillsMP | Lists the GitHub repository | Could not verify on 6 December: the site showed a bot check |
+| Awesome lists | BehiSecc/awesome-claude-skills #1667 and OmarSalah26/Awesome-Arabic-AI #15 | Both still open, waiting for their maintainers |
 
 ## 6. Remaining work
 
 1. Native-speaker review of the Arabic, Spanish and Chinese lists (Spain and Latin America for Spanish; Gulf and Levantine for Arabic).
 2. A larger, labelled test set per language, so false-positive rates can be measured instead of spot-checked.
-3. Resolve the Search Console sitemap fetch error and confirm indexing of /es/ and /zh/.
+3. Resolve the Search Console sitemap fetch error and confirm indexing of /zh/.
 4. Move GitHub Actions to their current majors (checkout v6, setup-python v6) in a separate tested change.
 5. After the Claude directory appeal is decided, restore the directory workflow's push trigger.
 
