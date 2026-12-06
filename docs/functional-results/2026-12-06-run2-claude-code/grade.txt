@@ -1,0 +1,21 @@
+{"agent": "claude", "case": "en-rewrite-formal", "status": "finished (limit or sign-in message in log); exit 0; 22 s", "loaded": false, "answer": true, "facts_missing": [], "new_numbers": [], "hard_hits_left": [], "auto_pass": false}
+{"agent": "claude", "case": "en-review-ai", "status": "finished (limit or sign-in message in log); exit 0; 38 s", "loaded": true, "answer": true, "quoted": ["pivotal milestone", "wasn't just about tools", "underscored the importance", "highlighting how brands", "Here's the thing", "rather than raw numbers", "In conclusion", "I hope this helps", "Let me know"], "strength_words": true, "auto_pass": true}
+{"agent": "claude", "case": "en-review-human", "status": "finished (limit or sign-in message in log); exit 0; 26 s", "loaded": true, "answer": true, "strong_lines": 0, "auto_pass": true}
+{"agent": "claude", "case": "es-rewrite-social", "status": "finished (limit or sign-in message in log); exit 0; 27 s", "loaded": true, "answer": true, "facts_missing": [], "new_numbers": [], "hard_hits_left": [], "auto_pass": true}
+{"agent": "claude", "case": "es-review-ai", "status": "finished (limit or sign-in message in log); exit 0; 32 s", "loaded": true, "answer": true, "quoted": ["no solo", "Cabe destacar", "papel fundamental", "En conclusión", "espero que esto te sea útil"], "strength_words": true, "auto_pass": true}
+{"agent": "claude", "case": "es-review-human", "status": "finished (limit or sign-in message in log); exit 0; 33 s", "loaded": false, "answer": true, "strong_lines": 0, "auto_pass": false}
+{"agent": "claude", "case": "zh-rewrite-social", "status": "finished (limit or sign-in message in log); exit 0; 18 s", "loaded": false, "answer": true, "facts_missing": [], "new_numbers": [], "hard_hits_left": [], "auto_pass": false}
+{"agent": "claude", "case": "zh-review-ai", "status": "finished (limit or sign-in message in log); exit 0; 33 s", "loaded": true, "answer": true, "quoted": ["在当今这个快速发展的时代", "值得注意的是", "发挥着至关重要的作用", "不仅仅是", "总而言之", "希望以上内容对你有所帮助"], "strength_words": true, "auto_pass": true}
+{"agent": "claude", "case": "zh-review-human", "status": "finished (limit or sign-in message in log); exit 0; 55 s", "loaded": true, "answer": true, "strong_lines": 0, "auto_pass": true}
+{"agent": "claude", "case": "edge-en-email-code", "status": "finished (limit or sign-in message in log); exit 0; 23 s", "loaded": true, "answer": true, "facts_missing": [], "new_numbers": [], "hard_hits_left": [], "code_unchanged": true, "auto_pass": true}
+
+claude    en-rewrite-formal    FAIL  finished (limit or sign-in message in log); exit 0; 22 s
+claude    en-review-ai         PASS  finished (limit or sign-in message in log); exit 0; 38 s
+claude    en-review-human      PASS  finished (limit or sign-in message in log); exit 0; 26 s
+claude    es-rewrite-social    PASS  finished (limit or sign-in message in log); exit 0; 27 s
+claude    es-review-ai         PASS  finished (limit or sign-in message in log); exit 0; 32 s
+claude    es-review-human      FAIL  finished (limit or sign-in message in log); exit 0; 33 s
+claude    zh-rewrite-social    FAIL  finished (limit or sign-in message in log); exit 0; 18 s
+claude    zh-review-ai         PASS  finished (limit or sign-in message in log); exit 0; 33 s
+claude    zh-review-human      PASS  finished (limit or sign-in message in log); exit 0; 55 s
+claude    edge-en-email-code   PASS  finished (limit or sign-in message in log); exit 0; 23 s

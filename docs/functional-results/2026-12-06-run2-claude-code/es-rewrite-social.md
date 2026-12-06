@@ -1,0 +1,1 @@
+¡Terminé el curso de Marketing Digital de Adobe y estoy muy contento! 🚀 Aprendí a usar varias herramientas, pero lo que más me llevo es una forma distinta de pensar. Donde más aprendí fue en el módulo de analítica. Si estás pensando en hacer el curso, ojalá esto te ayude a decidirte.

@@ -25,7 +25,7 @@ The kit in tests/functional runs ten tasks in each agent's own CLI: rewrites in 
 
 | Agent | Version | Machine | Result |
 | --- | --- | --- | --- |
-| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Incomplete. Run 1 (6 Dec, first 7-case kit): Humanize loaded on its own and en-rewrite-formal passed. The other six tasks returned no answer because the account hit its 5-hour usage limit. Run 2 is scheduled after the limit resets. |
+| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Run 2 (10 cases): 7 pass, 3 fail. Every case where Claude Code loaded Humanize passed (rewrites kept all facts, reviews found the AI phrases, no false positives on plain English or Chinese, code block untouched). In 3 cases Claude Code answered without loading the skill. Details: [functional-results](functional-results/README.md). |
 | OpenAI Codex | not installed on the test PC | | Not functionally tested |
 | GitHub Copilot CLI | not installed on the test PC | | Not functionally tested |
 | Gemini CLI | not installed on the test PC | | Not functionally tested |

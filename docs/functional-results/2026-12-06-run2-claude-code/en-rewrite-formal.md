@@ -1,0 +1,1 @@
+At 828 metres, the Burj Khalifa shows how big Dubai's ambitions are and how fast the city has changed. Since it was completed in 2010, it has become one of the main reasons people visit the city, drawing millions of visitors every year.

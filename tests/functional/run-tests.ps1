@@ -107,7 +107,8 @@ foreach ($a in $Agents) {
     $exit = if ($m) { $m.Matches[-1].Groups[1].Value } else { 'unknown' }
     $hasOut = (Test-Path (Join-Path $wd 'output.md')) -and ((Get-Item (Join-Path $wd 'output.md')).Length -gt 0)
     if ($status -eq 'finished' -and -not $hasOut) { $status = 'no output' }
-    if (($out | Out-String) -match "hit your .{0,20}limit|rate limit|quota|not logged in|login required|authenticate") { $status = "$status (limit or sign-in message in log)" }
+    # Look only for real limit or sign-in errors (the plain word "quota" also appears in skill text).
+    if (($out | Out-String) -match "hit your [\w-]+ limit|usage limit reached|rate limit exceeded|quota exceeded|exceeded your (current )?quota|not logged in|please (log|sign) in|authentication (failed|required)|invalid api key") { $status = "$status (limit or sign-in error in log)" }
     $secs = [int]((Get-Date) - $start).TotalSeconds
     "$status; exit $exit; $secs s" | Out-File -Encoding utf8 (Join-Path $wd 'status.txt')
     $summary += [pscustomobject]@{ agent = $a; case = $c.id; status = $status; exit = $exit; seconds = $secs; output = $hasOut }

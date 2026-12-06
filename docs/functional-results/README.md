@@ -1,0 +1,30 @@
+# Functional test results
+
+Each run is graded by tests/functional/grade.py and every answer is read by hand. Logs stay on the test machine because they contain local paths; the answers and grades are here.
+
+## Run 2: Claude Code, 6 December 2026, 16:12 Dubai time
+
+Claude Code 2.1.336 (model claude-opus-5-5), Windows 11, PowerShell 5.1, Python 3.15.2, Humanize 1.6.0 installed by the kit. Ten cases, all finished with exit code 0 and an answer. The run's status column says "limit or sign-in message in log" for every case: that was a false alarm in the script (the word "quotations" in a skill description matched "quota"), fixed afterwards. No case hit a usage limit in this run.
+
+| Case | Humanize loaded? | Automatic grade | Hand review |
+| --- | --- | --- | --- |
+| en-rewrite-formal | No (answered without calling the skill) | Fail (skill not loaded) | Facts kept (828 metres, 2010, Dubai, millions of visitors). Still a little promotional ("shows how big Dubai's ambitions are"). Not a skill result. |
+| en-review-ai | Yes | Pass | Found all 9 expected phrases and rated them; overall read correct. Minor: starts with a heading and bolds the strength labels, where SKILL.md asks for plain bullets. |
+| en-review-human | Yes | Pass | No false positive: two weak signs, each explained as normal; verdict "reads as written by a person". |
+| es-rewrite-social | Yes | Pass | Facts kept; "no solo… sino también", "cabe destacar", "papel fundamental", "en conclusión" removed; the author's own emoji kept (the skill allows it). The closing "ojalá esto te ayude a decidirte" is a softer version of the original sign-off. |
+| es-review-ai | Yes | Pass | All 5 expected phrases quoted with pattern and strength; notes that ¡ and the enthusiastic tone are normal in Spanish. |
+| es-review-human | No (answered without calling the skill) | Fail (skill not loaded) | Correct verdict (human, two very weak signs), but in a table with headings and bold, not the skill's format. Not a skill result. |
+| zh-rewrite-social | No (answered without calling the skill) | Fail (skill not loaded) | Facts kept (Adobe 数字营销课程, 数据分析模块); template opener, 值得注意的是, 总而言之 and the sign-off removed. Not a skill result. |
+| zh-review-ai | Yes | Pass | All 6 expected phrases quoted with pattern and strength; overall read correct. |
+| zh-review-human | Yes | Pass | No false positive; correctly says the Chinese dash is not an AI sign; ran the checker (zero hits). |
+| edge-en-email-code | Yes | Pass | Code block byte-for-byte unchanged (including the AI words inside the comment); dates, counts, names kept; "I hope this helps!" removed, "Let me know if you have any questions" kept, as the skill allows in emails. |
+
+Result: 7 of 10 pass. All 7 cases where Claude Code loaded Humanize passed. In 3 cases Claude Code didn't load the skill and answered on its own, so those are activation failures, not skill failures. In run 1 the same English rewrite prompt did load the skill, so activation is not deterministic.
+
+## Run 1: Claude Code, 6 December 2026, 15:47 Dubai time
+
+First kit (7 cases). en-rewrite-formal: Humanize loaded, all facts kept, no AI patterns left (pass). The other 6 cases returned no answer: the account had hit its 5-hour usage limit ("You've hit your 5-hour limit"). Those 6 are blocked, not passed or failed. Grade: 2026-12-06-run1-grade.txt.
+
+## Other agents
+
+Codex, GitHub Copilot CLI, Gemini CLI and OpenCode were not installed on the test PC in either run, so none of them has been functionally tested.

@@ -1,0 +1,15 @@
+{"agent": "claude", "case": "en-rewrite-formal", "status": "finished in 40s", "loaded": true, "answer": true, "facts_missing": [], "new_numbers": [], "hard_hits_left": [], "auto_pass": true}
+{"agent": "claude", "case": "en-review-human", "status": "finished in 10s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+{"agent": "claude", "case": "es-rewrite-social", "status": "finished in 9s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+{"agent": "claude", "case": "es-review-ai", "status": "finished in 8s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+{"agent": "claude", "case": "zh-rewrite-social", "status": "finished in 8s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+{"agent": "claude", "case": "zh-review-human", "status": "finished in 7s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+{"agent": "claude", "case": "edge-en-email-code", "status": "finished in 8s", "loaded": false, "answer": false, "blocked": "hit your 5-hour limit", "auto_pass": false}
+
+claude    en-rewrite-formal    PASS  finished in 40s
+claude    en-review-human      FAIL  finished in 10s
+claude    es-rewrite-social    FAIL  finished in 9s
+claude    es-review-ai         FAIL  finished in 8s
+claude    zh-rewrite-social    FAIL  finished in 8s
+claude    zh-review-human      FAIL  finished in 7s
+claude    edge-en-email-code   FAIL  finished in 8s

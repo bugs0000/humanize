@@ -24,6 +24,8 @@ LOADED = re.compile(r'"name":\s*"Skill",\s*"input":\s*\{\s*"skill":\s*"humanize"
                     r'|humanize[\\/]+SKILL\.md'
                     r'|activate_skill[^\n]{0,120}humanize'
                     r'|"tool":\s*"skill"[^\n]{0,300}humanize', re.I)
+BLOCKED = re.compile(r"hit your [\w-]+ limit|usage limit reached|rate limit exceeded|quota exceeded|exceeded your (current )?quota"
+                     r"|not logged in|please (log|sign) in|authentication (failed|required)|invalid api key|unauthorized", re.I)
 STRENGTH = re.compile(r'\b(strong|medium|weak|fuerte|media|débil|debil)\b|强|中等|弱', re.I)
 STRONG_LINE = re.compile(r'\b(strong|fuerte)\b|信号强|强信号|：强|: 强|（强）|\(强\)', re.I)
 NEGATED = re.compile(r'\b(no|not|none|sin|ningún|ninguna|nada)\b[^.\n]{0,30}\b(strong|fuerte)|没有[^。\n]{0,10}强|无[^。\n]{0,6}强', re.I)
@@ -46,11 +48,16 @@ def grade(run):
             log = read(d / 'log.txt')
             r = dict(agent=agent_dir.name, case=c['id'], status=read(d / 'status.txt').strip(),
                      loaded=bool(LOADED.search(log)), answer=bool(out.strip()))
+            blocked = BLOCKED.search(log)
+            if blocked:
+                r['blocked'] = blocked.group(0)
             checks = [r['loaded'], r['answer']]
             if out and c['kind'].startswith('rewrite'):
                 r['facts_missing'] = [f for f in c['facts'] if f.lower() not in out.lower()]
                 r['new_numbers'] = sorted(set(DIG.findall(out)) - set(DIG.findall(inp)))
-                r['hard_hits_left'] = sorted({t for _, t, _ in cp.check(out) if '(review' not in t})
+                # The skill keeps the author's own emoji, so an emoji only counts if the input had none.
+                had_emoji = any(t == 'emoji' for _, t, _ in cp.check(inp))
+                r['hard_hits_left'] = sorted({t for _, t, _ in cp.check(out) if '(review' not in t and not (t == 'emoji' and had_emoji)})
                 checks += [not r['facts_missing'], not r['new_numbers'], not r['hard_hits_left']]
                 if c['kind'] == 'rewrite-code':
                     code = re.search(r'```bash\n(.*?)```', inp, re.S).group(1)
