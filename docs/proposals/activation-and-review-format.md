@@ -29,11 +29,11 @@ Current (191 characters):
 
 > Use when asked to humanize AI text, make writing sound natural or less like ChatGPT, polish a draft, or check if text sounds AI-generated. English, Spanish, Chinese. Keeps every fact.
 
-Proposed (199 characters):
+Proposed (200 characters, the claude.ai upload limit):
 
-> Use when asked to humanize AI text, make writing sound natural, polish a draft, or check if text sounds AI-generated. Applies a sourced catalog of AI writing patterns. English, Spanish, Chinese. Keeps every fact.
+> Use when asked to humanize AI text, make writing sound natural, polish a draft or check if text sounds AI-generated. Uses a sourced catalog of AI writing signs. English, Spanish, Chinese. Keeps facts.
 
-It keeps the trigger phrases first (Claude Code's advice: put the key use case first), drops "or less like ChatGPT" to stay under claude.ai's 200-character limit, and adds one factual sentence about what loading the skill provides. It claims nothing new: the catalog and its sources are in references/. It doesn't widen the triggers, so it shouldn't fire on unrelated tasks.
+It keeps the trigger phrases first (Claude Code's advice: put the key use case first), drops "or less like ChatGPT" and shortens "Keeps every fact" to "Keeps facts" to stay within claude.ai's 200-character limit, and adds one factual sentence about what loading the skill provides. It claims nothing new: the catalog and its sources are in references/. It doesn't widen the triggers, so it shouldn't fire on unrelated tasks.
 
 Rejected options:
 
