@@ -100,7 +100,7 @@ Humanize 是一个 [Agent Skill](https://agentskills.io/specification)：它把 
 npx skills add nudarofficial/humanize
 ```
 
-也可以把 `skills/humanize` 复制到智能体读取 skill 的文件夹里。
+也可以用 GitHub CLI（skill 命令尚在预览阶段）：`gh skill install nudarofficial/humanize humanize`，或者把 `skills/humanize` 复制到智能体读取 skill 的文件夹里。
 
 </details>
 

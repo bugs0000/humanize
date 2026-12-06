@@ -114,7 +114,7 @@
 npx skills add nudarofficial/humanize
 ```
 
-أو انسخ المجلد `skills/humanize` إلى مجلد المهارات الذي يقرأ منه وكيلك.
+أو استخدم GitHub CLI (أمر المهارات في مرحلة المعاينة): `gh skill install nudarofficial/humanize humanize`، أو انسخ المجلد `skills/humanize` إلى مجلد المهارات الذي يقرأ منه وكيلك.
 
 </details>
 

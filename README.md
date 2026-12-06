@@ -102,7 +102,7 @@ Chinese support is new in 1.4.0. Other languages get the language-independent ru
 npx skills add nudarofficial/humanize
 ```
 
-Or copy `skills/humanize` into the folder your agent reads skills from.
+With the GitHub CLI (skill command in preview): `gh skill install nudarofficial/humanize humanize`. Or copy `skills/humanize` into the folder your agent reads skills from.
 
 </details>
 

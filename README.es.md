@@ -100,7 +100,7 @@ El chino es nuevo en la versión 1.4.0. Los demás idiomas reciben solo las regl
 npx skills add nudarofficial/humanize
 ```
 
-También puedes copiar `skills/humanize` en la carpeta de skills de tu agente.
+Con la CLI de GitHub (comando de skills en vista previa): `gh skill install nudarofficial/humanize humanize`. También puedes copiar `skills/humanize` en la carpeta de skills de tu agente.
 
 </details>
 
