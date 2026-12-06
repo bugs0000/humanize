@@ -174,5 +174,51 @@
    "es-chatbot",
    "es-parallelism"
   ]
+ },
+ {
+  "id": "zh-rewrite-social-post",
+  "mode": "rewrite",
+  "language": "zh",
+  "style": "Chinese social post",
+  "input": "🚀 在当今这个快速发展的时代，学习新技能显得尤为重要！我终于完成了 Adobe 数字营销课程。值得注意的是，数据分析模块在我的学习中发挥着至关重要的作用，为我的职业规划注入了新的活力。这不仅仅是一门课程，更是一次思维方式的深刻变革。总而言之，希望以上内容对你有所帮助！",
+  "output": "我学完了 Adobe 数字营销课程。收获最大的是数据分析模块，学完以后，我对自己的职业方向想得更清楚了。这门课也改变了我想问题的方式。如果你也在考虑报这门课，希望这篇能帮上一点忙。",
+  "required_facts": [
+   "Adobe 数字营销课程",
+   "数据分析模块"
+  ]
+ },
+ {
+  "id": "zh-rewrite-formal",
+  "mode": "rewrite",
+  "language": "zh",
+  "style": "Chinese formal",
+  "input": "上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。",
+  "output": "上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。",
+  "required_facts": [
+   "上海交通大学",
+   "1896"
+  ]
+ },
+ {
+  "id": "zh-review-social-post",
+  "mode": "review",
+  "language": "zh",
+  "style": "Chinese social post",
+  "input_from": "zh-rewrite-social-post",
+  "expected_tags": [
+   "emoji",
+   "zh-filler",
+   "zh-significance",
+   "zh-chatbot",
+   "zh-parallelism"
+  ]
+ },
+ {
+  "id": "zh-review-human-paragraph",
+  "mode": "review",
+  "language": "zh",
+  "style": "plain human paragraph",
+  "fixture": "zh_human_paragraph.md",
+  "expected_tags": []
  }
 ]

@@ -1,10 +1,12 @@
 # Pattern catalog
 
-Source: Wikipedia, "Signs of AI writing" (WP:AISIGNS) and its Style and Markup subpages, by Wikipedia contributors and WikiProject AI Cleanup, read in full on 22 November 2026. https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing . This file adapts that material and is shared under CC BY-SA 4.0 (see LICENSE). Adaptation copyright © 2026 nudarofficial.
+Source: Wikipedia, "Signs of AI writing" (WP:AISIGNS) and its Style and Markup subpages, by Wikipedia contributors and WikiProject AI Cleanup, first read in full on 22 November 2026 and read again in full on 6 December 2026 (the page was last edited that day). https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing . This file adapts that material and is shared under CC BY-SA 4.0 (see LICENSE). Adaptation copyright © 2026 nudarofficial.
 
-Contents: Content, Language, Style and formatting, Talking to the user inside the deliverable, Sources citations and links, Messages replies and change notes, Hooks in social copy, Older signs, Not reliable signs, Wikipedia only.
+Contents: Content, Language, Style and formatting, Talking to the user inside the deliverable, Sources citations and links, Messages replies and change notes, Hooks in social copy, Older signs, Not reliable signs, Signs of human writing, Differences between models, Wikipedia only.
 
 Everything the Wikipedia page lists, grouped for writing. The checker script catches the surface forms; the rest needs a reread. Wikipedia-only items are at the end.
+
+The page is "descriptive, not prescriptive": observations, not rules, and only potential signs of a deeper problem. As of October 2026 it names the most common signs in new AI text as Markdown, AI edit summaries, hedging disclaimers about sources, vague connection or association, and undue emphasis on how primary sources identify the subject. Human readers are poor judges (one 2025 study found people no better than chance, though frequent chatbot users did much better), and detectors have real error rates, so never treat one sign as proof.
 
 ## Content
 
@@ -33,7 +35,7 @@ Everything the Wikipedia page lists, grouped for writing. The checker script cat
 - Negative parallelisms: "not only X but also Y", "it's not just X, it's Y", "it's not X, it's Y", "no X, no Y, just Z", and the reversed "Y rather than X" that 2026 output overuses. A plain "but" is fine. The tell is the corrective frame that implies the reader had it wrong, or the same balanced "praised X but criticized Y" in every sentence.
 - Defining a list or broad topic as if it were a thing ("Historic churches of Lamont County refers to...").
 - Rule of three: adjective triplets, three short phrases in a row, "X, Y and Z" used to make thin analysis look complete. It stands out most where nobody would bother with flourishes, like a quick message or an edit summary.
-- 2026 rhythm: heavy use of periods and commas, with sentences held between about 8 and 20 words.
+- 2026 rhythm: heavy use of periods and commas, with sentences held between about 8 and 20 words. The page tags this line as resting on an unreliable source, so treat it as a weak sign.
 
 ## Style and formatting
 
@@ -70,6 +72,8 @@ Everything the Wikipedia page lists, grouped for writing. The checker script cat
 - When answering criticism: claiming human effort to play down AI use, asking critics to list exactly what to fix, dismissing concerns as "unsubstantiated speculation", telling critics to focus on content instead.
 - Splitting a message into titled sections when a few sentences would do, and citing rules or policies that don't exist.
 - Canned change notes: refined, enhanced, enriched, streamlined, improved clarity/flow/readability, ensured neutrality, "in compliance with", "while preserving the original meaning", "added sourced/verified content", "addressed reviewer feedback", lists of template or parameter names. Say what changed, briefly and specifically.
+- Procedural notes about what wasn't changed: preserved, retained, avoided, ensured, "aimed to". People rarely mention what they left alone; a model told to keep something says so.
+- Stress on the sources instead of the content: "added sourced information", "with independent/secondary sources", "improved attribution". Say what the new text says.
 
 ## Hooks in social copy
 
@@ -77,14 +81,33 @@ A list posted on the page's talk page adds these, and they're common in AI-writt
 
 ## Older signs (rarer now, still avoid)
 
-- Brochure promotion: boasts a, vibrant, rich, profound, enhancing, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking, renowned, featuring, diverse array.
+The page moved these to "Historical indicators" by December 2026. They still show up in output from older or cheaper models.
+
+- Brochure promotion (2023 to 2025): boasts a, vibrant, rich, profound, enhancing, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking, renowned, featuring, diverse array. Newer models rarely write like this unless asked, though their content can still be promotional in what it chooses to include (awards, coverage).
 - Section summaries and "Conclusion" sections ("In summary", "In conclusion", "Overall", "To sum up").
-- Em dashes, especially spaced ones used for punch. This skill avoids them entirely.
-- Elegant variation: a new label for the same thing in each sentence ("the company", "the firm", "the tech giant", "the innovator").
+- Em dashes (2022 to September 2026), especially spaced ones used for punch. Since September 2026 the newest models often avoid them completely, and the resulting all-commas-and-periods punctuation has become a sign of its own. A July 2026 study found that among current models only Claude used em dashes more than professional writers. This skill keeps English text free of em dashes as a house style and uses colons, semicolons, parentheses and question marks so the rhythm doesn't go flat.
+- Knowledge-cutoff lines and refusals ("As an AI language model").
+- Text that stops mid-sentence, and citation access dates older than the edit.
+- Elegant variation: a new label for the same thing in each sentence ("the company", "the firm", "the tech giant", "the innovator"). Careful: many writers are taught at school to avoid repeating words (the page gives Italian schools as an example), so on its own this says little.
 
 ## Not reliable signs (don't over-correct)
 
 The page lists these as weak or misleading signals: perfect grammar, a mix of casual and formal registers, "bland" or "robotic" prose, formal or academic words in general, transition words on their own, missing citations, odd wikitext glitches and correct wikitext. Don't make writing worse to avoid them. Good grammar stays, and so do transitions where they help a reader follow along.
+
+## Signs of human writing
+
+The page lists constructions that, over 25 years of Wikipedia, have been more common in human text than in AI text. Keep them; don't edit them out.
+
+- Plain "is" and "has" sentences: "there is a", "it has a".
+- Plain words over stiff synonyms: wrote (not authored), moved (not relocated), used (not utilized), tried (not attempted), died (not passed away).
+- Superlatives and definite claims when they're true: "one of the best", "is the only", "was the first".
+- Qualifiers and intensifiers: very, perhaps, tends to.
+- A few wordy constructions people use: "as a result of", "in order to", "all of the", "a part of", "the fact that".
+- The ability to explain your own choices. If someone can say why they wrote something, that points to a person.
+
+## Differences between models
+
+Each model has its own idiolect. ChatGPT and Grok lean toward broad context and longer answers; Gemini and Claude tend to be more concise. Grok overuses scientific-sounding words (causal, empirical, correlate). Signs that fit one model may not fit another, so judge clusters, not single words.
 
 ## Wikipedia only
 

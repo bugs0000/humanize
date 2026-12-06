@@ -129,7 +129,8 @@ class SkillFileTests(unittest.TestCase):
 
     def test_referenced_files_exist(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        for ref in ('references/patterns.md', 'references/patterns-ar.md', 'references/patterns-es.md', 'scripts/check_patterns.py', 'examples/examples.md'):
+        for ref in ('references/patterns.md', 'references/patterns-ar.md', 'references/patterns-es.md',
+                    'references/patterns-zh.md', 'scripts/check_patterns.py', 'examples/examples.md'):
             self.assertIn(ref, text)
             self.assertTrue((SKILL / ref).exists(), ref)
 
@@ -161,6 +162,49 @@ class SkillFileTests(unittest.TestCase):
         text = ("¿Quieres que te envíe el informe mañana por la mañana? Aquí tienes el enlace al formulario. "
                 "Es importante tener en cuenta el presupuesto antes de firmar. No dudes en llamarme si hace falta.")
         self.assertEqual(hard(text), [])
+
+    def test_chinese_patterns(self):
+        dirty = ('在当今这个快速发展的时代，值得注意的是，人工智能在教育中发挥着至关重要的作用，'
+                 '为课堂注入了新的活力。有专家指出，这不仅仅是技术升级，更是一场变革。总而言之，希望以上内容对您有所帮助！')
+        found = tags(dirty)
+        for tag in ('zh-filler', 'zh-significance', 'zh-weasel', 'zh-chatbot', 'zh-summary-ending (review)',
+                    'zh-template-opener (review)'):
+            self.assertIn(tag, found)
+        self.assertTrue(any(t.startswith('zh-parallelism') for t in found))
+        self.assertIn('zh-significance', tags('这一举措开启了城市发展的新篇章。'))
+        self.assertIn('zh-significance', tags('它在行业中扮演着举足轻重的角色。'))
+        self.assertEqual(tags('他在话剧里扮演哈姆雷特的角色，演了三场。'), [])
+
+    def test_chinese_clean_text_and_punctuation(self):
+        clean = '上周三我们给初二的两个班试用了新系统，一共 86 个学生。英语作文还是得老师自己看——系统给的分数她不太信。'
+        self.assertEqual(tags(clean), [])
+        self.assertEqual(tags('他说：“明天见。”然后就走了。我们等到九点才散。'), [])
+        self.assertTrue(any('half-width' in t for t in tags('今天开会,大家都到了.明天继续讨论预算问题')))
+
+    def test_chinese_everyday_phrases_are_review_only(self):
+        text = ('会议定在周四下午三点。以下是需要带的材料：身份证、学生证和两张照片。'
+                '他不是不想来，而是那天要加班。这个项目对公司具有重要意义，大家辛苦了。')
+        self.assertEqual(hard(text), [])
+
+    def test_japanese_is_not_checked_as_chinese(self):
+        self.assertEqual(tags('今日は東京で会議があり、新しい計画について話し合いました。'), [])
+
+    def test_english_everyday_email_is_review_only(self):
+        email = ("Hi Sam, here's a draft of the budget. Let me know if the numbers look off. We no longer need "
+                 "the second projector, so I cut it rather than leave it at zero. Would you like to meet Thursday?")
+        self.assertEqual(hard(email), [])
+
+    def test_ai_vocab_counts_only_in_clusters(self):
+        self.assertEqual(hard('The landscape photo shows the hills behind the school.'), [])
+        found = tags('This crucial study offers a vibrant, intricate tapestry of results.')
+        self.assertTrue(any(t.startswith('ai-vocab cluster') for t in found))
+
+    def test_arabic_everyday_phrases_are_review_only(self):
+        text = 'هل تريد أن نلتقي يوم الخميس؟ لا تتردد في الاتصال بي إذا تغير الموعد.'
+        self.assertEqual(hard(text), [])
+
+    def test_hidden_note_flagged(self):
+        self.assertTrue(any(t.startswith('hidden note') for t in tags('Intro text. <!-- expand this once sources exist -->')))
 
     def test_spanish_rules_skip_english(self):
         self.assertFalse(cp.is_spanish('We met on Thursday at the library and talked about the plan for the term.'))

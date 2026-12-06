@@ -1,6 +1,6 @@
 # Examples
 
-Finished results that follow this skill, in English, Arabic and Spanish. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
+Finished results that follow this skill, in English, Arabic, Spanish and Chinese. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
 ## Rewrite: formal paragraph (English)
 
@@ -126,6 +126,40 @@ Output:
 - "no solo me enseñó herramientas, sino también": the "not only X but also Y" frame. Medium.
 - "En conclusión, espero que esto te sea útil": wrap-up ending plus a chatbot sign-off. Strong.
 - Rocket emoji and the excited opener "¡Estoy emocionado de compartir": social-post habits. Weak on their own.
+
+Several strong signs together; this reads as AI-written.
+
+## Rewrite: social post (Chinese)
+
+Input:
+
+> 🚀 在当今这个快速发展的时代，学习新技能显得尤为重要！我终于完成了 Adobe 数字营销课程。值得注意的是，数据分析模块在我的学习中发挥着至关重要的作用，为我的职业规划注入了新的活力。这不仅仅是一门课程，更是一次思维方式的深刻变革。总而言之，希望以上内容对你有所帮助！
+
+Output:
+
+> 我学完了 Adobe 数字营销课程。收获最大的是数据分析模块，学完以后，我对自己的职业方向想得更清楚了。这门课也改变了我想问题的方式。如果你也在考虑报这门课，希望这篇能帮上一点忙。
+
+## Rewrite: formal sentence (Chinese)
+
+Input:
+
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
+
+Output:
+
+> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+
+## Review: social post (Chinese)
+
+Input: the Chinese social post above.
+
+Output:
+
+- "值得注意的是": filler that announces a point instead of making it. Strong.
+- "发挥着至关重要的作用", "注入了新的活力": inflated significance. Strong together.
+- "这不仅仅是一门课程，更是一次思维方式的深刻变革": the "不仅仅是……更是" frame. Medium.
+- "总而言之，希望以上内容对你有所帮助": wrap-up plus a chatbot sign-off. Strong.
+- "在当今这个快速发展的时代" and the rocket emoji: template opener and social-post habit. Weak on their own.
 
 Several strong signs together; this reads as AI-written.
 
