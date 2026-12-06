@@ -1,19 +1,26 @@
 <div align="center">
 
-# Humanize
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg">
+  <img src="assets/hero-zh-light.svg" width="100%" alt="Humanize 把“它在高等教育发展进程中扮演着举足轻重的角色。”改写成“它在高等教育的发展中有重要地位。”">
+</picture>
 
-免费开源的 AI 文本润色技能（skill），适用于 Claude 和其他智能体，支持英语、阿拉伯语、西班牙语和简体中文。
-
-[English](README.md) · [العربية](README.ar.md) · [Español](README.es.md) · 简体中文
+[English](README.md) · [العربية](README.ar.md) · [Español](README.es.md) · **简体中文**
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
-[![最新版本](https://img.shields.io/github/v/release/nudarofficial/humanize)](https://github.com/nudarofficial/humanize/releases/latest)
-[![代码: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![文本: CC BY-SA 4.0](https://img.shields.io/badge/text-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
+[![最新版本](https://img.shields.io/github/v/release/nudarofficial/humanize?color=3fae6b)](https://github.com/nudarofficial/humanize/releases/latest)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-1d1f24)](https://agentskills.io/specification)
+[![License: MIT + CC BY-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA%204.0-lightgrey)](LICENSE)
 
 </div>
 
-Humanize 是一个 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及针对这四种语言的 AI 写作研究。它可以在 Claude Code、Claude 应用和任何能读取 `SKILL.md` 的智能体里使用。
+Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、阿拉伯语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。
+
+```bash
+npx skills add nudarofficial/humanize
+```
+
+这一条命令会为你电脑上找到的智能体安装它。各个智能体的命令见[兼容的智能体](#兼容的智能体)。
 
 ## 一览
 
@@ -81,28 +88,20 @@ Humanize 是一个 [Agent Skill](https://agentskills.io/specification)：它把 
 
 中文支持从 1.4.0 版开始。其他语言只适用通用规则：保留事实，删掉夸大的意义和含糊的归因，去掉聊天机器人残留和装饰性格式。
 
-## 安装
+## 兼容的智能体
 
-<details open>
-<summary>Claude Code（插件）</summary>
+| 智能体 | 安装 | 状态 |
+| --- | --- | --- |
+| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| Claude 应用 | 上传 [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip)，步骤见下方 | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
+| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>或 `gh skill install nudarofficial/humanize humanize`（预览） | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| Grok Build（原 Cursor） | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
+| 其他支持 Agent Skills 的客户端 | 把 `skills/humanize` 复制到该智能体的 skills 文件夹 | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
 
-```text
-/plugin marketplace add nudarofficial/humanize
-/plugin install humanize@humanize
-```
-
-</details>
-
-<details>
-<summary>任何支持 skill 的智能体（Codex、Cursor、Gemini CLI、GitHub Copilot 等）</summary>
-
-```bash
-npx skills add nudarofficial/humanize
-```
-
-也可以用 GitHub CLI（skill 命令尚在预览阶段）：`gh skill install nudarofficial/humanize humanize`，或者把 `skills/humanize` 复制到智能体读取 skill 的文件夹里。
-
-</details>
+已测试：2026 年 12 月 6 日用该智能体自己的命令行工具安装或列出了这个技能（未登录，所以只验证了加载，没有实际运行模型）。仅查阅文档：只对照了官方文档。版本、命令和来源见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)（英文）。
 
 <details>
 <summary>Claude 应用（claude.ai、桌面版、手机版）</summary>
@@ -114,19 +113,30 @@ npx skills add nudarofficial/humanize
 </details>
 
 <details>
-<summary>Claude Code（手动复制）</summary>
+<summary>手动安装（任何智能体）</summary>
 
 ```bash
 git clone https://github.com/nudarofficial/humanize.git
-mkdir -p ~/.claude/skills
-cp -r humanize/skills/humanize ~/.claude/skills/humanize
+mkdir -p ~/.agents/skills
+cp -r humanize/skills/humanize ~/.agents/skills/humanize
 ```
+
+请复制整个文件夹，而不只是 `SKILL.md`：模式清单和检查脚本都在它旁边。
+
+| 智能体 | 个人技能（所有项目） | 单个项目 |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills` | `.claude/skills` |
+| OpenAI Codex | `~/.agents/skills` | `.agents/skills` |
+| GitHub Copilot | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills`, `.agents/skills`, `.claude/skills` |
+| Gemini CLI | `~/.gemini/skills`, `~/.agents/skills` | `.gemini/skills`, `.agents/skills` |
+| OpenCode | `~/.config/opencode/skills`, `~/.agents/skills` | `.opencode/skills`, `.agents/skills` |
+| Grok Build | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
 
 </details>
 
 ## 怎么用
 
-请求和技能描述对得上时，技能会自动启用；在 Claude Code 里也可以用 `/humanize` 直接调用。用文本本身的语言提要求就行。
+请求和技能描述对得上时，技能会自动启用。想直接调用，在 Claude Code 或 GitHub Copilot 里输入 `/humanize`，在 Codex 里输入 `$humanize`。用文本本身的语言提要求就行。
 
 ```text
 把这段话改得自然一点，保留所有数字和名称。
@@ -168,6 +178,7 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 | 技能说明 | [SKILL.md](skills/humanize/SKILL.md) |
 | 模式清单 | [英语](skills/humanize/references/patterns.md) · [阿拉伯语](skills/humanize/references/patterns-ar.md) · [西班牙语](skills/humanize/references/patterns-es.md) · [中文](skills/humanize/references/patterns-zh.md) |
 | 研究、来源和路线图 | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
+| 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/) · [English](https://nudarofficial.github.io/humanize/) · [العربية](https://nudarofficial.github.io/humanize/ar/) · [Español](https://nudarofficial.github.io/humanize/es/) |
 | 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
@@ -188,7 +199,7 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 <details>
 <summary>什么是 Agent Skill？</summary>
 
-一个带 `SKILL.md` 文件的文件夹，告诉 AI 智能体怎么完成某一类任务。智能体启动时只读简短的描述，需要时才加载其余内容。
+一个带 `SKILL.md` 文件的文件夹，告诉 AI 智能体怎么完成某一类任务。智能体启动时只读简短的描述，需要时才加载其余内容。Claude Code、Claude 应用、Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 等许多智能体都支持这个格式。
 
 </details>
 

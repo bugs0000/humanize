@@ -330,8 +330,17 @@ def check(text):
     zh_lines = [l for l in lines if is_chinese_line(l)]
     chinese = len(''.join(zh_lines)) >= 0.5 * len(''.join(lines)) if zh_lines else False
     soft_seen, vocab_seen, heads, table, prose = set(), set(), [], [], []
+    fence = False
     for n, line in enumerate(lines, 1):
         s = line.strip()
+        # Code blocks are left as written, so skip them. The opening fence line
+        # is still checked, which catches leaked markup such as ```wikitext.
+        if s.startswith(('```', '~~~')):
+            fence = not fence
+            if not fence:
+                continue
+        elif fence:
+            continue
         low = line.lower().replace(chr(0x2019), APOS)
         add = lambda tag: None if (n, tag, s) in hits else hits.append((n, tag, s))
         zh_line = is_chinese_line(line)
@@ -447,7 +456,23 @@ def check(text):
     return hits
 
 
+def _decode(raw):
+    # Read input as UTF-8 whatever the console's code page is, so Arabic and
+    # Chinese text works on Windows and in agents that pipe the output.
+    src = raw.decode('utf-8', errors='replace')
+    if src.startswith(chr(0xFEFF)):
+        src = src[1:]
+    if chr(0xFFFD) in src and chr(0xFFFD).encode('utf-8') not in raw:
+        print('Warning: the input is not valid UTF-8; unreadable bytes were replaced. Save it as UTF-8 for an exact check.', file=sys.stderr)
+    return src
+
+
 if __name__ == '__main__':
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError):
+            pass
     if len(sys.argv) > 1:
         try:
             with open(sys.argv[1], 'rb') as fh:
@@ -455,13 +480,9 @@ if __name__ == '__main__':
         except OSError as err:
             print('Cannot read ' + sys.argv[1] + ': ' + (err.strerror or str(err)), file=sys.stderr)
             sys.exit(2)
-        src = raw.decode('utf-8', errors='replace')
-        if src.startswith(chr(0xFEFF)):
-            src = src[1:]
-        if chr(0xFFFD) in src and chr(0xFFFD).encode('utf-8') not in raw:
-            print('Warning: the file is not valid UTF-8; unreadable bytes were replaced. Save it as UTF-8 for an exact check.', file=sys.stderr)
     else:
-        src = sys.stdin.read()
+        raw = sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read().encode('utf-8', errors='replace')
+    src = _decode(raw)
     found = check(src)
     for n, tag, s in found:
         print('L' + str(n).ljust(4), '[' + tag + ']', s[:100])

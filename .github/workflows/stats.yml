@@ -5,12 +5,13 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
-permissions:
-  contents: write
-  issues: write
+permissions: {}
 jobs:
   stats:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push stats.csv to the stats branch
+      issues: write # open an issue at a star milestone
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -25,8 +26,10 @@ jobs:
         id: collect
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/collect_stats.py "${{ github.repository }}" "$RUNNER_TEMP/stats.csv"
+        run: python tools/collect_stats.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/stats.csv"
       - name: Save to the stats branch
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
           git init -q -b stats
@@ -34,7 +37,7 @@ jobs:
           git config user.email "nudarofficial@users.noreply.github.com"
           cp "$RUNNER_TEMP/stats.csv" stats.csv
           git add stats.csv && git commit -q -m "Stats for $(date -u +%F)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stats
+          git push -f "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats
       - name: Announce a milestone
         if: steps.collect.outputs.milestone != ''
         env:

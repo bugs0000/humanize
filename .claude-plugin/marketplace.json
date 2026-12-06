@@ -4,6 +4,9 @@
     "name": "nudarofficial",
     "url": "https://github.com/nudarofficial"
   },
+  "metadata": {
+    "description": "Humanize: an Agent Skill that rewrites AI-generated text so it reads naturally and keeps every fact. English, Arabic, Spanish and Chinese."
+  },
   "plugins": [
     {
       "name": "humanize",

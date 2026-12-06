@@ -1,10 +1,10 @@
 # Humanize
 
-> Free, open-source Agent Skill for Claude and other AI agents that rewrites AI-generated text so it reads like a person wrote it, keeps every fact, number and name, and reviews text for signs of AI writing. Supports English, Arabic, Spanish and Simplified Chinese. Based on Wikipedia's Signs of AI writing guide (read 6 December 2026) and published research on AI writing in each language. Maintained by nudarofficial.
+> Free, open-source Agent Skill that rewrites AI-generated text so it reads like a person wrote it, keeps every fact, number and name, and reviews text for signs of AI writing. Supports English, Arabic, Spanish and Simplified Chinese. Based on Wikipedia's Signs of AI writing guide (read 6 December 2026) and published research on AI writing in each language. Works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md. Maintained by nudarofficial.
 
 Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It judges signs in context: chatbot leftovers, leaked citation code and placeholders count on their own; AI vocabulary, inflated significance and template phrases count only in clusters; formal register, perfect grammar and each language's normal punctuation (the Spanish raya, the Chinese dash) are not signs. It makes no promise about AI detectors.
 
-Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin marketplace add nudarofficial/humanize` then `/plugin install humanize@humanize`, or upload humanize.zip from the latest GitHub release in the Claude apps.
+Install: `npx skills add nudarofficial/humanize` (Codex, GitHub Copilot, OpenCode, Grok Build and other agents), in Gemini CLI `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize`, or in Claude Code `/plugin marketplace add nudarofficial/humanize` then `/plugin install humanize@humanize`, or upload humanize.zip from the latest GitHub release in the Claude apps.
 
 ## Docs
 
@@ -16,6 +16,7 @@ Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin mar
 - [Chinese patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-zh.md): Simplified Chinese "AI味" patterns and Chinese punctuation norms, editorial list with sources
 - [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and reviews in all four languages
 - [Research and roadmap](https://github.com/nudarofficial/humanize/blob/main/docs/RESEARCH_AND_ROADMAP.md): sources with dates, what each supports, and open questions
+- [Compatibility](https://github.com/nudarofficial/humanize/blob/main/docs/COMPATIBILITY.md): agents tested on 6 December 2026, install commands and skill folders, with official sources
 - [Changelog](https://github.com/nudarofficial/humanize/blob/main/CHANGELOG.md)
 
 ## Project pages

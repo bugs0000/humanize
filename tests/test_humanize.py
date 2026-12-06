@@ -203,6 +203,12 @@ class SkillFileTests(unittest.TestCase):
         text = 'هل تريد أن نلتقي يوم الخميس؟ لا تتردد في الاتصال بي إذا تغير الموعد.'
         self.assertEqual(hard(text), [])
 
+    def test_code_blocks_are_skipped(self):
+        text = 'Run this:\n\n```python\n# delve into the tapestry\nx = 1\n```\n\nThat is all.\n'
+        self.assertEqual(tags(text), [])
+        self.assertIn('chatbot-markup', tags('```wikitext\n{{cite}}\n```\n'))
+        self.assertTrue(any('delve' in t for t in tags('```\nx\n```\nWe delve into it.\n')))
+
     def test_hidden_note_flagged(self):
         self.assertTrue(any(t.startswith('hidden note') for t in tags('Intro text. <!-- expand this once sources exist -->')))
 

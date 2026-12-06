@@ -11,6 +11,8 @@ if os.environ.get('GITHUB_TOKEN'):
     headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
 
 def get(url):
+    if not url.startswith('https://'):
+        raise ValueError('https only: ' + url)
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return json.load(r)
 

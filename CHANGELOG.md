@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0 (6 December 2026)
+
+- Cross-platform: the same skill folder is now documented and tested for Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI and OpenCode, and documented for the Claude apps and Grok Build (formerly Cursor). docs/COMPATIBILITY.md records what was tested, with which version, and the official source for each agent's skill folders.
+- SKILL.md: no Claude-specific wording; the checker command notes `py` or `python` on Windows. The skill's behavior and rules are unchanged.
+- Checker fix: output and piped input are now UTF-8 whatever the console code page is. Before, Arabic or Chinese text crashed the checker on consoles set to cp1252, which is common on Windows when an agent captures the output.
+- Checker: fenced code blocks are skipped, since the skill leaves code as written; the opening fence line is still checked for leaked markup such as ```wikitext.
+- Claude Code marketplace manifest has a description, so `claude plugin validate` passes with no warnings.
+- README redesigned in all four languages: animated before-and-after banner (light and dark, still when the reader asks for reduced motion), one-line install, a "Works with" table that marks tested and documented agents, and manual install folders for each agent.
+- Project pages, structured data and llms.txt describe the skill as an Agent Skill for any compatible agent and list the Gemini CLI command.
+- Project pages: scrollable command boxes can be reached with the keyboard (axe-core reports no WCAG A/AA issues on any of the four pages).
+- Maintenance: workflows grant write permissions per job instead of workflow-wide and pass the token through environment variables; the stats script only fetches https URLs.
+- Tests: 44 (was 32), including a new tests/test_compat.py: spec-only frontmatter, name and description limits, portable file names, installs into each agent's documented folder, non-UTF-8 consoles, matching versions, and the same install commands in every README.
+
 ## 1.4.0 (6 December 2026)
 
 - Chinese (Simplified) support: references/patterns-zh.md and checker rules for "AI味": inflated significance, vague sources, false-logic connectors, 首先…其次…最后 templates, template openers and wrap-ups, buzzwords, stacked parallel frames, pseudo-scientific metaphors and chatbot leftovers. Chinese punctuation is respected: the Chinese dash and Chinese quotation marks are not flagged; half-width punctuation inside Chinese is marked for review. Japanese text is not checked as Chinese.

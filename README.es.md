@@ -1,19 +1,26 @@
 <div align="center">
 
-# Humanize
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-es-dark.svg">
+  <img src="assets/hero-es-light.svg" width="100%" alt="Humanize reescribe 'Desempeña un papel crucial en el panorama académico' como 'Tiene un peso importante en la vida académica'">
+</picture>
 
-Habilidad (skill) gratuita y de código abierto para Claude y otros agentes que convierte el texto generado por IA en texto natural, en inglés, árabe, español y chino.
-
-[English](README.md) · [العربية](README.ar.md) · Español · [简体中文](README.zh-CN.md)
+[English](README.md) · [العربية](README.ar.md) · **Español** · [简体中文](README.zh-CN.md)
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
-[![Última versión](https://img.shields.io/github/v/release/nudarofficial/humanize)](https://github.com/nudarofficial/humanize/releases/latest)
-[![Código: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Texto: CC BY-SA 4.0](https://img.shields.io/badge/text-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
+[![Última versión](https://img.shields.io/github/v/release/nudarofficial/humanize?color=3fae6b)](https://github.com/nudarofficial/humanize/releases/latest)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-1d1f24)](https://agentskills.io/specification)
+[![License: MIT + CC BY-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA%204.0-lightgrey)](LICENSE)
 
 </div>
 
-Humanize es una [Agent Skill](https://agentskills.io/specification) que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en cada uno de sus cuatro idiomas. Funciona en Claude Code, en las apps de Claude y en cualquier agente que lea archivos `SKILL.md`.
+Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, árabe, español y chino. La misma carpeta funciona en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`.
+
+```bash
+npx skills add nudarofficial/humanize
+```
+
+Ese comando la instala en los agentes que encuentre en tu equipo. Los comandos de cada agente están en [Compatible con](#compatible-con).
 
 ## De un vistazo
 
@@ -81,28 +88,20 @@ Estos pares salen de los ejemplos que comprueban las pruebas, en [`tests/cases.j
 
 El chino es nuevo en la versión 1.4.0. Los demás idiomas reciben solo las reglas generales: conservar los datos, quitar la importancia inflada y las atribuciones vagas, y eliminar restos de chatbot y formato decorativo.
 
-## Instalación
+## Compatible con
 
-<details open>
-<summary>Claude Code (plugin)</summary>
+| Agente | Instalación | Estado |
+| --- | --- | --- |
+| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| Apps de Claude | Sube [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip); pasos más abajo | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
+| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>o `gh skill install nudarofficial/humanize humanize` (vista previa) | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| Grok Build (antes Cursor) | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
+| Otros clientes de Agent Skills | Copia `skills/humanize` en la carpeta de skills del agente | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
 
-```text
-/plugin marketplace add nudarofficial/humanize
-/plugin install humanize@humanize
-```
-
-</details>
-
-<details>
-<summary>Cualquier agente compatible con skills (Codex, Cursor, Gemini CLI, GitHub Copilot y otros)</summary>
-
-```bash
-npx skills add nudarofficial/humanize
-```
-
-Con la CLI de GitHub (comando de skills en vista previa): `gh skill install nudarofficial/humanize humanize`. También puedes copiar `skills/humanize` en la carpeta de skills de tu agente.
-
-</details>
+Probado: la propia CLI del agente instaló o listó la skill el 6 de diciembre de 2026 (sin iniciar sesión, así que cubre la carga, no una ejecución del modelo). Según la documentación: revisado solo con la documentación oficial. Versiones, comandos y fuentes en [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (en inglés).
 
 <details>
 <summary>Apps de Claude (claude.ai, escritorio, móvil)</summary>
@@ -114,19 +113,30 @@ Con la CLI de GitHub (comando de skills en vista previa): `gh skill install nuda
 </details>
 
 <details>
-<summary>Claude Code (copia manual)</summary>
+<summary>Instalación manual (cualquier agente)</summary>
 
 ```bash
 git clone https://github.com/nudarofficial/humanize.git
-mkdir -p ~/.claude/skills
-cp -r humanize/skills/humanize ~/.claude/skills/humanize
+mkdir -p ~/.agents/skills
+cp -r humanize/skills/humanize ~/.agents/skills/humanize
 ```
+
+Copia la carpeta entera, no solo `SKILL.md`: las listas de patrones y el verificador van al lado.
+
+| Agente | Tus skills (todos los proyectos) | Un proyecto |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills` | `.claude/skills` |
+| OpenAI Codex | `~/.agents/skills` | `.agents/skills` |
+| GitHub Copilot | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills`, `.agents/skills`, `.claude/skills` |
+| Gemini CLI | `~/.gemini/skills`, `~/.agents/skills` | `.gemini/skills`, `.agents/skills` |
+| OpenCode | `~/.config/opencode/skills`, `~/.agents/skills` | `.opencode/skills`, `.agents/skills` |
+| Grok Build | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
 
 </details>
 
 ## Cómo usarla
 
-La skill se activa sola cuando la petición encaja, o puedes llamarla con `/humanize` en Claude Code. Escribe la petición en el idioma del texto.
+La skill se activa sola cuando la petición encaja. Para llamarla por su nombre, escribe `/humanize` en Claude Code o GitHub Copilot, o `$humanize` en Codex. Escribe la petición en el idioma del texto.
 
 ```text
 Humaniza este post de LinkedIn y conserva todas las cifras.
@@ -168,6 +178,7 @@ Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve tambi�
 | Instrucciones de la skill | [SKILL.md](skills/humanize/SKILL.md) |
 | Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Árabe](skills/humanize/references/patterns-ar.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
 | Investigación, fuentes y hoja de ruta | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
+| Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | Versiones y cambios | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/) · [English](https://nudarofficial.github.io/humanize/) · [العربية](https://nudarofficial.github.io/humanize/ar/) · [中文](https://nudarofficial.github.io/humanize/zh/) |
 | También en | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
@@ -188,7 +199,7 @@ La lista completa, con fechas y lo que respalda cada fuente, está en las [notas
 <details>
 <summary>¿Qué es una Agent Skill?</summary>
 
-Una carpeta con un archivo `SKILL.md` que da a un agente de IA instrucciones para un tipo de tarea. El agente lee la descripción breve al arrancar y carga el resto solo cuando la petición lo necesita.
+Una carpeta con un archivo `SKILL.md` que da a un agente de IA instrucciones para un tipo de tarea. El agente lee la descripción breve al arrancar y carga el resto solo cuando la petición lo necesita. Claude Code, las apps de Claude, Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y muchos otros agentes admiten el formato.
 
 </details>
 

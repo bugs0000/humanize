@@ -2,20 +2,27 @@
 
 <div align="center">
 
-# Humanize
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-ar-dark.svg">
+  <img src="assets/hero-ar-light.svg" width="100%" alt="يعيد Humanize كتابة «تلعب الجامعة دورًا محوريًا في المشهد التعليمي المتطور» لتصبح «للجامعة دور مهم في التعليم»">
+</picture>
 
-مهارة (skill) مجانية ومفتوحة المصدر لـ Claude وغيره من الوكلاء، تحوّل النص المكتوب بالذكاء الاصطناعي إلى كتابة طبيعية، بالعربية والإنجليزية والإسبانية والصينية.
-
-[English](README.md) · العربية · [Español](README.es.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · **العربية** · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
-[![أحدث إصدار](https://img.shields.io/github/v/release/nudarofficial/humanize)](https://github.com/nudarofficial/humanize/releases/latest)
-[![الشيفرة: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![النص: CC BY-SA 4.0](https://img.shields.io/badge/text-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
+[![أحدث إصدار](https://img.shields.io/github/v/release/nudarofficial/humanize?color=3fae6b)](https://github.com/nudarofficial/humanize/releases/latest)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-1d1f24)](https://agentskills.io/specification)
+[![License: MIT + CC BY-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA%204.0-lightgrey)](LICENSE)
 
 </div>
 
-‏Humanize مهارة وكيل ([Agent Skill](https://agentskills.io/specification)) تعيد صياغة النص الذي كتبه الذكاء الاصطناعي ليبدو كأن إنسانًا كتبه، دون أن تغيّر أي معلومة أو رقم أو اسم. تستند إلى دليل ويكيبيديا [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (قُرئ كاملًا في 6 ديسمبر 2026) وإلى أبحاث منشورة عن كتابة الذكاء الاصطناعي في كل لغة من لغاتها الأربع. تعمل في Claude Code وتطبيقات Claude وأي وكيل يقرأ ملفات `SKILL.md`.
+‏Humanize مهارة وكيل مفتوحة ([Agent Skill](https://agentskills.io/specification)) تعيد صياغة النص الذي كتبه الذكاء الاصطناعي ليبدو كأن إنسانًا كتبه، دون أن تغيّر أي معلومة أو رقم أو اسم. تستند إلى دليل ويكيبيديا [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (قُرئ كاملًا في 6 ديسمبر 2026) وإلى أبحاث منشورة عن كتابة الذكاء الاصطناعي بالإنجليزية والعربية والإسبانية والصينية. المجلد نفسه يعمل في Claude Code وتطبيقات Claude وOpenAI Codex وGitHub Copilot وGemini CLI وOpenCode وGrok Build، وفي أي وكيل آخر يقرأ ملفات `SKILL.md`.
+
+```bash
+npx skills add nudarofficial/humanize
+```
+
+هذا الأمر الواحد يثبّت المهارة للوكلاء الموجودين على جهازك. أمر كل وكيل على حدة في قسم [يعمل مع](#يعمل-مع).
 
 ## نظرة سريعة
 
@@ -95,28 +102,20 @@
 
 دعم الصينية جديد في الإصدار 1.4.0. أما اللغات الأخرى فتطبَّق عليها القواعد العامة فقط: الحفاظ على المعلومات، وحذف تضخيم الأهمية والإسناد المبهم، وإزالة بقايا روبوتات المحادثة والتنسيق الزخرفي.
 
-## التثبيت
+## يعمل مع
 
-<details open>
-<summary>Claude Code (إضافة)</summary>
+| الوكيل | التثبيت | الحالة |
+| --- | --- | --- |
+| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
+| تطبيقات Claude | ارفع [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip)، والخطوات أدناه | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> حسب التوثيق |
+| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
+| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>أو `gh skill install nudarofficial/humanize humanize` (تجريبي) | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
+| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
+| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
+| Grok Build (اسمه سابقًا Cursor) | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> حسب التوثيق |
+| وكلاء آخرون يدعمون Agent Skills | انسخ `skills/humanize` إلى مجلد المهارات لدى الوكيل | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> حسب التوثيق |
 
-```text
-/plugin marketplace add nudarofficial/humanize
-/plugin install humanize@humanize
-```
-
-</details>
-
-<details>
-<summary>أي وكيل يدعم المهارات (Codex وCursor وGemini CLI وGitHub Copilot وغيرها)</summary>
-
-```bash
-npx skills add nudarofficial/humanize
-```
-
-أو استخدم GitHub CLI (أمر المهارات في مرحلة المعاينة): `gh skill install nudarofficial/humanize humanize`، أو انسخ المجلد `skills/humanize` إلى مجلد المهارات الذي يقرأ منه وكيلك.
-
-</details>
+«مُختبَر» تعني أن أداة الوكيل نفسه ثبّتت المهارة أو أدرجتها في قائمة مهاراته يوم 6 ديسمبر 2026 (دون تسجيل دخول، فالاختبار يغطي التحميل لا تشغيل النموذج). «حسب التوثيق» تعني أننا راجعنا التوثيق الرسمي فقط. الإصدارات والأوامر والمصادر في [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (بالإنجليزية).
 
 <details>
 <summary>تطبيقات Claude (claude.ai وسطح المكتب والهاتف)</summary>
@@ -128,19 +127,30 @@ npx skills add nudarofficial/humanize
 </details>
 
 <details>
-<summary>Claude Code (نسخ يدوي)</summary>
+<summary>تثبيت يدوي (لأي وكيل)</summary>
 
 ```bash
 git clone https://github.com/nudarofficial/humanize.git
-mkdir -p ~/.claude/skills
-cp -r humanize/skills/humanize ~/.claude/skills/humanize
+mkdir -p ~/.agents/skills
+cp -r humanize/skills/humanize ~/.agents/skills/humanize
 ```
+
+انسخ المجلد كاملًا لا ملف `SKILL.md` وحده، فقوائم الأنماط وأداة الفحص موجودة بجانبه.
+
+| الوكيل | مهاراتك (لكل المشاريع) | مشروع واحد |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills` | `.claude/skills` |
+| OpenAI Codex | `~/.agents/skills` | `.agents/skills` |
+| GitHub Copilot | `~/.copilot/skills`, `~/.agents/skills` | `.github/skills`, `.agents/skills`, `.claude/skills` |
+| Gemini CLI | `~/.gemini/skills`, `~/.agents/skills` | `.gemini/skills`, `.agents/skills` |
+| OpenCode | `~/.config/opencode/skills`, `~/.agents/skills` | `.opencode/skills`, `.agents/skills` |
+| Grok Build | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
 
 </details>
 
 ## طريقة الاستخدام
 
-تعمل المهارة تلقائيًا حين يتوافق طلبك معها، ويمكنك استدعاؤها مباشرة بالأمر `/humanize` في Claude Code. اكتب طلبك بلغة النص نفسه.
+تعمل المهارة تلقائيًا حين يتوافق طلبك معها. لاستدعائها بالاسم اكتب `/humanize` في Claude Code أو GitHub Copilot، أو `$humanize` في Codex. اكتب طلبك بلغة النص نفسه.
 
 ```text
 أعد صياغة هذا المنشور بأسلوب طبيعي، واحتفظ بكل الأرقام والأسماء.
@@ -186,6 +196,7 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 | تعليمات المهارة | [SKILL.md](skills/humanize/SKILL.md) |
 | قوائم الأنماط | [العربية](skills/humanize/references/patterns-ar.md) · [الإنجليزية](skills/humanize/references/patterns.md) · [الإسبانية](skills/humanize/references/patterns-es.md) · [الصينية](skills/humanize/references/patterns-zh.md) |
 | البحث والمصادر وخطة العمل | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
+| التوافق وسجل الاختبارات | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | الإصدارات وسجل التغييرات | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
 | صفحة المشروع | [العربية](https://nudarofficial.github.io/humanize/ar/) · [English](https://nudarofficial.github.io/humanize/) · [Español](https://nudarofficial.github.io/humanize/es/) · [中文](https://nudarofficial.github.io/humanize/zh/) |
 | متوفرة أيضًا على | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
@@ -205,7 +216,7 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 <details>
 <summary>ما مهارة الوكيل (Agent Skill)؟</summary>
 
-مجلد فيه ملف `SKILL.md` يعطي وكيل الذكاء الاصطناعي تعليمات لنوع واحد من المهام. يقرأ الوكيل الوصف القصير عند بدء التشغيل، ولا يحمّل الباقي إلا حين يحتاجه الطلب.
+مجلد فيه ملف `SKILL.md` يعطي وكيل الذكاء الاصطناعي تعليمات لنوع واحد من المهام. يقرأ الوكيل الوصف القصير عند بدء التشغيل، ولا يحمّل الباقي إلا حين يحتاجه الطلب. تدعم هذه الصيغة Claude Code وتطبيقات Claude وCodex وGitHub Copilot وGemini CLI وOpenCode وGrok Build ووكلاء آخرون كثيرون.
 
 </details>
 

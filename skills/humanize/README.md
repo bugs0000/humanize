@@ -1,6 +1,6 @@
 # humanize
 
-An Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts. It works in Claude Code, the Claude apps and other agents that read SKILL.md files.
+An Agent Skill that rewrites robotic, AI-generated text into natural human writing without changing the facts. It follows the open Agent Skills format, so the same folder works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md files.
 
 What it does:
 
