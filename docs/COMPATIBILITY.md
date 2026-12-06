@@ -21,17 +21,17 @@ The checker was also run from a copy of the skill in each documented folder, and
 
 ## Functional tests (real tasks)
 
-The kit in tests/functional runs seven tasks in each agent's own CLI: English, Spanish and Chinese rewrites, reviews of AI-written and human-written text, and an email with a code block. It grades each answer for facts kept, invented numbers, AI patterns left and code left untouched.
+The kit in tests/functional runs ten tasks in each agent's own CLI: rewrites in English, Spanish and Chinese, reviews of AI-written text (false negatives) and of plain text (false positives) in each language, and an email with a code block. tests/functional/grade.py checks facts kept, invented numbers, AI patterns left, code left untouched and quoted phrases; every answer is also read by hand.
 
 | Agent | Version | Machine | Result |
 | --- | --- | --- | --- |
-| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Partial. Humanize loaded on its own (Skill tool called with "humanize", even with two other humanizer skills installed). English rewrite passed: every fact kept, no new numbers, no AI patterns left. The other six tasks returned nothing because the account reached its 5-hour usage limit; they will be re-run. |
-| OpenAI Codex | not installed | | Not functionally tested |
-| GitHub Copilot CLI | not installed | | Not functionally tested |
-| Gemini CLI | not installed | | Not functionally tested |
-| OpenCode | not installed | | Not functionally tested |
+| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Incomplete. Run 1 (6 Dec, first 7-case kit): Humanize loaded on its own and en-rewrite-formal passed. The other six tasks returned no answer because the account hit its 5-hour usage limit. Run 2 is scheduled after the limit resets. |
+| OpenAI Codex | not installed on the test PC | | Not functionally tested |
+| GitHub Copilot CLI | not installed on the test PC | | Not functionally tested |
+| Gemini CLI | not installed on the test PC | | Not functionally tested |
+| OpenCode | not installed on the test PC | | Not functionally tested |
 
-Installation and loading (above) are a different, weaker claim than these results. An agent is marked as functionally tested only when its own CLI completed the tasks.
+An agent counts as functionally tested only when its own CLI completed the tasks and the answers were graded. Install and loading tests (above) are a weaker claim.
 
 ## Documented, not tested here
 

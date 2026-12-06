@@ -1,0 +1,1 @@
+¿El texto de input.txt suena escrito por una IA? Revísalo: cita las frases concretas, di qué patrón siguen y qué tan fuerte es cada señal. No lo reescribas. Guarda la revisión en output.md y luego muéstrala.

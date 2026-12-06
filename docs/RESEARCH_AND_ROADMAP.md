@@ -106,6 +106,8 @@ The current status of every listing is kept in docs/COMPATIBILITY.md and in each
 
 ## 6. Remaining work
 
+- Root robots.txt: GitHub Pages serves nudarofficial.github.io/ only from a repository named nudarofficial.github.io, which doesn't exist (the root returns 404). The file at /humanize/robots.txt is not read by crawlers as the site's robots.txt. With no root file, crawlers treat the whole host as allowed, which is what this project wants; a root file is only needed to add rules or point to the sitemap from the root.
+
 1. Native-speaker review of the Spanish and Chinese lists (Spain and Latin America for Spanish).
 2. A larger, labelled test set per language, so false-positive rates can be measured instead of spot-checked.
 3. Resolve the Search Console sitemap fetch error and confirm indexing of /zh/.

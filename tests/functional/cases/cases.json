@@ -12,6 +12,23 @@
   ]
  },
  {
+  "id": "en-review-ai",
+  "lang": "en",
+  "kind": "review-ai",
+  "facts": [],
+  "must_quote": [
+   "pivotal milestone",
+   "wasn't just about tools",
+   "underscored the importance",
+   "highlighting how brands",
+   "Here's the thing",
+   "rather than raw numbers",
+   "In conclusion",
+   "I hope this helps",
+   "Let me know"
+  ]
+ },
+ {
   "id": "en-review-human",
   "lang": "en",
   "kind": "review-human",
@@ -30,7 +47,21 @@
   "id": "es-review-ai",
   "lang": "es",
   "kind": "review-ai",
-  "facts": []
+  "facts": [],
+  "must_quote": [
+   "no solo",
+   "Cabe destacar",
+   "papel fundamental",
+   "En conclusión",
+   "espero que esto te sea útil"
+  ]
+ },
+ {
+  "id": "es-review-human",
+  "lang": "es",
+  "kind": "review-human",
+  "facts": [],
+  "must_quote": []
  },
  {
   "id": "zh-rewrite-social",
@@ -39,6 +70,20 @@
   "facts": [
    "Adobe 数字营销课程",
    "数据分析模块"
+  ]
+ },
+ {
+  "id": "zh-review-ai",
+  "lang": "zh",
+  "kind": "review-ai",
+  "facts": [],
+  "must_quote": [
+   "在当今这个快速发展的时代",
+   "值得注意的是",
+   "发挥着至关重要的作用",
+   "不仅仅是",
+   "总而言之",
+   "希望以上内容对你有所帮助"
   ]
  },
  {
