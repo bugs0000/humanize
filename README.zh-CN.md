@@ -126,7 +126,7 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 
 ## 怎么用
 
-请求和技能描述对得上时，技能会自动启用。想直接调用，在 Claude Code 或 GitHub Copilot 里输入 `/humanize`，在 Codex 里输入 `$humanize`。用文本本身的语言提要求就行。
+用你自己的话提要求，用文本本身的语言就行：
 
 ```text
 把这段话改得自然一点，保留所有数字和名称。
@@ -137,6 +137,34 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 ```
 
 想让它贴近你自己的文风，就贴两三段你亲手写的文字。你的样本优先于默认文风。
+
+### 直接点名调用
+
+要不要用某个技能，是智能体根据技能描述自己决定的，所以 Humanize 不一定每次都会自动启用。在我们的 [Claude Code 测试](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md)里，Claude Code 有时没有加载它就直接作答。点名调用是请智能体在这次请求中加载 Humanize，但不能保证每个智能体都会照做。下表的命令都还没有在各自的智能体里实测过。各个智能体的写法不同：
+
+| 智能体 | 调用方式 |
+| --- | --- |
+| Claude Code | `/humanize`；如果是以插件方式安装，用 `/humanize:humanize` |
+| GitHub Copilot | 在请求里写 `/humanize` |
+| OpenAI Codex | 在请求里写 `$humanize`，或在 `/skills` 里选择 |
+| OpenCode | 在请求里写 `@humanize` |
+| Gemini CLI | 没有文档说明的点名方式。它会根据请求自己选择技能，并在加载前请你确认。 |
+
+改写（Claude Code 或 Copilot；在 Codex 里以 `$humanize` 开头，在 OpenCode 里以 `@humanize` 开头）：
+
+```text
+/humanize 把这段文字改得像人写的，保留所有事实和数字。
+
+[在这里粘贴文本]
+```
+
+审阅：
+
+```text
+/humanize 这段文字读起来像 AI 写的吗？逐句引用可疑的地方，说明属于哪种模式，信号是强、中还是弱。不要改写。
+
+[在这里粘贴文本]
+```
 
 ## 它怎么判断
 

@@ -126,7 +126,7 @@ Copy the whole folder, not only `SKILL.md`: the pattern lists and the checker si
 
 ## Use it
 
-The skill starts on its own when a request matches. To call it by name, type `/humanize` in Claude Code or GitHub Copilot, or `$humanize` in Codex. Write your request in the language of the text.
+Ask in your own words, in the language of the text:
 
 ```text
 Humanize this LinkedIn post. Keep every number.
@@ -141,6 +141,36 @@ Does this cover letter sound AI-generated? Point to the phrases, don't rewrite.
 ```
 
 To match your own voice, paste two or three paragraphs you wrote yourself. A writing sample outranks the default voice.
+
+### Call it by name
+
+Agents decide for themselves whether a request needs a skill, using its description, so Humanize doesn't always load on its own. In our [Claude Code tests](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code sometimes answered without loading it. Calling Humanize by name asks the agent to load it for that request; it doesn't guarantee that every agent will. None of the commands below has been tested in its agent yet. The syntax differs by agent:
+
+| Agent | How to call it |
+| --- | --- |
+| Claude Code | `/humanize`, or `/humanize:humanize` if you installed the plugin |
+| GitHub Copilot | `/humanize` in your prompt |
+| OpenAI Codex | `$humanize` in your prompt, or pick it from `/skills` |
+| OpenCode | `@humanize` in your prompt |
+| Gemini CLI | No documented way. It picks skills from your request and asks you to confirm before loading one. |
+
+Rewrite (Claude Code or Copilot; in Codex start with `$humanize`, in OpenCode with `@humanize`):
+
+```text
+/humanize Rewrite this post so it sounds like a person wrote it.
+Keep every fact and number.
+
+[paste the text here]
+```
+
+Review:
+
+```text
+/humanize Does this text sound AI-generated? Quote each suspect phrase,
+name the pattern and rate it strong, medium or weak. Don't rewrite it.
+
+[paste the text here]
+```
 
 ## How it decides
 

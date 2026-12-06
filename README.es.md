@@ -126,7 +126,7 @@ Copia la carpeta entera, no solo `SKILL.md`: las listas de patrones y el verific
 
 ## Cómo usarla
 
-La skill se activa sola cuando la petición encaja. Para llamarla por su nombre, escribe `/humanize` en Claude Code o GitHub Copilot, o `$humanize` en Codex. Escribe la petición en el idioma del texto.
+Pídelo con tus palabras, en el idioma del texto:
 
 ```text
 Humaniza este post de LinkedIn y conserva todas las cifras.
@@ -137,6 +137,36 @@ Humaniza este post de LinkedIn y conserva todas las cifras.
 ```
 
 Para que suene como tú, pega dos o tres párrafos que hayas escrito tú. Tu muestra pesa más que la voz por defecto.
+
+### Llamarla por su nombre
+
+Cada agente decide por su cuenta si una petición necesita una skill, a partir de su descripción, así que Humanize no siempre se carga sola. En nuestras [pruebas](https://github.com/nudarofficial/humanize/blob/main/docs/functional-results/README.md), Claude Code a veces respondió sin cargarla. Llamarla por su nombre le pide al agente que la cargue para esa petición, pero no garantiza que todos los agentes lo hagan. Todavía no hemos probado ninguno de los comandos de la tabla en su agente. La forma de hacerlo cambia según el agente:
+
+| Agente | Cómo llamarla |
+| --- | --- |
+| Claude Code | `/humanize`, o `/humanize:humanize` si la instalaste como plugin |
+| GitHub Copilot | `/humanize` dentro de la petición |
+| OpenAI Codex | `$humanize` dentro de la petición, o elígela en `/skills` |
+| OpenCode | `@humanize` dentro de la petición |
+| Gemini CLI | No hay una forma documentada. Elige las skills según tu petición y te pide confirmación antes de cargar una. |
+
+Reescribir (Claude Code o Copilot; en Codex empieza con `$humanize` y en OpenCode con `@humanize`):
+
+```text
+/humanize Reescribe este post para que suene escrito por una persona.
+Conserva todos los datos y cifras.
+
+[pega aquí el texto]
+```
+
+Revisar:
+
+```text
+/humanize ¿Este texto suena escrito por IA? Cita cada frase sospechosa,
+di qué patrón sigue y si la señal es fuerte, media o débil. No lo reescribas.
+
+[pega aquí el texto]
+```
 
 ## Cómo decide
 
