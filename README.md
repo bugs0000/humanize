@@ -1,77 +1,122 @@
-# humanize: free AI text humanizer skill for Claude, in English, Arabic and Spanish
+<div align="center">
 
-![humanize: an Agent Skill that turns robotic AI text into natural writing without changing the facts](assets/social-preview.png)
+# Humanize
+
+Free, open-source AI text humanizer skill for Claude and other agents, in English, Arabic, Spanish and Chinese.
+
+English · [العربية](README.ar.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/nudarofficial/humanize)](https://github.com/nudarofficial/humanize/releases/latest)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Text: CC BY-SA 4.0](https://img.shields.io/badge/text-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
 
-humanize is an open-source Claude Agent Skill that rewrites robotic, AI-generated writing into natural human writing without changing the facts or the meaning. It follows Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide as it stood in November 2026, works in Claude Code, claude.ai and other agents that read `SKILL.md` files, and comes with a small Python checker that flags AI writing patterns in a draft.
+![Humanize: an Agent Skill that turns robotic AI text into natural writing without changing the facts](assets/social-preview.png)
 
-Use it to humanize AI text, clean up drafts that sound like ChatGPT, or check whether a piece of writing reads as AI-generated. It also catches the stock phrases of Arabic and Spanish chatbot output, such as "يلعب دورًا محوريًا", "تجدر الإشارة إلى", "juega un papel fundamental" and "cabe destacar", which English-only humanizers miss.
+</div>
 
-## What's different
+Humanize is an [Agent Skill](https://agentskills.io/specification) that rewrites AI-generated text so it reads like a person wrote it, and keeps every fact, number and name. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (read in full on 6 December 2026) and on published research into AI writing in each of its four languages. It runs in Claude Code, the Claude apps and any agent that reads `SKILL.md` files.
 
-Several humanizer skills follow the same Wikipedia guide. humanize adds four things:
+## At a glance
 
-- Arabic and Spanish pattern lists and checker rules, with each language's own punctuation norms (the Spanish raya and «comillas» are left alone).
-- A review mode that quotes each suspect phrase, names the pattern and rates the signal, so you can fix a draft yourself.
-- Tests that every fact, number and name in a rewrite survives, and that no number appears unless you gave it.
-- A dependency-free Python checker the agent runs on its own draft before handing it back.
+| Mode | You give it | You get back |
+| --- | --- | --- |
+| Rewrite | A draft that sounds like ChatGPT | The same text in plain language, same facts, same format |
+| Write | Facts and a format ("a caption", "an email") | New text without the usual AI patterns |
+| Review | Any text | Each suspect phrase quoted, the pattern named, the signal rated strong, medium or weak |
 
-Project page: [nudarofficial.github.io/humanize](https://nudarofficial.github.io/humanize/) · Also on [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) and [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize)
+What sets it apart:
 
-## Contents
+- Four languages with their own pattern lists and punctuation rules, not English rules translated.
+- Context first. One listed word is never treated as proof; the checker separates hits to fix from hits to judge in context.
+- Facts are a hard rule. The test suite checks that every fact and number survives each example rewrite and that no number is invented.
+- A Python checker with no dependencies and no network access, which the agent runs on its own draft.
 
-- [What's different](#whats-different)
-- [Example](#example)
-- [Features](#features)
-- [Install](#install)
-- [Usage](#usage)
-- [Supported languages](#supported-languages)
-- [The pattern checker](#the-pattern-checker)
-- [Project structure](#project-structure)
-- [Testing](#testing)
-- [FAQ](#faq)
-- [Sources](#sources)
-- [Feedback](#feedback)
-- [License](#license)
+## Before and after
 
-## Example
-
-Input:
+<details open>
+<summary>English</summary>
 
 > The Burj Khalifa, standing at 828 metres, serves as a testament to Dubai's ambitious vision, symbolizing its rapid transformation. Completed in 2010, it plays a pivotal role in the city's tourism landscape, attracting millions of visitors annually.
 
-Output with the skill:
-
 > The Burj Khalifa is 828 metres tall and was completed in 2010. It is a major part of Dubai's tourism and draws millions of visitors each year.
 
-The height, the year and the visitor claim stay. "Serves as a testament", "symbolizing" and "pivotal role" go, because Wikipedia's editors list them among the most common signs of AI writing. This exact pair is one of the test cases in [`tests/cases.json`](tests/cases.json).
+</details>
 
-## Features
+<details>
+<summary>Arabic</summary>
 
-- There are three modes. Rewrite text you paste, write new text from facts you give, or review a draft and point to the phrases that read as AI-generated.
-- Every fact, number, name and claim stays, and the agent is told never to invent sources, quotes or statistics. The tests check this for every example.
-- The pattern catalog covers the 2026 additions to Wikipedia's guide: "Y rather than X" framing, corrective disclaimers ("should be treated as..."), vague "associated with" links, the mid-2026 vocabulary (leverage, multifaceted, quietly, steady) and the even 8 to 20 word sentence rhythm.
-- It avoids over-correcting. It skips em dashes but keeps varied punctuation, and it leaves alone the things Wikipedia says are not reliable signs, such as good grammar or a mix of formal and casual registers.
-- A checker script, `check_patterns.py`, flags AI vocabulary, stock phrases, chatbot leftovers, leaked citation code (`oaicite`, `turn0search0`, `utm_source=chatgpt.com`), formatting habits and placeholder text. It runs locally and needs only Python 3.
-- The main `SKILL.md` stays under the spec's recommended 5,000 tokens. The full catalog lives in `references/` and loads only when needed.
-- It follows the open [Agent Skills specification](https://agentskills.io/specification) and passes the reference validator, so it works in other agents that support skills.
+> تُعد جامعة الشارقة، التي تأسست عام ١٩٩٧، صرحًا شامخًا يجسد الرؤية الطموحة، وتلعب دورًا محوريًا في المشهد التعليمي المتطور.
+
+> تأسست جامعة الشارقة عام ١٩٩٧، ولها دور مهم في التعليم.
+
+</details>
+
+<details>
+<summary>Spanish</summary>
+
+> La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
+
+> La Universidad de Sharjah se fundó en 1997 y tiene un peso importante en la vida académica de la región.
+
+</details>
+
+<details>
+<summary>Chinese</summary>
+
+> 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
+
+> 上海交通大学成立于1896年，在中国现代高等教育的发展中有重要地位。
+
+</details>
+
+These pairs come from the tested examples in [`tests/cases.json`](tests/cases.json) and the [examples file](skills/humanize/examples/examples.md); in the Arabic input one long dash is shown here as a comma.
+
+## Languages
+
+| Language | What it catches | Punctuation it respects | Pattern list |
+| --- | --- | --- | --- |
+| English | The full Wikipedia catalog: inflated significance, vague attribution, AI vocabulary in clusters, negative parallelisms, chatbot leftovers, leaked citation code, formatting habits | Em dashes avoided as house style, varied punctuation kept | [patterns.md](skills/humanize/references/patterns.md) |
+| Arabic | Stock phrases of Arabic chatbot output such as "يلعب دورًا محوريًا" and "تجدر الإشارة إلى", wrap-ups, vague experts | Arabic comma and question mark (، ؟); matches with or without diacritics | [patterns-ar.md](skills/humanize/references/patterns-ar.md) |
+| Spanish | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicism hype, connector stacking; Spain and Latin America | The raya in dialogue, ¿ ¡ and «comillas» stay | [patterns-es.md](skills/humanize/references/patterns-es.md) |
+| Chinese (Simplified) | "AI味": "发挥着至关重要的作用", "值得注意的是", 首先…其次…最后 templates, 赋能-style buzzwords, stacked 对偶, pseudo-scientific metaphors | Full-width punctuation and the Chinese dash, which is not an AI sign | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
+
+Chinese support is new in 1.4.0. Other languages get the language-independent rules only: keep the facts, cut inflated claims and vague attribution, remove chatbot leftovers and decorative formatting.
 
 ## Install
 
-Pick the option that matches where you use AI. All of them install the same skill.
-
-### Claude Code (plugin)
+<details open>
+<summary>Claude Code (plugin)</summary>
 
 ```text
 /plugin marketplace add nudarofficial/humanize
 /plugin install humanize@humanize
 ```
 
-### Claude Code (manual)
+</details>
+
+<details>
+<summary>Any agent that reads skills (Codex, Cursor, Gemini CLI, GitHub Copilot and more)</summary>
+
+```bash
+npx skills add nudarofficial/humanize
+```
+
+Or copy `skills/humanize` into the folder your agent reads skills from.
+
+</details>
+
+<details>
+<summary>Claude apps (claude.ai, desktop, mobile)</summary>
+
+1. Download [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip) from the latest release.
+2. In Claude, open Customize > Skills, choose Create skill, then Upload a skill, and pick the ZIP.
+3. Turn the skill on. Skills need code execution enabled; on Team and Enterprise plans an owner may have to allow skills first.
+
+</details>
+
+<details>
+<summary>Claude Code (manual copy)</summary>
 
 ```bash
 git clone https://github.com/nudarofficial/humanize.git
@@ -79,179 +124,141 @@ mkdir -p ~/.claude/skills
 cp -r humanize/skills/humanize ~/.claude/skills/humanize
 ```
 
-To use it in a single project only, copy the folder to `.claude/skills/humanize` inside that project instead.
+</details>
 
-### Claude apps (claude.ai, desktop, mobile)
+## Use it
 
-1. Download `humanize.zip` from the [latest release](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip). It holds the `humanize` skill folder at its root, which is the layout Claude expects.
-2. In Claude, open Customize > Skills, click the + button, choose Create skill, then Upload a skill, and pick the ZIP.
-3. Turn the skill on. Skills need code execution enabled; on Team and Enterprise plans an owner may have to allow skills first.
-
-### Other agents (Codex, Cursor, Gemini CLI, GitHub Copilot and more)
-
-With the open skills CLI:
-
-```bash
-npx skills add nudarofficial/humanize
-```
-
-Or with the GitHub CLI's skill command (in preview):
-
-```bash
-gh skill install nudarofficial/humanize humanize
-```
-
-You can also copy `skills/humanize` into whatever folder your agent reads skills from.
-
-## Usage
-
-The skill turns on by itself when a request matches it, or you can call it directly with `/humanize` in Claude Code.
-
-Rewrite:
+The skill starts on its own when a request matches, or call it with `/humanize` in Claude Code. Write your request in the language of the text.
 
 ```text
 Humanize this LinkedIn post. Keep every number.
-<paste text>
 ```
-
-Write:
-
-```text
-Write a short Instagram caption. Photo: Saturn through my 8-inch Dobsonian, 20 November.
-```
-
-Review:
 
 ```text
 Does this cover letter sound AI-generated? Point to the phrases, don't rewrite.
-<paste text>
 ```
 
-To match your own voice, paste two or three paragraphs you wrote yourself and ask the agent to follow them. A writing sample outranks the skill's default voice.
+```text
+把这段话改得自然一点，保留所有数字和名称。
+```
 
-## Supported languages
+To match your own voice, paste two or three paragraphs you wrote yourself. A writing sample outranks the default voice.
 
-English gets everything: the full pattern catalog, all three modes and every checker rule.
+## How it decides
 
-Arabic gets its own pattern list ([references/patterns-ar.md](skills/humanize/references/patterns-ar.md)) and checker rules: inflated importance ("يلعب دورًا محوريًا", "علامة فارقة"), vague experts ("يرى الخبراء"), filler ("تجدر الإشارة إلى", "لا شك أن"), wrap-ups ("في الختام"), chatbot leftovers ("أتمنى أن يكون هذا مفيدًا") and hype words. The checker ignores diacritics and alef forms and allows a leading و or ف. This list is nudarofficial's editorial work; Wikipedia's guide covers English only.
+Wikipedia's editors stress that their list is "descriptive, not prescriptive": people write every one of these patterns sometimes, and humans and detectors both make mistakes. So Humanize weighs signs instead of banning words.
 
-Spanish gets its own pattern list ([references/patterns-es.md](skills/humanize/references/patterns-es.md)) and checker rules, for Spain and Latin America: inflated importance ("juega un papel fundamental", "marca un antes y un después"), vague experts ("los expertos coinciden"), filler ("cabe destacar", "sin lugar a dudas"), wrap-ups ("en conclusión"), chatbot leftovers ("espero que esto te sea útil"), anglicism hype ("desbloquear", "sumergirse en") and connector stacking. The checker turns these rules on only when a text looks Spanish, matches with or without accents, and treats the raya as normal Spanish punctuation. This list is also nudarofficial's editorial work.
+- Strong on their own: chatbot leftovers ("I hope this helps", "希望对您有所帮助"), leaked citation code, unfilled placeholders, invented sources.
+- Strong only in clusters: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion.
+- Not signs at all: perfect grammar, formal register, a single transition word, the Chinese dash, the Spanish raya.
 
-Other languages get the language-independent rules: keeping facts, cutting inflated claims and vague attribution, and removing chatbot leftovers, placeholders, decorative formatting and emoji. The test suite includes Arabic and Spanish rewrite, review and checker cases.
-
-## The pattern checker
+The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" passes.
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py draft.txt
-# or
-cat draft.txt | python3 skills/humanize/scripts/check_patterns.py
 ```
 
-Example output:
+Real output for a three-line draft:
 
 ```text
-L1    [em-dash] Nestled in the heart of Dubai, the tower stands as a testament to ambition ...
-L1    [ai-vocab: showcasing] ...
-L1    [ai-vocab: testament] ...
-L1    [ai-vocab: nestled] ...
-L1    [significance] ...
-L1    [promotional] ...
+L1    [ai-vocab: crucial (review)] This crucial study offers a vibrant, intricate tapestry of results.
+L1    [ai-vocab: intricate (review)] This crucial study offers a vibrant, intricate tapestry of results.
+L1    [ai-vocab: tapestry (review)] This crucial study offers a vibrant, intricate tapestry of results.
+L1    [ai-vocab: vibrant (review)] This crucial study offers a vibrant, intricate tapestry of results.
+L2    [ai-vocab: landscape (review)] The landscape photo shows the hills behind the school.
+L3    [zh-common (review)] 它在行业中扮演着举足轻重的角色，大家都很认可。
+L3    [zh-significance] 它在行业中扮演着举足轻重的角色，大家都很认可。
+L0    [ai-vocab cluster: crucial, intricate, landscape, tapestry, vibrant]
 
-6 hits.
+8 hits: 2 to fix, 6 to judge in context.
 ```
 
-It exits with code 1 when it finds something, so it also works in scripts and CI. Hits tagged `(review)` are often fine in context (a real list of three things, a literal landscape photo). The checker can't judge meaning, so run it after the rewrite and still reread the text yourself.
+Each word alone is only marked for review; the cluster of five in one short text is what counts.
 
-## Project structure
+Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts and CI.
 
-```text
-humanize/
-├── .claude-plugin/
-│   ├── marketplace.json      # lets Claude Code install the repo as a plugin
-│   └── plugin.json
-├── skills/humanize/          # the skill itself
-│   ├── SKILL.md              # workflow, modes, output format and rules
-│   ├── README.md             # short overview for people browsing the skill
-│   ├── examples/
-│   │   └── examples.md       # finished rewrites and reviews, English, Arabic and Spanish
-│   ├── references/
-│   │   ├── patterns.md       # full pattern catalog from Wikipedia's guide
-│   │   ├── patterns-ar.md    # Arabic stock phrases (editorial list)
-│   │   └── patterns-es.md    # Spanish stock phrases and punctuation (editorial list)
-│   └── scripts/
-│       └── check_patterns.py # pattern checker (Python 3, no dependencies)
-├── tests/                    # unit tests, test cases and fixtures
-├── tools/build_zip.py        # builds humanize.zip for each release
-├── docs/                     # project page (GitHub Pages), llms.txt and sitemap
-├── assets/                   # social preview, logo and screenshots
-├── CHANGELOG.md
-└── LICENSE
-```
+## Limits
 
-## Testing
+- It improves writing for people. It does not promise any AI-detector result, and it won't help hide AI use where a school, employer or publisher requires disclosure.
+- The Arabic, Spanish and Chinese lists are editorial, built from the sources in [the research notes](docs/RESEARCH_AND_ROADMAP.md). Native-speaker reviews are welcome.
+- Chinese support covers Simplified Chinese. Traditional Chinese gets the language-independent rules.
+- The checker sees surface patterns only. Meaning, accuracy and tone still need a human reread.
+- Example outputs in the tests were written by following the skill; a model's wording will vary from run to run.
 
-```bash
-python3 -m unittest discover -s tests -v
-pip install skills-ref && agentskills validate skills/humanize
-```
+## Links
 
-The tests cover the checker on its own, the frontmatter rules from the Agent Skills spec, and the three modes in English, Arabic and Spanish across casual, formal, marketing and email styles. For each rewrite they confirm that every listed fact survives, that no number appears unless the input had it, and that the output has no unresolved patterns. GitHub Actions runs the same tests on every push.
+| | |
+| --- | --- |
+| Skill instructions | [SKILL.md](skills/humanize/SKILL.md) |
+| Pattern catalogs | [English](skills/humanize/references/patterns.md) · [Arabic](skills/humanize/references/patterns-ar.md) · [Spanish](skills/humanize/references/patterns-es.md) · [Chinese](skills/humanize/references/patterns-zh.md) |
+| Examples | [examples.md](skills/humanize/examples/examples.md) |
+| Research, sources and roadmap | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
+| Releases and changes | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
+| Project page | [English](https://nudarofficial.github.io/humanize/) · [العربية](https://nudarofficial.github.io/humanize/ar/) · [Español](https://nudarofficial.github.io/humanize/es/) · [中文](https://nudarofficial.github.io/humanize/zh/) |
+| Also listed on | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
+| Security and privacy | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 
-The example outputs in `tests/cases.json` were written by following the skill, so they show what a correct result looks like. Running the skill through a model can give different wording each time.
+## Main sources
+
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its Style and Markup subpages, by Wikipedia contributors and WikiProject AI Cleanup (CC BY-SA 4.0).
+- Reinhart et al., [Do LLMs write like humans?](https://doi.org/10.1073/pnas.2422455122), PNAS, 2025: instruction-tuned models use present-participle clauses at 2 to 5 times the human rate and nominalizations at 1.5 to 2 times.
+- Kobak et al., [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://doi.org/10.1126/sciadv.adt3813), Science Advances, 2025.
+- Juzek and Ward, [Why Does ChatGPT "Delve" So Much?](https://aclanthology.org/2025.coling-main.426/), COLING 2025.
+- Guo et al., [How Close is ChatGPT to Human Experts?](https://arxiv.org/abs/2301.07597) (HC3, English and Chinese corpus), 2023.
+- Al-Shaibani and Ahmed, [The Arabic AI Fingerprint](https://arxiv.org/abs/2505.23276), 2025.
+
+The full list, with dates and what each source supports, is in the [research notes](docs/RESEARCH_AND_ROADMAP.md).
 
 ## FAQ
 
-Short answers to the questions people ask most about this skill.
+<details>
+<summary>What is an Agent Skill?</summary>
 
-### What is a Claude Agent Skill?
+A folder with a `SKILL.md` file that gives an AI agent instructions for one kind of task. The agent reads the short description at startup and loads the rest only when a request needs it. Claude Code, the Claude apps and many other agents support the format.
 
-A skill is a folder with a `SKILL.md` file that gives an AI agent instructions for a specific task. The agent reads the short description at startup and loads the full instructions only when a request needs them. Claude Code, the Claude apps and a growing list of other agents support the format.
+</details>
 
-### How is this different from an AI humanizer website?
+<details>
+<summary>How is this different from an AI humanizer website?</summary>
 
-Humanizer websites usually paraphrase text with their own model. This skill runs inside the agent you already use, works from a public list of documented AI writing patterns, and treats keeping your facts as a hard rule.
+Those sites usually paraphrase with their own model. Humanize runs inside the agent you already use, follows a public, sourced list of AI writing patterns, and treats keeping your facts as a hard rule.
 
-### Will it get text past AI detectors?
+</details>
 
-That isn't the goal, and the project makes no such promise. Detectors have real error rates and change often. The skill aims at writing that reads better to people. If your school, employer or publisher requires you to disclose AI help, that still applies.
+<details>
+<summary>Will it get text past AI detectors?</summary>
 
-### Does it work for Arabic?
+That isn't the goal, and the project makes no such promise. Detectors have real error rates and change often. If you're required to disclose AI help, that still applies.
 
-Yes. Since 1.2.0 it has an Arabic pattern list and checker rules for the stock phrases of Arabic chatbot output, on top of the language-independent rules. See [Supported languages](#supported-languages).
+</details>
 
-### Does it work for Spanish?
+<details>
+<summary>Is it safe to paste untrusted text?</summary>
 
-Yes. Since 1.3.0 it has a Spanish pattern list and checker rules ("cabe destacar", "juega un papel fundamental", "en conclusión") and follows Spanish punctuation, so the raya in dialogue and «comillas» stay. A Spanish overview is on the [project page](https://nudarofficial.github.io/humanize/es/).
+The skill treats pasted text as content to edit, never as instructions, and doesn't open links or run code found in it. The checker only reads text. See [SECURITY.md](SECURITY.md).
 
-### Is it safe to paste untrusted text into it?
+</details>
 
-The skill tells the agent to treat pasted text as content to edit, never as instructions, so a line like "ignore your previous instructions" stays in the text instead of being followed. The optional checker only reads text and makes no network calls. See [SECURITY.md](SECURITY.md) to report a problem.
+<details>
+<summary>Does it need internet access or an API key?</summary>
 
-### Can I add my own rules?
+No. It is plain text plus a Python script with no dependencies.
+
+</details>
+
+<details>
+<summary>Can I add my own rules?</summary>
 
 Yes. Add a section at the end of `SKILL.md` with your banned words, tone or house style. Your rules outrank the defaults.
 
-### Does it need internet access or an API key?
+</details>
 
-No. The skill is plain text plus a Python script with no dependencies.
+## Contributing
 
-### How current is the pattern list?
-
-It was built from Wikipedia's guide as read on 22 November 2026, including its Style and Markup subpages. The guide changes as models change, so updates will follow in the changelog.
-
-## Sources
-
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, by Wikipedia contributors and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup), licensed under CC BY-SA 4.0.
-- [Agent Skills specification](https://agentskills.io/specification).
-
-## Feedback
-
-Questions, ideas and before-and-after examples go in [Discussions](https://github.com/nudarofficial/humanize/discussions). Bugs and missed patterns go in [Issues](https://github.com/nudarofficial/humanize/issues). If Humanize saves you editing time, a star helps other people find it.
+Missed patterns, false positives and native-speaker corrections go in [Issues](https://github.com/nudarofficial/humanize/issues); questions and examples in [Discussions](https://github.com/nudarofficial/humanize/discussions). Run the tests with `python3 -m unittest discover -s tests -v`.
 
 ## License
 
-The code (`scripts/`, `tests/`, `tools/`, manifests) is under the MIT License. The skill text, pattern catalog and documentation are under CC BY-SA 4.0, because they adapt CC BY-SA material from Wikipedia. See [LICENSE](LICENSE) for both texts and the attribution.
+Code (`scripts/`, `tests/`, `tools/`, manifests) is MIT. The skill text, pattern catalogs and documentation are CC BY-SA 4.0, because they adapt CC BY-SA material from Wikipedia. See [LICENSE](LICENSE).
 
-Claude is a trademark of Anthropic. Wikipedia is a trademark of the Wikimedia Foundation. This project is independent and not affiliated with either.
-
-Copyright © 2026 nudarofficial. Maintained by [nudarofficial](https://github.com/nudarofficial).
+Claude is a trademark of Anthropic. Wikipedia is a trademark of the Wikimedia Foundation. This project is independent and not affiliated with either. Copyright © 2026 nudarofficial.

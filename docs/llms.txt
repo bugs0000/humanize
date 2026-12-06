@@ -1,21 +1,26 @@
 # Humanize
 
-> Free, open-source Agent Skill for Claude and other AI agents that rewrites robotic, AI-generated text into natural human writing without changing the facts. Based on Wikipedia's Signs of AI writing guide (November 2026). Maintained by nudarofficial.
+> Free, open-source Agent Skill for Claude and other AI agents that rewrites AI-generated text so it reads like a person wrote it, keeps every fact, number and name, and reviews text for signs of AI writing. Supports English, Arabic, Spanish and Simplified Chinese. Based on Wikipedia's Signs of AI writing guide (read 6 December 2026) and published research on AI writing in each language. Maintained by nudarofficial.
 
-Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It keeps every fact, number and name, never invents sources, and makes no promise about AI detectors. English has full support. Arabic and Spanish have their own pattern lists (references/patterns-ar.md, references/patterns-es.md) and checker rules for the stock phrases of chatbot output in those languages; the Spanish rules keep Spanish punctuation (raya, ¿ ¡, «comillas»). Other languages get the language-independent rules.
+Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It judges signs in context: chatbot leftovers, leaked citation code and placeholders count on their own; AI vocabulary, inflated significance and template phrases count only in clusters; formal register, perfect grammar and each language's normal punctuation (the Spanish raya, the Chinese dash) are not signs. It makes no promise about AI detectors.
 
-Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin marketplace add nudarofficial/humanize` then `/plugin install humanize@humanize`, or upload humanize.zip from the latest release (https://github.com/nudarofficial/humanize/releases/latest) in the Claude apps. Also listed free on Agensi: https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs
+Install: `npx skills add nudarofficial/humanize`, or in Claude Code `/plugin marketplace add nudarofficial/humanize` then `/plugin install humanize@humanize`, or upload humanize.zip from the latest GitHub release in the Claude apps.
 
 ## Docs
 
-- [README](https://github.com/nudarofficial/humanize#readme): features, install, usage, FAQ
+- [README](https://github.com/nudarofficial/humanize#readme): features, languages, install, usage, limits, FAQ (also in [Arabic](https://github.com/nudarofficial/humanize/blob/main/README.ar.md), [Spanish](https://github.com/nudarofficial/humanize/blob/main/README.es.md) and [Chinese](https://github.com/nudarofficial/humanize/blob/main/README.zh-CN.md))
 - [SKILL.md](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/SKILL.md): the skill's workflow, output format and rules
-- [Pattern catalog](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns.md): every AI writing pattern the skill checks, adapted from Wikipedia
+- [English pattern catalog](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns.md): every pattern on Wikipedia's page, adapted for writing
 - [Arabic patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-ar.md): stock phrases of Arabic chatbot output, editorial list
 - [Spanish patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-es.md): stock phrases of Spanish chatbot output and Spanish punctuation norms, editorial list
-- [Spanish overview](https://nudarofficial.github.io/humanize/es/): project page in Spanish
-- [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and a review in English and Arabic
+- [Chinese patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-zh.md): Simplified Chinese "AI味" patterns and Chinese punctuation norms, editorial list with sources
+- [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and reviews in all four languages
+- [Research and roadmap](https://github.com/nudarofficial/humanize/blob/main/docs/RESEARCH_AND_ROADMAP.md): sources with dates, what each supports, and open questions
 - [Changelog](https://github.com/nudarofficial/humanize/blob/main/CHANGELOG.md)
+
+## Project pages
+
+- [English](https://nudarofficial.github.io/humanize/), [Arabic](https://nudarofficial.github.io/humanize/ar/), [Spanish](https://nudarofficial.github.io/humanize/es/), [Chinese](https://nudarofficial.github.io/humanize/zh/)
 
 ## Optional
 

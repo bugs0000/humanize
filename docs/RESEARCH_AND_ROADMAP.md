@@ -1,126 +1,133 @@
 # Humanize: research and roadmap
 
-Research date: 5 December 2026. Version at the start of this review: 1.2.0 (the latest GitHub release; 1.1.1 is the previous one). Version after it: 1.3.0.
+Last updated: 6 December 2026, for version 1.4.0. Earlier reviews: 5 December 2026 (1.3.0 and 1.3.1).
 
-Each statement below is marked as one of: "observed" (data I looked at directly), "public" (published by a third party, linked), "estimate" (my reading of several indicators) or "recommendation".
+Every source below has the date I read it. Each claim is marked "measured" (a number from a study or from data I looked at), "reported" (a published description without its own measurement), "editorial" (my judgement from several sources) or "recommendation". Nothing here is a search-volume or traffic figure unless it says where the number came from.
 
-## 1. Project status
+## 1. What the skill is built on
 
-| Item | Status on 5 Dec 2026 | Kind |
+### 1.1 Wikipedia's guide (primary source for English)
+
+[Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), WikiProject AI Cleanup, read in full on 6 December 2026 (the page was last edited at 06:29 UTC that day; about 97,500 characters of body text). Every section was compared with `references/patterns.md`.
+
+| Section on the page | Covered in | Change in 1.4.0 |
 | --- | --- | --- |
-| GitHub | 1 star, 0 forks, 1 watcher; release ZIP downloads: 8 (v1.1.1), 4 (v1.2.0), 4 (v1.1.0), several of them from the maintainer's own tests | observed |
-| GitHub traffic | Views come mostly from the maintainer's account; clone counts are inflated by CI and bots | observed |
-| Agensi | Listed and free, 10 uses | observed |
-| SkillsMP | Listed | observed |
-| Anthropic Claude directory | v1.2.0 refused by an automated name check ("humanize" is close to "humanizer"); appeal CASE-2FB35C73 open since 30 Nov 2026, no reply yet | observed |
-| Google Search Console (3 months) | 133 impressions, 2 clicks, average position 11.3 | observed |
+| Caveats: detectors and human judgement | SKILL.md (Review), patterns.md intro | Added the 2025 findings the page cites |
+| Content: significance and legacy, "shaped discussions", notability, identification by sources, online presence, superficial "-ing" analysis, vague connection, weasel attribution, challenges formula, "Awards and recognition" | patterns.md Content; checker tags significance, notability, identifies-as, online-presence, ing-tail, vague-link, weasel, challenges-formula | None needed |
+| Language: AI vocabulary by era, copula avoidance, negative parallelisms (three forms), lists as proper nouns, rule of three | patterns.md Language; checker | Vocabulary now counted in clusters only, as the page advises |
+| Style: title case, bold, inline-header lists, heading levels, emoji, curly quotes | patterns.md Style; checker | None needed |
+| Communication for the user: collaborative replies, source hedges (three eras), placeholders, date and URL placeholders | patterns.md; checker chatbot, source-hedge, placeholder | Added hidden notes left in drafts and "before publishing" |
+| Markup and citations: Markdown, chatbot citation code, broken links, invalid DOIs and ISBNs, page-less book citations, utm_source, unused references | patterns.md Sources; checker chatbot-markup | Added fenced "wikitext" blocks |
+| Comments and edit summaries | patterns.md Messages | Added procedural notes ("preserved", "retained", "avoided") and stress on sources |
+| Miscellaneous: style shift, AfC statements, pre-placed templates, canned user pages, permissions gaming, differences between LLMs, bias | patterns.md Wikipedia-only and Differences between models | Added differences between models |
+| Signs of human writing | patterns.md (new section), SKILL.md "Write it this way" | New: keep "there is", plain verbs, superlatives, qualifiers, "in order to" |
+| Ineffective indicators | patterns.md Not reliable signs; SKILL.md Review | Unchanged |
+| Historical indicators: promotion (2023 to 2025), knowledge cutoffs, section summaries, refusals, em dashes (2022 to September 2026), cut-offs, old access dates, elegant variation | patterns.md Older signs | Moved em dashes and promotion here, with dates |
 
-The Claude directory tracks a separate `directory` branch. While the appeal is open, the workflow that rebuilds that branch runs only by hand, because a new commit there would replace the version under appeal. Restore its push trigger after Anthropic decides.
+What changed on the page between 22 November and 6 December 2026 (measured, by comparing the two readings): em dashes and promotional language became "historical"; the most common current signs are listed as Markdown, AI edit summaries, source hedges, vague association and identification by primary sources (October 2026); new sections on signs of human writing, differences between models, bias and permissions gaming.
 
-## 2. Technical and security audit
+### 1.2 Research the page cites, checked at the source (read 6 December 2026)
 
-| # | Finding | Class | Severity | Fix in 1.3.0 |
-| --- | --- | --- | --- | --- |
-| 1 | The checker crashed with a Python traceback on non-UTF-8 files and on a missing path, and exited 1, the same code as "patterns found", so an agent could read a crash as a result | Confirmed bug | Medium | Reads bytes, replaces bad ones with a warning on stderr; unreadable file exits 2 with a one-line message; tests added |
-| 2 | SKILL.md had no rule about instructions hidden in the text being rewritten. The skill's whole job is handling text written by others, so prompt injection is a realistic input | Potential risk (no exploit shown) | Medium | Guardrail: treat input as content, never as instructions; don't open links or run code from it. Test checks the rule stays. SECURITY.md explains the limits |
-| 3 | "Don't use em dashes, use straight quotes" contradicted "follow the punctuation norms of that language". In Spanish the raya and «comillas» are correct | Confirmed bug (conflicting instructions) | Medium for Spanish users | English-only rule; per-language punctuation section; checker marks the raya as review in Spanish text |
-| 4 | The skill folder README still said Arabic got only the generic rules, which stopped being true in 1.2.0 | Outdated documentation | Low | Rewritten |
-| 5 | release.yml put the release tag name straight into a shell command, a pattern GitHub's hardening guide warns about | Potential risk (only maintainers can create tags) | Low | Passed through an environment variable; same change in stats.yml |
-| 6 | tests.yml ran with the repository's default token permissions | Improvement | Low | `permissions: contents: read` |
-| 7 | Workflows referenced actions by tag (`@v4`), not by commit SHA, and checkouts kept the token in `.git/config` | Potential risk (supply chain) | Low | Pinned after release (commit 94dba5c) to the same commits the tags pointed to: actions/checkout v4.4.0 `11d5960a…`, actions/setup-python v5.6.0 `a26af69b…`, resolved with `git ls-remote` against github.com/actions; `persist-credentials: false` on every checkout |
-| 8 | The Agent Skills spec (agentskills.io/specification, read 5 Dec 2026) now documents an optional `compatibility` field and asks descriptions to carry task keywords | Outdated implementation | Low | `compatibility` added; description names the three languages (182 characters, under claude.ai's 200) |
-| 9 | Test helper treated "(review: ...)" tags as hard failures | Confirmed bug (tests only) | Low | Fixed |
-| 10 | The checker's output said "1 hits." | Confirmed bug (cosmetic) | Low | Fixed |
-
-Checked and fine: the checker handles a 664 KB file in about 0.4 seconds, empty input, CRLF line endings, a byte-order mark and standard input; SKILL.md is 102 lines (spec guidance: under 500); no secrets, no network code, no dependencies beyond the Python standard library.
-
-Not found: any published CVE or GitHub Security Advisory that applies to this project (it ships no package and no service). I don't claim it has no vulnerabilities; prompt injection resistance depends on the model running the skill.
-
-## 3. Audience and language research
-
-### What the data can and can't say
-
-GitHub doesn't report visitor countries, and the repository has one star, so nothing here describes who Humanize's users are. The only country data I observed is Google Search Console's, and it is small (133 impressions over three months).
-
-| Indicator | Countries or languages it points to | Kind |
+| Source | What it supports | Kind |
 | --- | --- | --- |
-| Search Console impressions by country (3 months): United States 24, India 12, Egypt 8, United Kingdom 8, Indonesia 6, France 5, Canada 4, Saudi Arabia 4, Algeria 4, Albania 4; 46 countries in total | English-speaking countries, India, and Arabic-speaking countries for the Arabic page | observed, very small sample |
-| Anthropic Economic Index: highest per-capita Claude use in Israel, Singapore, Australia, New Zealand and South Korea ([report, 15 Sep 2025](https://www.anthropic.com/news/economic-index-geography)); India second in total Claude.ai use but 101st per capita ([India brief, 16 Feb 2026](https://www.anthropic.com/research/india-brief-economic-index)) | Where Claude users are | public |
-| Open-source humanizer skills by language on GitHub (search, 5 Dec 2026), most-starred repository per language: Chinese op7418/Humanizer-zh about 24,400; Korean epoko77-ai/im-not-ai about 6,900; Russian ilyautov/humanizer-ru about 645; Turkish yucezerey/turkish-anti-ai-skill about 347; Indonesian apissaj/humanizer-id about 268; German marmbiz/humanizer-de about 234; Japanese gonta223/humanizer-ja about 167; Portuguese mackswendhell/humanizer-pt-br about 88; Vietnamese anhnx000/viet-nhu-nguoi about 87; French ferr079/humanizer-fr about 34; Spanish: nothing above about 17; Hindi: none found | Which languages already have a strong open-source humanizer | observed |
-| Spanish-language commercial humanizer market: many Spanish landing pages and apps sell "humanizar texto IA", mostly promising to beat detectors ([Jotform ES](https://www.jotform.com/es/ai/mejores-herramientas-humanizadoras-de-ia/), [DeepAI ES](https://deepai.org/es/ai-humanizer), [Forbes Colombia, 18 Oct 2026](https://forbes.co/2026/10/18/ia/humanizadores-de-ia-que-son-y-como-funcionan/)) | Spanish demand exists and is served mainly by detector-evasion tools | public |
-| Wikipedia's AI-writing guide was covered widely in Spanish and Portuguese tech media ([Genbeta](https://www.genbeta.com/web/hay-articulos-hechos-ia-internet-que-credibilidad-wikipedia-corre-peligro-asi-esta-combatiendo), [ReasonWhy](https://www.reasonwhy.es/actualidad/wikipedia-documenta-inteligencia-artificial-uniformando-escritura-global), [Olhar Digital](https://olhardigital.com.br/2025/11/21/pro/wikipedia-cria-guia-detalhado-para-identificar-textos-escritos-por-ia/)) | Interest in the "Wikipedia signs" angle in both languages | public |
+| Reinhart et al., "Do LLMs write like humans? Variation in grammatical and rhetorical styles", PNAS, 25 Feb 2025, [doi:10.1073/pnas.2422455122](https://doi.org/10.1073/pnas.2422455122) | Instruction-tuned models use present-participle clauses at 2 to 5 times the human rate and nominalizations at 1.5 to 2 times; GPT-4o uses the agentless passive at about half the human rate; instruction tuning widens the gap. Supports the "-ing tail" and noun-heavy-style rules | measured |
+| Kobak et al., "Delving into LLM-assisted writing in biomedical publications through excess vocabulary", Science Advances 11(27), 2 Jul 2025, [doi:10.1126/sciadv.adt3813](https://doi.org/10.1126/sciadv.adt3813) | Excess-vocabulary method on over 15 million PubMed abstracts; style words like "delves" rose abruptly after 2022. Supports tracking vocabulary by era and in aggregate, not per word | measured |
+| Juzek and Ward, "Why Does ChatGPT 'Delve' So Much?", COLING 2025, pp. 6397 to 6411, [ACL Anthology](https://aclanthology.org/2025.coling-main.426/) | 21 focal words overused in scientific abstracts; mixed evidence that learning from human feedback causes it. Supports reading the vocabulary list literally (synonyms are not suspect) | measured |
+| Russell, Karpinska and Iyyer, ACL 2025 (cited by the page) | People who often use ChatGPT for writing detect AI text well; others are near chance. Supports "never claim certainty" | measured (as reported by the page) |
+| Dugan et al., RAID benchmark, ACL 2024 (cited by the page) | Detectors are fragile to paraphrasing and unseen models. Supports "no detector promises" | measured (as reported by the page) |
 
-Semrush keyword volumes would have added search-demand numbers per country, but the account had no API units left, so this report has none. Don't read the table above as search volume.
+### 1.3 Chinese sources (read 6 December 2026)
 
-### Language comparison (estimate)
+| Source | What it supports | Kind |
+| --- | --- | --- |
+| Guo et al., "How Close is ChatGPT to Human Experts?", [arXiv:2301.07597](https://arxiv.org/abs/2301.07597), Jan 2023. HC3 corpus with 12,853 Chinese questions | ChatGPT answers are longer, organized, define concepts first, stay neutral and show little emotion | measured |
+| 简圣宇 (Yangzhou University), 《智能写作的"AI味"问题》, 中国社会科学报, 3 July 2026, [cssn.cn](https://www.cssn.cn/skgz/bwyc/202607/t20260703_6057355.shtml) | Safe, bland vocabulary; sentences of too-even length; three- or four-part templates; fixed connectors (首先、其次、总之, 值得注意的是); empty closings (由此可见, 具有重要意义) | reported (expert essay) |
+| RUC 新闻坊 (Renmin University journalism), 《"AI味"到底是什么味儿?》, Huxiu, 24 September 2025, [huxiu.com](https://www.huxiu.com/article/4784376.html) | 142 Xiaohongshu posts coded into 215 passages; AI essays from seven models vs student essays: 对偶 4 per essay vs 0.67, more 排比, 比喻, 引用; AI used fewer dashes (0.58% vs 0.85%); all seven models opened the same essay almost identically | measured (small sample, one genre) |
+| 字母榜, 《DeepSeek式的AI味》, TMTPost, 30 June 2025, [tmtpost.com](https://www.tmtpost.com/7611506.html) | DeepSeek's pseudo-scientific metaphors (量子纠缠, 熵增, 拓扑, 赛博); ChatGPT's polite hedges (探索, 可能性, 值得注意的是) | reported |
+| 王左中右, 《暂时不敢用deepseek写作了》, Huxiu, 18 March 2025 | Same DeepSeek metaphor habit, from a writer's experience | reported |
 
-| Language | Speakers and reach | Open-source competition | Quality I can deliver | Effort | Verdict |
-| --- | --- | --- | --- | --- | --- |
-| Spanish | Very large, about 20 countries, strong student and creator use | Weak (top repo about 17 stars) | High | Low to medium | Selected |
-| Portuguese (Brazil) | Large, one big market | Moderate (88-star pt-BR skill) | High | Low to medium | Next candidate |
-| French | Large, several regions | Weak to moderate (34 stars) | High | Medium | Candidate |
-| Hindi | Very large population, but Claude.ai per-capita use in India is low and much writing for these tasks happens in English | None found | Medium (needs native review) | High | Later, with a native reviewer |
-| Chinese, Korean, Russian, German, Japanese, Turkish, Indonesian | Large | Strong, established skills | Medium to high | Medium | Low marginal value now |
+Decision taken from these: the Chinese dash is not flagged (the RUC measurement points the other way from English); Chinese quotation marks are not flagged; formal 公文 register is not treated as a sign. Thresholds for even sentence length in Chinese (12 to 40 characters for 90% of eight or more sentences) are editorial and marked for review.
 
-### Why Spanish
+### 1.4 Arabic sources (read 6 December 2026)
 
-Spanish has the largest gap between demand and open-source supply among the candidates: a big commercial market for "humanizar texto IA", almost no maintained open-source skill, and existing tools that sell detector evasion, where Humanize can stand out by keeping facts and making no detector promise. Spanish also has punctuation rules (raya, ¿ ¡, «comillas») that English-centric humanizers get wrong, which gives Humanize a concrete technical advantage.
+| Source | What it supports | Kind |
+| --- | --- | --- |
+| Al-Shaibani and Ahmed, "The Arabic AI Fingerprint: Stylometric Analysis and Detection of Large Language Models Text" (SDAIA-KFUPM), [arXiv:2505.23276](https://arxiv.org/abs/2505.23276), May 2025, later peer-reviewed | Machine-generated Arabic (ALLaM, Jais, Llama, GPT-4) has narrower vocabulary than human Arabic and overuses its top words: model top words exceed 3,000 occurrences against under 2,000 for humans in the same corpus; human text has more balanced word distributions | measured |
 
-## 4. What 1.3.0 implements
+The study does not list specific phrases, so the Arabic phrase list stays editorial. It supports the rule that repeated stock vocabulary, not formal Modern Standard Arabic, is the sign. The everyday phrases "هل تريد أن", "لا تتردد في", "إليك" and "يجسد" moved to review level in 1.4.0 because ordinary messages use them.
 
-- Spanish pattern list (references/patterns-es.md): inflated importance, promotional tone, vague sources, filler, wrap-ups, chatbot leftovers, contrast framing, anglicism hype, connector stacking, punctuation norms, rewriting advice. Editorial, labelled as such: Spanish Wikipedia has no equivalent pattern page (searched 5 Dec 2026).
-- Checker: Spanish rules that switch on only for Spanish text, matching with or without accents; the raya and curly quotes are review-level in Spanish.
-- Spanish rewrite and review examples and test cases, checked for fact preservation and no invented numbers.
-- Spanish project page with hreflang links between the English, Arabic and Spanish pages, FAQ structured data and an updated sitemap and llms.txt.
-- The audit fixes in section 2, SECURITY.md, and workflow hardening.
+### 1.5 Spanish sources
 
-## 5. Competitors and positioning (observed and estimate)
+Spanish Wikipedia has no equivalent pattern page (checked 5 December 2026). The Spanish list rests on editorial judgement plus journalism that lists recurring Spanish phrasing ([Genbeta](https://www.genbeta.com/a-fondo/no-necesitas-detector-textos-para-ia-11-senales-para-descubrir-que-escrito-esta-hecho-inteligencia-artificial), [Infobae, 3 July 2024](https://www.infobae.com/tecno/2024/07/03/estas-son-las-palabras-que-revelan-que-un-texto-fue-escrito-con-inteligencia-artificial/)). I found no peer-reviewed study of Spanish chatbot phrasing. This is the weakest-sourced language and the first candidate for native-speaker review.
 
-- blader/humanizer: about 77,300 stars, English, the same Wikipedia source. Humanize shouldn't compete as "another Wikipedia humanizer".
-- Language-specific forks (see the table in section 3) win in their own language. Humanize's position is one maintained skill that covers English, Arabic and Spanish with tested rules and per-language punctuation.
-- Commercial humanizers promise detector bypass. Humanize promises the opposite: no detector claims, every fact kept, a review mode that explains itself.
+## 2. Problems found and fixed in 1.4.0
 
-## 6. Search and AI-search opportunities
-
-- Search Console queries so far are English and brand-like: "github claude ai humanizer", "humanize claude github", "claude ai humanizer free" (observed).
-- New Spanish targets: "humanizar texto IA", "humanizador de IA gratis", "hacer que un texto de IA suene natural", "skill de Claude en español" (recommendation; no volume data).
-- For AI search: keep llms.txt, the FAQ structured data and the version numbers consistent across README, pages and releases (done in 1.3.0).
-
-## 7. Remaining work (recommendation)
-
-1. After the appeal decision, restore the `directory` workflow's push trigger and submit 1.3.0 to the Claude directory.
-2. Move the pinned actions to their current majors (checkout v6, setup-python v6; both have newer v7 tags) in a separate, tested change. Done for pinning only.
-3. Have a native speaker from Latin America and one from Spain review patterns-es.md.
-4. Portuguese (Brazil) as the next language, then French, if Spanish shows traction in Search Console.
-5. Add Semrush or Google Trends volumes to this report when data access is available.
-
-## 8. Review, 5 December 2026 (evening)
-
-Measured (GitHub repository search, `in:name,description`, most-starred result per query, 5 Dec 2026):
-
-| Language | Top open-source humanizer found | Stars | Change since the morning |
+| # | Finding | Class | Fix |
 | --- | --- | --- | --- |
-| Spanish | aldushmedia/linkedin-agent-skill-es (a LinkedIn skill, not a humanizer); ervin-mo/humanizar-es | 17; 12 | none |
-| Portuguese (Brazil) | mackswendhell/humanizer-pt-br | 88 | none |
-| French | ferr079/humanizer-fr | 34 | none |
-| Italian | hypnosdesign/claude-skill-scrittura-italiana; ilyautov/humanizer-it | 29; 5 | newly checked |
-| German | F-DK/humanizer-de (single-term search) | 4 | marmbiz/humanizer-de (234) found in the morning with another query |
-| Hindi | none | 0 | none |
-| Multilingual | finestructure-ai/humanizer-multilingual | 4 | newly found, small |
+| 1 | Every English AI-vocabulary word was a hard hit on its own, so "the landscape photo" or "our key concern" failed the check. Wikipedia says one or two words may be coincidence | Logic problem (blind word list) | Single words are review-level; three or more different ones are reported as a cluster |
+| 2 | "Rather than", "no longer", "let me know", "feel free to", "would you like", "here's a" were hard hits, so an ordinary email failed | False positives | Moved to review-level tags (contrast, chatbot-soft) |
+| 3 | Arabic "هل تريد أن", "لا تتردد في", "إليك", "يجسد", "بلا شك", "بشكل عام" were hard hits | False positives | Review level (ar-chatbot-soft, ar-common) |
+| 4 | Chinese text was split into sentences on Latin punctuation and spaces, so rhythm and list checks did nothing, and the em-dash and curly-quote rules would fire on correct Chinese punctuation | Missing language support | Chinese module: line detection (Han characters, no kana), NFKC normalization, Chinese sentence splitting, dash and quote rules per language |
+| 5 | The catalog described em dashes and promotional prose as current signs; Wikipedia moved them to historical indicators | Outdated content | Catalog and SKILL.md updated |
+| 6 | Signs of human writing were not in the catalog, so an over-zealous rewrite could remove them | Gap | New section; SKILL.md tells the agent to keep them |
+| 7 | The checker printed one total, so agents could not tell what to fix | Usability | Output now says "N to fix, M to judge in context" |
 
-Not measured: search volume. Semrush returned "no API units" again, and I have no other keyword data, so this report still has no volumes for any language.
+Tests: 32 pass (24 before), including false-positive tests in all four languages and a test that Japanese is not checked as Chinese.
 
-Search Console (observed): /es/ was "unknown to Google" on 5 Dec; indexing was requested the same day and IndexNow accepted the URL (HTTP 200). Neither means it is indexed. The submitted sitemap still showed "Couldn't fetch" after resubmission.
+## 3. Search, AI answers and multilingual discoverability
 
-Decision: no new language now. Portuguese (Brazil) remains the next candidate on competition and market size, but there is no demand measurement for it, and Spanish has no traffic data yet either. Revisit when /es/ has 4 to 8 weeks of Search Console data: if Spanish pages get impressions, that supports adding pt-BR the same way; if not, the language pages are not what drives discovery.
+### 3.1 Established practice (official documentation)
 
-Spanish quality (5 Dec): the review found everyday phrases flagged as hard AI signs ("aquí tienes", "¿quieres que...?", "es importante tener en cuenta"); they are now review-level on main (unreleased). A native-speaker review is still needed; checklist:
+| Practice | Source (read 6 December 2026) | Applied |
+| --- | --- | --- |
+| Generative AI features in Google Search (AI Overviews, AI Mode) use normal indexing; no special files, AI text files, markup or Markdown are needed; AEO and GEO are SEO | Google Search Central, [Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), updated 2 Dec 2026 | Focus on crawlable pages with clear headings, unique content and accurate facts |
+| Mass-produced pages for query variations can violate the scaled content abuse policy; "chunking" content and chasing inauthentic mentions don't work | Same page | No doorway or keyword-variant pages; one page per language |
+| FAQ rich results are no longer shown | Google Search Central, [FAQPage documentation](https://developers.google.com/search/docs/appearance/structured-data/faqpage); history in the [August 2023 post](https://developers.google.com/search/blog/2023/08/howto-faq-changes) | FAQ markup kept only because the visible FAQ exists and the markup is harmless; no claim of rich results |
+| Localized versions need reciprocal hreflang links including a self-reference, plus x-default | Google Search Central, [localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions) | All four pages list en, ar, es, zh-CN and x-default |
+| Baidu does not use hreflang; it relies on the page language and Simplified Chinese content | Third-party Baidu guides (Chinafy, Liquid Light); no official Baidu page found | `<html lang="zh-CN">` and a content-language meta on the Chinese page |
 
-1. Read patterns-es.md: is any listed phrase normal in your country's everyday writing? Mark it.
-2. Run three of your own human-written texts (an email, a post, a report) through the checker; report any hard hit.
-3. Read the Spanish examples and the /es/ page: does anything sound translated or tied to one country?
-4. Check that "tú" in the page and examples suits your audience (voseo regions may prefer "vos" for informal copy).
-5. Confirm the Claude app menu names on /es/ ("Personalizar", "Habilidades") match the Spanish interface you see.
-6. Say which country you write from, so coverage of Spain and Latin America can be tracked.
+### 3.2 Research and experimental practice
+
+| Practice | Source | Status |
+| --- | --- | --- |
+| Adding credible citations, quotations and statistics raised a source's visibility in generated answers by up to 40% in a constructed test engine | Aggarwal et al., "GEO: Generative Engine Optimization", KDD 2024, [doi:10.1145/3637528.3671900](https://doi.org/10.1145/3637528.3671900) | Experimental: one setup (top-five Google results fed to GPT-3.5), measures share of the answer, not clicks. Applied only as "cite real sources", which is good practice anyway |
+| llms.txt | Community proposal; Google says its search ignores such files | Kept, labelled as optional; harmless for other tools |
+
+### 3.3 Observed data (not estimates)
+
+- Google Search Console, 3 months to 5 December 2026: 133 impressions, 2 clicks, average position 11.3 across 46 countries; the largest were the United States (24 impressions), India (12), Egypt (8) and the United Kingdom (8). Too small to describe the audience.
+- Spanish page: "unknown to Google" on 5 December; indexing was requested the same day and IndexNow accepted the URL (HTTP 200). Neither confirms indexing.
+- The submitted sitemap showed "Couldn't fetch" after resubmission on 5 December while the file returned HTTP 200. Not yet resolved.
+- Search volumes: none. The Semrush account returned "no API units" on 5 and 6 December.
+
+## 4. Languages
+
+The project now supports exactly four languages: English, Arabic, Spanish and Simplified Chinese.
+
+Chinese was added at the maintainer's request. For the record, the open-source competition is strongest in Chinese: on 5 December 2026 the most-starred Chinese humanizer skill on GitHub, op7418/Humanizer-zh, had about 24,400 stars (measured, GitHub search). Humanize's angle in Chinese is the same as elsewhere: context-aware rules, Chinese punctuation respected, facts tested.
+
+No other language will be added. The earlier note that Brazilian Portuguese was the next candidate is withdrawn.
+
+## 5. Status of published copies (6 December 2026)
+
+| Place | Version | Status |
+| --- | --- | --- |
+| GitHub main branch | 1.4.0 | All of the above |
+| GitHub releases | v1.3.1 latest until 1.4.0 is released | Release workflow attaches humanize.zip |
+| Agensi | v1.3.1 submitted 6 December; review banner gone when checked in the early afternoon (Dubai time); no explicit approval message | Not updated to 1.4.0 until Agensi's review is confirmed |
+| Claude directory | 1.2.0 under appeal CASE-2FB35C73 | `directory` branch untouched at 80d5674 |
+| SkillsMP | Lists the GitHub repository | Updates from GitHub automatically, as far as I can tell |
+
+## 6. Remaining work
+
+1. Native-speaker review of the Arabic, Spanish and Chinese lists (Spain and Latin America for Spanish; Gulf and Levantine for Arabic).
+2. A larger, labelled test set per language, so false-positive rates can be measured instead of spot-checked.
+3. Resolve the Search Console sitemap fetch error and confirm indexing of /es/ and /zh/.
+4. Move GitHub Actions to their current majors (checkout v6, setup-python v6) in a separate tested change.
+5. After the Claude directory appeal is decided, restore the directory workflow's push trigger.
+
+## Appendix: 1.3.0 audit (5 December 2026)
+
+Fixed in 1.3.0 and 1.3.1: checker crash and ambiguous exit code on unreadable files; a prompt-injection guardrail for pasted text; per-language punctuation rules (the English em-dash rule had contradicted Spanish norms); release tag passed through an environment variable; read-only token for tests; GitHub Actions pinned to commit SHAs with `persist-credentials: false`; the `compatibility` frontmatter field; Spanish everyday phrases moved to review level.
 
 Copyright © 2026 nudarofficial, CC BY-SA 4.0.

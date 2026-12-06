@@ -1,6 +1,6 @@
-# humanize: free AI text humanizer skill for Claude, in English, Arabic and Spanish
+# humanize: free AI text humanizer skill for Claude, in English, Arabic, Spanish and Chinese
 
-humanize rewrites robotic, AI-generated writing into natural human writing without changing the facts or the meaning. It follows Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide as it stood in November 2026, and it adds its own lists of the stock phrases that Arabic and Spanish chatbot output repeat, such as "يلعب دورًا محوريًا" and "cabe destacar".
+humanize rewrites robotic, AI-generated writing into natural human writing without changing the facts or the meaning. It follows Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide as read on 6 December 2026, and it adds its own lists of the stock phrases that Arabic, Spanish and Chinese chatbot output repeat, such as "يلعب دورًا محوريًا", "cabe destacar" and "值得注意的是".
 
 This is the Claude directory edition. It contains the skill, its pattern catalogs and examples. The optional Python checker, the tests and the project website live in the full repository: https://github.com/nudarofficial/humanize
 
@@ -27,7 +27,7 @@ To match your own voice, paste two or three paragraphs you wrote yourself and as
 
 ## Languages
 
-English gets the full pattern catalog. Arabic and Spanish get their own pattern lists ([patterns-ar.md](skills/humanize/references/patterns-ar.md), [patterns-es.md](skills/humanize/references/patterns-es.md)) on top of the language-independent rules. Other languages get the language-independent rules: keep the facts, cut inflated claims and vague attribution, and remove chatbot leftovers and decorative formatting.
+English gets the full pattern catalog. Arabic, Spanish and Simplified Chinese get their own pattern lists ([patterns-ar.md](skills/humanize/references/patterns-ar.md), [patterns-es.md](skills/humanize/references/patterns-es.md), [patterns-zh.md](skills/humanize/references/patterns-zh.md)) on top of the language-independent rules.
 
 ## Files
 
@@ -35,7 +35,8 @@ English gets the full pattern catalog. Arabic and Spanish get their own pattern 
 - [skills/humanize/references/patterns.md](skills/humanize/references/patterns.md): the pattern catalog adapted from Wikipedia
 - [skills/humanize/references/patterns-ar.md](skills/humanize/references/patterns-ar.md): Arabic stock phrases (editorial list)
 - [skills/humanize/references/patterns-es.md](skills/humanize/references/patterns-es.md): Spanish stock phrases and punctuation (editorial list)
-- [skills/humanize/examples/examples.md](skills/humanize/examples/examples.md): finished rewrites and reviews in English, Arabic and Spanish
+- [skills/humanize/references/patterns-zh.md](skills/humanize/references/patterns-zh.md): Simplified Chinese patterns and punctuation (editorial list)
+- [skills/humanize/examples/examples.md](skills/humanize/examples/examples.md): finished rewrites and reviews in English, Arabic, Spanish and Chinese
 
 ## Links
 

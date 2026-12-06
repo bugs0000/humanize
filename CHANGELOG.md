@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0 (6 December 2026)
+
+- Chinese (Simplified) support: references/patterns-zh.md and checker rules for "AI味": inflated significance, vague sources, false-logic connectors, 首先…其次…最后 templates, template openers and wrap-ups, buzzwords, stacked parallel frames, pseudo-scientific metaphors and chatbot leftovers. Chinese punctuation is respected: the Chinese dash and Chinese quotation marks are not flagged; half-width punctuation inside Chinese is marked for review. Japanese text is not checked as Chinese.
+- Context over word lists: a single AI-vocabulary word is now a review hit, and three or more different ones in a text are reported as a cluster. "Rather than", "no longer", "let me know", "feel free to", "would you like" and similar everyday English, plus everyday Arabic phrases ("هل تريد أن", "لا تتردد في", "يجسد"), moved to review level. The checker output now splits hits into "to fix" and "to judge in context".
+- Catalog updated to Wikipedia's Signs of AI writing as read on 6 December 2026: em dashes, promotional language and section summaries are now historical signs; new sections on signs of human writing (keep "there is", "in order to", superlatives, qualifiers), differences between models, procedural change notes ("preserved", "retained") and hidden notes left in drafts.
+- SKILL.md: review mode explains which signs are strong alone, which only in clusters and which aren't signs at all; register guidance for formal Arabic and Chinese.
+- README redesigned and published in English, Arabic, Spanish and Simplified Chinese; Chinese project page; hreflang, sitemap and llms.txt cover all four languages.
+- Research notes rewritten with dated sources for each language and for SEO and AI-search practice.
+- Tests: 32 (was 24), including per-language false-positive checks.
+
 ## 1.3.1 (5 December 2026)
 
 - Spanish checker: phrases that ordinary emails, instructions and news use ("aquí tienes", "¿quieres que...?", "no dudes en", "es importante tener en cuenta", "un hito", "lo que refleja") are now review-level instead of hard hits. A regression test covers them.
