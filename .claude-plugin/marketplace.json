@@ -5,13 +5,13 @@
     "url": "https://github.com/nudarofficial"
   },
   "metadata": {
-    "description": "Humanize: an Agent Skill that rewrites AI-generated text so it reads naturally and keeps every fact. English, Arabic, Spanish and Chinese."
+    "description": "Humanize: an Agent Skill that rewrites AI-generated text so it reads naturally and keeps every fact. English, Spanish and Chinese."
   },
   "plugins": [
     {
       "name": "humanize",
       "source": "./",
-      "description": "Rewrites robotic, AI-generated text into natural human writing in English, Arabic, Spanish and Chinese without changing the facts."
+      "description": "Rewrites robotic, AI-generated text into natural human writing in English, Spanish and Chinese without changing the facts."
     }
   ]
 }

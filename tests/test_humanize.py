@@ -16,7 +16,7 @@ spec.loader.exec_module(cp)
 
 CASES = json.loads((Path(__file__).resolve().parent / 'cases.json').read_text(encoding='utf-8'))
 BY_ID = {c['id']: c for c in CASES}
-DIGITS = re.compile(r'[0-9٠-٩][0-9٠-٩,.]*')
+DIGITS = re.compile(r'[0-9][0-9,.]*')
 
 
 def tags(text):
@@ -54,8 +54,8 @@ class CheckerTests(unittest.TestCase):
     def test_x_not_y(self):
         self.assertTrue(any('X, not Y' in t for t in tags('It is a strategy, not a trick.')))
 
-    def test_arabic_neutral_checks(self):
-        found = tags('هذا نص — فيه رمز \U0001F680 و [اسم الشركة]')
+    def test_other_language_neutral_checks(self):
+        found = tags('Это текст — в нём эмодзи \U0001F680 и insert your company name')
         for expected in ('em-dash', 'emoji', 'placeholder'):
             self.assertIn(expected, found)
 
@@ -129,19 +129,10 @@ class SkillFileTests(unittest.TestCase):
 
     def test_referenced_files_exist(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
-        for ref in ('references/patterns.md', 'references/patterns-ar.md', 'references/patterns-es.md',
+        for ref in ('references/patterns.md', 'references/patterns-es.md',
                     'references/patterns-zh.md', 'scripts/check_patterns.py', 'examples/examples.md'):
             self.assertIn(ref, text)
             self.assertTrue((SKILL / ref).exists(), ref)
-
-    def test_arabic_patterns(self):
-        dirty = 'تجدر الإشارة إلى أن المنصة تلعب دورًا محوريًا في عالمنا المتسارع. في الختام، أتمنى أن يكون هذا مفيدًا!'
-        found = tags(dirty)
-        for tag in ('ar-filler', 'ar-significance', 'ar-chatbot', 'ar-summary-ending (review)'):
-            self.assertIn(tag, found)
-        self.assertIn('ar-significance', tags('ويلعب دورا محوريا'))
-        clean = 'افتتحنا المكتبة يوم الخميس، وفيها ٣٠٠ كتاب للأطفال. الدخول مجاني حتى نهاية الشهر.'
-        self.assertEqual(tags(clean), [])
 
     def test_spanish_patterns(self):
         dirty = 'En el mundo actual, cabe destacar que la tecnología juega un papel fundamental. Los expertos coinciden en ello. En conclusión, espero que esto te sea útil.'
@@ -199,10 +190,6 @@ class SkillFileTests(unittest.TestCase):
         found = tags('This crucial study offers a vibrant, intricate tapestry of results.')
         self.assertTrue(any(t.startswith('ai-vocab cluster') for t in found))
 
-    def test_arabic_everyday_phrases_are_review_only(self):
-        text = 'هل تريد أن نلتقي يوم الخميس؟ لا تتردد في الاتصال بي إذا تغير الموعد.'
-        self.assertEqual(hard(text), [])
-
     def test_code_blocks_are_skipped(self):
         text = 'Run this:\n\n```python\n# delve into the tapestry\nx = 1\n```\n\nThat is all.\n'
         self.assertEqual(tags(text), [])
@@ -253,3 +240,13 @@ class SkillFileTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LanguageScopeTests(unittest.TestCase):
+    def test_only_three_language_catalogs_ship(self):
+        refs = sorted(p.name for p in (SKILL / 'references').iterdir())
+        self.assertEqual(refs, ['patterns-es.md', 'patterns-zh.md', 'patterns.md'])
+
+    def test_skill_lists_three_languages(self):
+        text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('English, Spanish, Chinese.', text)

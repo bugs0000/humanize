@@ -2,9 +2,9 @@
 
 Humanize is a plain [Agent Skills](https://agentskills.io/specification) folder: `SKILL.md` with only the spec's frontmatter fields (`name`, `description`, `license`, `compatibility`, `metadata`), plus `references/`, `examples/` and an optional Python 3 checker with no dependencies. It has no agent-specific fields, hooks or tools, so it runs unchanged in any agent that reads `SKILL.md`.
 
-This page separates what was tested from what was only checked against documentation. Last checked: 6 December 2026, Humanize 1.5.0.
+This page separates what was tested from what was only checked against documentation. Last checked: 6 December 2026, Humanize 1.6.0.
 
-## Tested
+## Install and loading tests
 
 Each agent's own CLI was installed from npm in a clean home folder, the skill was installed, and the agent was asked to list its skills (or render its skill prompt). No agent was signed in, so these tests cover discovery and loading, not a live model run.
 
@@ -18,6 +18,20 @@ Each agent's own CLI was installed from npm in a clean home folder, the skill wa
 | skills CLI | 1.10.1 | `npx skills add nudarofficial/humanize` | Installs for Claude Code, Codex, Copilot, Grok Build (Cursor), Gemini CLI and OpenCode in one step |
 
 The checker was also run from a copy of the skill in each documented folder, and under a cp1252 console encoding (as on many Windows setups), in `tests/test_compat.py`.
+
+## Functional tests (real tasks)
+
+The kit in tests/functional runs seven tasks in each agent's own CLI: English, Spanish and Chinese rewrites, reviews of AI-written and human-written text, and an email with a code block. It grades each answer for facts kept, invented numbers, AI patterns left and code left untouched.
+
+| Agent | Version | Machine | Result |
+| --- | --- | --- | --- |
+| Claude Code | 2.1.336, model claude-opus-5-5 | Windows 11 (maintainer's PC) | Partial. Humanize loaded on its own (Skill tool called with "humanize", even with two other humanizer skills installed). English rewrite passed: every fact kept, no new numbers, no AI patterns left. The other six tasks returned nothing because the account reached its 5-hour usage limit; they will be re-run. |
+| OpenAI Codex | not installed | | Not functionally tested |
+| GitHub Copilot CLI | not installed | | Not functionally tested |
+| Gemini CLI | not installed | | Not functionally tested |
+| OpenCode | not installed | | Not functionally tested |
+
+Installation and loading (above) are a different, weaker claim than these results. An agent is marked as functionally tested only when its own CLI completed the tasks.
 
 ## Documented, not tested here
 

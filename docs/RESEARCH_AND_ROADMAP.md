@@ -48,15 +48,7 @@ What changed on the page between 22 November and 6 December 2026 (measured, by c
 
 Decision taken from these: the Chinese dash is not flagged (the RUC measurement points the other way from English); Chinese quotation marks are not flagged; formal 公文 register is not treated as a sign. Thresholds for even sentence length in Chinese (12 to 40 characters for 90% of eight or more sentences) are editorial and marked for review.
 
-### 1.4 Arabic sources (read 6 December 2026)
-
-| Source | What it supports | Kind |
-| --- | --- | --- |
-| Al-Shaibani and Ahmed, "The Arabic AI Fingerprint: Stylometric Analysis and Detection of Large Language Models Text" (SDAIA-KFUPM), [arXiv:2505.23276](https://arxiv.org/abs/2505.23276), May 2025, later peer-reviewed | Machine-generated Arabic (ALLaM, Jais, Llama, GPT-4) has narrower vocabulary than human Arabic and overuses its top words: model top words exceed 3,000 occurrences against under 2,000 for humans in the same corpus; human text has more balanced word distributions | measured |
-
-The study does not list specific phrases, so the Arabic phrase list stays editorial. It supports the rule that repeated stock vocabulary, not formal Modern Standard Arabic, is the sign. The everyday phrases "هل تريد أن", "لا تتردد في", "إليك" and "يجسد" moved to review level in 1.4.0 because ordinary messages use them.
-
-### 1.5 Spanish sources
+### 1.4 Spanish sources
 
 Spanish Wikipedia has no equivalent pattern page (checked 5 December 2026). The Spanish list rests on editorial judgement plus journalism that lists recurring Spanish phrasing ([Genbeta](https://www.genbeta.com/a-fondo/no-necesitas-detector-textos-para-ia-11-senales-para-descubrir-que-escrito-esta-hecho-inteligencia-artificial), [Infobae, 3 July 2024](https://www.infobae.com/tecno/2024/07/03/estas-son-las-palabras-que-revelan-que-un-texto-fue-escrito-con-inteligencia-artificial/)). I found no peer-reviewed study of Spanish chatbot phrasing. This is the weakest-sourced language and the first candidate for native-speaker review.
 
@@ -66,13 +58,12 @@ Spanish Wikipedia has no equivalent pattern page (checked 5 December 2026). The 
 | --- | --- | --- | --- |
 | 1 | Every English AI-vocabulary word was a hard hit on its own, so "the landscape photo" or "our key concern" failed the check. Wikipedia says one or two words may be coincidence | Logic problem (blind word list) | Single words are review-level; three or more different ones are reported as a cluster |
 | 2 | "Rather than", "no longer", "let me know", "feel free to", "would you like", "here's a" were hard hits, so an ordinary email failed | False positives | Moved to review-level tags (contrast, chatbot-soft) |
-| 3 | Arabic "هل تريد أن", "لا تتردد في", "إليك", "يجسد", "بلا شك", "بشكل عام" were hard hits | False positives | Review level (ar-chatbot-soft, ar-common) |
-| 4 | Chinese text was split into sentences on Latin punctuation and spaces, so rhythm and list checks did nothing, and the em-dash and curly-quote rules would fire on correct Chinese punctuation | Missing language support | Chinese module: line detection (Han characters, no kana), NFKC normalization, Chinese sentence splitting, dash and quote rules per language |
-| 5 | The catalog described em dashes and promotional prose as current signs; Wikipedia moved them to historical indicators | Outdated content | Catalog and SKILL.md updated |
-| 6 | Signs of human writing were not in the catalog, so an over-zealous rewrite could remove them | Gap | New section; SKILL.md tells the agent to keep them |
-| 7 | The checker printed one total, so agents could not tell what to fix | Usability | Output now says "N to fix, M to judge in context" |
+| 3 | Chinese text was split into sentences on Latin punctuation and spaces, so rhythm and list checks did nothing, and the em-dash and curly-quote rules would fire on correct Chinese punctuation | Missing language support | Chinese module: line detection (Han characters, no kana), NFKC normalization, Chinese sentence splitting, dash and quote rules per language |
+| 4 | The catalog described em dashes and promotional prose as current signs; Wikipedia moved them to historical indicators | Outdated content | Catalog and SKILL.md updated |
+| 5 | Signs of human writing were not in the catalog, so an over-zealous rewrite could remove them | Gap | New section; SKILL.md tells the agent to keep them |
+| 6 | The checker printed one total, so agents could not tell what to fix | Usability | Output now says "N to fix, M to judge in context" |
 
-Tests: 32 pass (24 before), including false-positive tests in all four languages and a test that Japanese is not checked as Chinese.
+Tests: 32 pass (24 before), including false-positive tests in each language and a test that Japanese is not checked as Chinese.
 
 ## 3. Search, AI answers and multilingual discoverability
 
@@ -103,26 +94,19 @@ Tests: 32 pass (24 before), including false-positive tests in all four languages
 
 ## 4. Languages
 
-The project now supports exactly four languages: English, Arabic, Spanish and Simplified Chinese.
+The project supports exactly three languages: English, Spanish and Simplified Chinese. Arabic was removed in 1.6.0 at the maintainer's request.
 
 Chinese was added at the maintainer's request. For the record, the open-source competition is strongest in Chinese: on 5 December 2026 the most-starred Chinese humanizer skill on GitHub, op7418/Humanizer-zh, had about 24,400 stars (measured, GitHub search). Humanize's angle in Chinese is the same as elsewhere: context-aware rules, Chinese punctuation respected, facts tested.
 
 No other language will be added. The earlier note that Brazilian Portuguese was the next candidate is withdrawn.
 
-## 5. Status of published copies (6 December 2026)
+## 5. Status of published copies
 
-| Place | Version | Status |
-| --- | --- | --- |
-| GitHub main branch | 1.4.0 | All of the above |
-| GitHub releases | v1.4.0 latest (6 December), humanize.zip sha256 ed02b5c4…73e0 | Built by the release workflow; contents identical to the skill folder |
-| Agensi | v1.3.1 submitted 6 December; review banner gone when checked in the early afternoon (Dubai time); no explicit approval message | Not updated to 1.4.0 until Agensi's review is confirmed |
-| Claude directory | 1.2.0 under appeal CASE-2FB35C73 | `directory` branch untouched at 80d5674 |
-| SkillsMP | Lists the GitHub repository | Could not verify on 6 December: the site showed a bot check |
-| Awesome lists | BehiSecc/awesome-claude-skills #1667 and OmarSalah26/Awesome-Arabic-AI #15 | Both still open, waiting for their maintainers |
+The current status of every listing is kept in docs/COMPATIBILITY.md and in each release's notes.
 
 ## 6. Remaining work
 
-1. Native-speaker review of the Arabic, Spanish and Chinese lists (Spain and Latin America for Spanish; Gulf and Levantine for Arabic).
+1. Native-speaker review of the Spanish and Chinese lists (Spain and Latin America for Spanish).
 2. A larger, labelled test set per language, so false-positive rates can be measured instead of spot-checked.
 3. Resolve the Search Console sitemap fetch error and confirm indexing of /zh/.
 4. Move GitHub Actions to their current majors (checkout v6, setup-python v6) in a separate tested change.

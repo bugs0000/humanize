@@ -11,14 +11,13 @@ What it does:
 Files:
 
 - SKILL.md: the workflow, output format and rules.
-- references/patterns-ar.md: Arabic stock phrases common in chatbot output (editorial list).
 - references/patterns-es.md: Spanish stock phrases and punctuation norms (editorial list).
 - references/patterns-zh.md: Simplified Chinese "AI味" patterns and Chinese punctuation norms (editorial list with sources).
 - references/patterns.md: the full pattern catalog, adapted from Wikipedia's Signs of AI writing guide (read 6 December 2026).
-- examples/examples.md: finished rewrites and reviews, in English, Arabic, Spanish and Chinese.
+- examples/examples.md: finished rewrites and reviews, in English, Spanish and Chinese.
 - scripts/check_patterns.py: an optional checker that flags AI writing patterns in a draft. Python 3, no dependencies, no network access. Run: python3 scripts/check_patterns.py draft.txt
 
-Languages: English gets the full Wikipedia-based catalog. Arabic, Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and counts AI vocabulary only in clusters. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
+Languages: English gets the full Wikipedia-based catalog. Spanish and Simplified Chinese get their own pattern lists and checker rules. The checker marks everyday phrases for review instead of flagging them, and counts AI vocabulary only in clusters. Other languages get the language-independent rules (keeping facts, cutting inflated claims, removing chatbot leftovers and formatting habits).
 
 Source code, tests and issues: https://github.com/nudarofficial/humanize
 Also listed on Agensi: https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs

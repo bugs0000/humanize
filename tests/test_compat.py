@@ -106,7 +106,7 @@ class CompatibilityTests(unittest.TestCase):
         # Agents on Windows often pipe output through a cp1252 code page.
         env = dict(os.environ, PYTHONIOENCODING='cp1252')
         script = str(SKILL / 'scripts' / 'check_patterns.py')
-        for text in ('يلعب دورًا محوريًا في التنمية.\n', '人工智能发挥着至关重要的作用。\n', 'Juega un papel fundamental en la región.\n'):
+        for text in ('¿Sabías que la innovación juega un papel fundamental en la región?\n', '人工智能发挥着至关重要的作用。\n', 'Juega un papel fundamental en la región.\n'):
             r = subprocess.run([sys.executable, script], input=text.encode('utf-8'), capture_output=True, env=env)
             self.assertEqual(r.returncode, 1, r.stderr.decode('utf-8', 'replace'))
             self.assertNotIn(b'Traceback', r.stderr)
@@ -119,7 +119,7 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(plugin['version'], version)
         changelog = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
         self.assertEqual(re.search(r'^## (\S+)', changelog, re.M).group(1), version)
-        for page in ('docs/index.html', 'docs/ar/index.html', 'docs/es/index.html', 'docs/zh/index.html'):
+        for page in ('docs/index.html', 'docs/es/index.html', 'docs/zh/index.html'):
             html = (ROOT / page).read_text(encoding='utf-8')
             self.assertIn('"version": "' + version + '"', html, page)
 
@@ -133,7 +133,7 @@ class CompatibilityTests(unittest.TestCase):
         commands = ('/plugin marketplace add nudarofficial/humanize', '/plugin install humanize@humanize',
                     'npx skills add nudarofficial/humanize', 'gh skill install nudarofficial/humanize humanize',
                     'gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize')
-        for name in ('README.md', 'README.ar.md', 'README.es.md', 'README.zh-CN.md'):
+        for name in ('README.md', 'README.es.md', 'README.zh-CN.md'):
             text = (ROOT / name).read_text(encoding='utf-8')
             for c in commands:
                 self.assertIn(c, text, name + ': ' + c)

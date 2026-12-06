@@ -5,7 +5,7 @@
   <img src="assets/hero-zh-light.svg" width="100%" alt="Humanize 把“它在高等教育发展进程中扮演着举足轻重的角色。”改写成“它在高等教育的发展中有重要地位。”">
 </picture>
 
-[English](README.md) · [العربية](README.ar.md) · [Español](README.es.md) · **简体中文**
+[English](README.md) · [Español](README.es.md) · **简体中文**
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
 [![最新版本](https://img.shields.io/github/v/release/nudarofficial/humanize?color=3fae6b)](https://github.com/nudarofficial/humanize/releases/latest)
@@ -14,7 +14,7 @@
 
 </div>
 
-Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、阿拉伯语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。
+Humanize 是一个开放的 [Agent Skill](https://agentskills.io/specification)：它把 AI 写出来的文字改得像人写的，所有事实、数字和名称一个不改。规则来自维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南（2026 年 12 月 6 日完整阅读），以及关于英语、西班牙语和中文 AI 写作的已发表研究。同一个文件夹可以在 Claude Code、Claude 应用、OpenAI Codex、GitHub Copilot、Gemini CLI、OpenCode、Grok Build 以及其他能读取 `SKILL.md` 的智能体里使用。
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -32,7 +32,7 @@ npx skills add nudarofficial/humanize
 
 它的不同之处：
 
-- 四种语言各有自己的模式清单和标点规则，而不是把英语规则翻译过来。
+- 三种语言各有自己的模式清单和标点规则，而不是把英语规则翻译过来。
 - 先看语境。清单里的单个词从来不算证据；检查脚本会把“需要改的”和“需要结合语境判断的”分开。
 - 事实不能动。测试会检查每个示例改写后事实和数字都还在，也没有凭空多出数字。
 - 一个不依赖任何第三方库、也不联网的 Python 检查脚本，智能体会先用它检查自己的草稿。
@@ -58,15 +58,6 @@ npx skills add nudarofficial/humanize
 </details>
 
 <details>
-<summary>阿拉伯语</summary>
-
-> تُعد جامعة الشارقة، التي تأسست عام ١٩٩٧، صرحًا شامخًا يجسد الرؤية الطموحة، وتلعب دورًا محوريًا في المشهد التعليمي المتطور.
-
-> تأسست جامعة الشارقة عام ١٩٩٧، ولها دور مهم في التعليم.
-
-</details>
-
-<details>
 <summary>西班牙语</summary>
 
 > La Universidad de Sharjah, fundada en 1997, se erige como un verdadero testimonio de la visión educativa del emirato, desempeñando un papel crucial en el panorama académico de la región.
@@ -82,7 +73,6 @@ npx skills add nudarofficial/humanize
 | 语言 | 能识别什么 | 尊重哪些标点习惯 | 模式清单 |
 | --- | --- | --- | --- |
 | 英语 | 维基百科的完整清单：夸大意义、含糊归因、成堆出现的 AI 词汇、“不是……而是”式对比、聊天机器人残留、泄露的引用代码、格式习惯 | 按本项目风格不用英文长破折号，同时保留多样的标点 | [patterns.md](skills/humanize/references/patterns.md) |
-| 阿拉伯语 | 阿拉伯语聊天机器人的套话，如 "يلعب دورًا محوريًا"、"تجدر الإشارة إلى"，总结式结尾，不具名的专家 | 阿拉伯语逗号和问号（، ؟）；有无元音符号都能匹配 | [patterns-ar.md](skills/humanize/references/patterns-ar.md) |
 | 西班牙语 | "juega un papel fundamental"、"cabe destacar"、"en conclusión"、时髦的英语外来词、成串的连接词；兼顾西班牙和拉丁美洲 | 对话中的长破折号、¿ ¡ 和 «» 引号保持不变 | [patterns-es.md](skills/humanize/references/patterns-es.md) |
 | 简体中文 | “AI味”：“发挥着至关重要的作用”“值得注意的是”、首先……其次……最后的模板、“赋能”一类的流行词、连串的对偶、伪科学比喻 | 全角标点和中文破折号——中文破折号不算 AI 信号 | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
 
@@ -92,16 +82,16 @@ npx skills add nudarofficial/humanize
 
 | 智能体 | 安装 | 状态 |
 | --- | --- | --- |
-| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试安装 |
 | Claude 应用 | 上传 [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip)，步骤见下方 | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
-| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
-| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>或 `gh skill install nudarofficial/humanize humanize`（预览） | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
-| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
-| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试 |
+| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试安装 |
+| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>或 `gh skill install nudarofficial/humanize humanize`（预览） | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试安装 |
+| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试安装 |
+| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> 已测试安装 |
 | Grok Build（原 Cursor） | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
 | 其他支持 Agent Skills 的客户端 | 把 `skills/humanize` 复制到该智能体的 skills 文件夹 | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> 仅查阅文档 |
 
-已测试：2026 年 12 月 6 日用该智能体自己的命令行工具安装或列出了这个技能（未登录，所以只验证了加载，没有实际运行模型）。仅查阅文档：只对照了官方文档。版本、命令和来源见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)（英文）。
+已测试安装：2026 年 12 月 6 日用该智能体自己的命令行工具安装或列出了这个技能。这只说明它能加载，不代表模型已经实际用它完成任务。真实的改写和审阅任务目前只在 Claude Code 里跑过，结果见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。仅查阅文档：只对照了官方文档。版本、命令和来源见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)（英文）。
 
 <details>
 <summary>Claude 应用（claude.ai、桌面版、手机版）</summary>
@@ -167,7 +157,7 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 ## 局限
 
 - 它的目标是让文字更好读，不承诺能通过任何 AI 检测工具。如果学校、单位或期刊要求声明使用了 AI，这个要求依然有效，本项目不会帮你隐瞒。
-- 阿拉伯语、西班牙语和中文清单是编辑整理的，依据列在[研究笔记](docs/RESEARCH_AND_ROADMAP.md)里，欢迎母语者审阅指正。
+- 西班牙语和中文清单是编辑整理的，依据列在[研究笔记](docs/RESEARCH_AND_ROADMAP.md)里，欢迎母语者审阅指正。
 - 中文部分针对简体中文；繁体中文只适用通用规则。
 - 检查脚本只能看到表面模式。意思、准确性和语气还需要人再读一遍。
 
@@ -176,11 +166,11 @@ python3 skills/humanize/scripts/check_patterns.py draft.txt
 | | |
 | --- | --- |
 | 技能说明 | [SKILL.md](skills/humanize/SKILL.md) |
-| 模式清单 | [英语](skills/humanize/references/patterns.md) · [阿拉伯语](skills/humanize/references/patterns-ar.md) · [西班牙语](skills/humanize/references/patterns-es.md) · [中文](skills/humanize/references/patterns-zh.md) |
+| 模式清单 | [英语](skills/humanize/references/patterns.md) · [西班牙语](skills/humanize/references/patterns-es.md) · [中文](skills/humanize/references/patterns-zh.md) |
 | 研究、来源和路线图 | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
 | 兼容性和测试记录 | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | 版本和更新记录 | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
-| 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/) · [English](https://nudarofficial.github.io/humanize/) · [العربية](https://nudarofficial.github.io/humanize/ar/) · [Español](https://nudarofficial.github.io/humanize/es/) |
+| 项目主页 | [中文](https://nudarofficial.github.io/humanize/zh/) · [English](https://nudarofficial.github.io/humanize/) · [Español](https://nudarofficial.github.io/humanize/es/) |
 | 其他上架平台 | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
 | 安全与隐私 | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 

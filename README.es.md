@@ -5,7 +5,7 @@
   <img src="assets/hero-es-light.svg" width="100%" alt="Humanize reescribe 'Desempeña un papel crucial en el panorama académico' como 'Tiene un peso importante en la vida académica'">
 </picture>
 
-[English](README.md) · [العربية](README.ar.md) · **Español** · [简体中文](README.zh-CN.md)
+[English](README.md) · **Español** · [简体中文](README.zh-CN.md)
 
 [![tests](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml/badge.svg)](https://github.com/nudarofficial/humanize/actions/workflows/tests.yml)
 [![Última versión](https://img.shields.io/github/v/release/nudarofficial/humanize?color=3fae6b)](https://github.com/nudarofficial/humanize/releases/latest)
@@ -14,7 +14,7 @@
 
 </div>
 
-Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, árabe, español y chino. La misma carpeta funciona en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`.
+Humanize es una [Agent Skill](https://agentskills.io/specification) abierta que reescribe el texto generado por IA para que suene escrito por una persona, sin cambiar ningún dato, cifra ni nombre. Se basa en la guía [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) de Wikipedia (leída completa el 6 de diciembre de 2026) y en investigación publicada sobre la escritura de la IA en inglés, español y chino. La misma carpeta funciona en Claude Code, las apps de Claude, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build y otros agentes que leen `SKILL.md`.
 
 ```bash
 npx skills add nudarofficial/humanize
@@ -32,7 +32,7 @@ Ese comando la instala en los agentes que encuentre en tu equipo. Los comandos d
 
 Lo que lo distingue:
 
-- Cuatro idiomas, cada uno con su propia lista de patrones y sus normas de puntuación, no reglas del inglés traducidas.
+- Tres idiomas, cada uno con su propia lista de patrones y sus normas de puntuación, no reglas del inglés traducidas.
 - Primero el contexto. Una palabra de la lista nunca es prueba por sí sola; el verificador separa lo que hay que corregir de lo que hay que juzgar en contexto.
 - Los datos no se tocan. Las pruebas comprueban que cada dato y cada cifra sobrevive en las reescrituras de ejemplo y que no aparece ningún número inventado.
 - Un verificador en Python sin dependencias ni acceso a la red, que el agente ejecuta sobre su propio borrador.
@@ -58,15 +58,6 @@ Lo que lo distingue:
 </details>
 
 <details>
-<summary>Árabe</summary>
-
-> تُعد جامعة الشارقة، التي تأسست عام ١٩٩٧، صرحًا شامخًا يجسد الرؤية الطموحة، وتلعب دورًا محوريًا في المشهد التعليمي المتطور.
-
-> تأسست جامعة الشارقة عام ١٩٩٧، ولها دور مهم في التعليم.
-
-</details>
-
-<details>
 <summary>Chino</summary>
 
 > 上海交通大学成立于1896年，具有里程碑意义的是，它在中国现代高等教育发展进程中扮演着举足轻重的角色，彰显了百年名校的深厚底蕴。
@@ -82,7 +73,6 @@ Estos pares salen de los ejemplos que comprueban las pruebas, en [`tests/cases.j
 | Idioma | Qué detecta | Puntuación que respeta | Lista de patrones |
 | --- | --- | --- | --- |
 | Inglés | El catálogo completo de Wikipedia: importancia inflada, atribuciones vagas, vocabulario de IA acumulado, paralelismos negativos, restos de chatbot, código de citas filtrado, hábitos de formato | Evita la raya larga por estilo propio y mantiene una puntuación variada | [patterns.md](skills/humanize/references/patterns.md) |
-| Árabe | Fórmulas típicas de los chatbots en árabe, como "يلعب دورًا محوريًا" o "تجدر الإشارة إلى", cierres de resumen, expertos sin nombre | Coma y signo de interrogación árabes (، ؟); busca con o sin diacríticos | [patterns-ar.md](skills/humanize/references/patterns-ar.md) |
 | Español | "Juega un papel fundamental", "cabe destacar", "en conclusión", anglicismos de moda, conectores en cadena; para España y América Latina | La raya en los diálogos, los signos ¿ ¡ y las «comillas» se quedan | [patterns-es.md](skills/humanize/references/patterns-es.md) |
 | Chino (simplificado) | El "AI味": "发挥着至关重要的作用", "值得注意的是", la plantilla 首先…其次…最后, palabras de moda como 赋能, 对偶 en serie, metáforas pseudocientíficas | Puntuación de ancho completo y la raya china, que no es señal de IA | [patterns-zh.md](skills/humanize/references/patterns-zh.md) |
 
@@ -92,16 +82,16 @@ El chino es nuevo en la versión 1.4.0. Los demás idiomas reciben solo las regl
 
 | Agente | Instalación | Estado |
 | --- | --- | --- |
-| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Instalación probada |
 | Apps de Claude | Sube [humanize.zip](https://github.com/nudarofficial/humanize/releases/latest/download/humanize.zip); pasos más abajo | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
-| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
-| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>o `gh skill install nudarofficial/humanize humanize` (vista previa) | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
-| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
-| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Probado |
+| OpenAI Codex | `npx skills add nudarofficial/humanize -a codex` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Instalación probada |
+| GitHub Copilot | `npx skills add nudarofficial/humanize -a github-copilot`<br>o `gh skill install nudarofficial/humanize humanize` (vista previa) | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Instalación probada |
+| Gemini CLI | `gemini skills install https://github.com/nudarofficial/humanize --path skills/humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Instalación probada |
+| OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> Instalación probada |
 | Grok Build (antes Cursor) | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
 | Otros clientes de Agent Skills | Copia `skills/humanize` en la carpeta de skills del agente | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> Según la documentación |
 
-Probado: la propia CLI del agente instaló o listó la skill el 6 de diciembre de 2026 (sin iniciar sesión, así que cubre la carga, no una ejecución del modelo). Según la documentación: revisado solo con la documentación oficial. Versiones, comandos y fuentes en [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (en inglés).
+Instalación probada: la propia CLI del agente instaló o listó la skill el 6 de diciembre de 2026. Eso muestra que se carga, no que un modelo la haya usado. Las tareas reales de reescritura y revisión solo se han probado por ahora en Claude Code; los resultados están en [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Según la documentación: revisado solo con la documentación oficial. Versiones, comandos y fuentes en [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (en inglés).
 
 <details>
 <summary>Apps de Claude (claude.ai, escritorio, móvil)</summary>
@@ -167,7 +157,7 @@ Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve tambi�
 ## Límites
 
 - Mejora la escritura para quien la lee. No promete ningún resultado en detectores de IA, y no ayuda a ocultar el uso de IA cuando tu universidad, tu empresa o una revista exige declararlo.
-- Las listas de árabe, español y chino son editoriales, construidas a partir de las fuentes de las [notas de investigación](docs/RESEARCH_AND_ROADMAP.md). Las revisiones de hablantes nativos son bienvenidas.
+- Las listas de español y chino son editoriales, construidas a partir de las fuentes de las [notas de investigación](docs/RESEARCH_AND_ROADMAP.md). Las revisiones de hablantes nativos son bienvenidas.
 - El chino cubre el chino simplificado; el tradicional recibe las reglas generales.
 - El verificador ve patrones de superficie. El sentido, la exactitud y el tono necesitan una relectura humana.
 
@@ -176,11 +166,11 @@ Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve tambi�
 | | |
 | --- | --- |
 | Instrucciones de la skill | [SKILL.md](skills/humanize/SKILL.md) |
-| Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Árabe](skills/humanize/references/patterns-ar.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
+| Catálogos de patrones | [Inglés](skills/humanize/references/patterns.md) · [Español](skills/humanize/references/patterns-es.md) · [Chino](skills/humanize/references/patterns-zh.md) |
 | Investigación, fuentes y hoja de ruta | [RESEARCH_AND_ROADMAP.md](docs/RESEARCH_AND_ROADMAP.md) |
 | Compatibilidad y registro de pruebas | [COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | Versiones y cambios | [Releases](https://github.com/nudarofficial/humanize/releases) · [CHANGELOG.md](CHANGELOG.md) |
-| Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/) · [English](https://nudarofficial.github.io/humanize/) · [العربية](https://nudarofficial.github.io/humanize/ar/) · [中文](https://nudarofficial.github.io/humanize/zh/) |
+| Página del proyecto | [Español](https://nudarofficial.github.io/humanize/es/) · [English](https://nudarofficial.github.io/humanize/) · [中文](https://nudarofficial.github.io/humanize/zh/) |
 | También en | [Agensi](https://www.agensi.io/skills/humanize-ai-text-humanizer-built-on-wikipedia-s-ai-signs) · [SkillsMP](https://skillsmp.com/creators/nudarofficial/humanize/skills-humanize) |
 | Seguridad y privacidad | [SECURITY.md](SECURITY.md) · [PRIVACY.md](PRIVACY.md) |
 

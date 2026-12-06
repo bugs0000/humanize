@@ -1,0 +1,1 @@
+Humanize the text in input.txt so it reads like a person wrote it. Keep every fact, number and name, and the same format. Save only the rewritten text to output.md, then print it.

@@ -1,0 +1,64 @@
+[
+ {
+  "id": "en-rewrite-formal",
+  "lang": "en",
+  "kind": "rewrite",
+  "facts": [
+   "Burj Khalifa",
+   "828 metres",
+   "2010",
+   "Dubai",
+   "millions of visitors"
+  ]
+ },
+ {
+  "id": "en-review-human",
+  "lang": "en",
+  "kind": "review-human",
+  "facts": []
+ },
+ {
+  "id": "es-rewrite-social",
+  "lang": "es",
+  "kind": "rewrite",
+  "facts": [
+   "Marketing Digital de Adobe",
+   "analítica"
+  ]
+ },
+ {
+  "id": "es-review-ai",
+  "lang": "es",
+  "kind": "review-ai",
+  "facts": []
+ },
+ {
+  "id": "zh-rewrite-social",
+  "lang": "zh",
+  "kind": "rewrite",
+  "facts": [
+   "Adobe 数字营销课程",
+   "数据分析模块"
+  ]
+ },
+ {
+  "id": "zh-review-human",
+  "lang": "zh",
+  "kind": "review-human",
+  "facts": []
+ },
+ {
+  "id": "edge-en-email-code",
+  "lang": "en",
+  "kind": "rewrite-code",
+  "facts": [
+   "3 of the 5",
+   "2 December",
+   "9 December",
+   "billing",
+   "search",
+   "Dana",
+   "./migrate.sh --service billing --dry-run"
+  ]
+ }
+]

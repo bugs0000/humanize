@@ -34,5 +34,5 @@ text{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
 <g class="af"><text x="70" y="346" text-anchor="start" font-size="32.1" fill="#f3f4ef" textLength="739" lengthAdjust="spacingAndGlyphs"><tspan fill="#86efac" font-weight="600">Tiene un peso importante en la vida académica</tspan>.</text>
 <path class="ul" pathLength="1" d="M70 362 H809" stroke="#7ccf9a" stroke-width="4" stroke-linecap="round"/>
 <rect class="cr" x="817" y="313.9" width="3" height="38.1" fill="#f3f4ef"/></g>
-<text x="500" y="432" text-anchor="middle" font-size="17" fill="#a3a8b4" style="font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">English · العربية · Español · 中文</text>
+<text x="500" y="432" text-anchor="middle" font-size="17" fill="#a3a8b4" style="font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">English · Español · 中文</text>
 </svg>

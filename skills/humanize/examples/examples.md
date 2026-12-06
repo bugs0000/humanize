@@ -1,6 +1,6 @@
 # Examples
 
-Finished results that follow this skill, in English, Arabic, Spanish and Chinese. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
+Finished results that follow this skill, in English, Spanish and Chinese. Each rewrite keeps every fact from its input. The same pairs are checked by the repository's test suite. Copyright © 2026 nudarofficial, CC BY-SA 4.0 (see LICENSE).
 
 ## Rewrite: formal paragraph (English)
 
@@ -70,30 +70,6 @@ Output:
 > Saturn from Al Qudra on 20 November, through my 8-inch Dobsonian.
 >
 > Which planet should I point it at next?
-
-## Rewrite: social post (Arabic)
-
-Input:
-
-> يسعدني أن أعلن — بكل فخر — عن إطلاق منصة سراج في ١٥ يناير ٢٠٢٧، والتي تُعد علامة فارقة في مجال الذكاء الاصطناعي 🚀
->
-> - **المحتوى:** تضم المنصة ٣ دورات: التسويق الرقمي، والتصميم، وتحليل البيانات.
->
-> باختصار، هذه رحلة ملهمة نحو مستقبل [اسم الشركة].
-
-Output:
-
-> أطلقنا منصة سراج في ١٥ يناير ٢٠٢٧، وهي منصة في مجال الذكاء الاصطناعي. فيها ٣ دورات: التسويق الرقمي، والتصميم، وتحليل البيانات.
-
-## Rewrite: formal sentence (Arabic)
-
-Input:
-
-> تُعد جامعة الشارقة، التي تأسست عام ١٩٩٧، صرحًا شامخًا يجسد الرؤية الطموحة — وتلعب دورًا محوريًا في المشهد التعليمي المتطور.
-
-Output:
-
-> تأسست جامعة الشارقة عام ١٩٩٧، ولها دور مهم في التعليم.
 
 ## Rewrite: social post (Spanish)
 

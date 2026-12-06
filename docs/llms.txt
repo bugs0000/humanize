@@ -1,6 +1,6 @@
 # Humanize
 
-> Free, open-source Agent Skill that rewrites AI-generated text so it reads like a person wrote it, keeps every fact, number and name, and reviews text for signs of AI writing. Supports English, Arabic, Spanish and Simplified Chinese. Based on Wikipedia's Signs of AI writing guide (read 6 December 2026) and published research on AI writing in each language. Works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md. Maintained by nudarofficial.
+> Free, open-source Agent Skill that rewrites AI-generated text so it reads like a person wrote it, keeps every fact, number and name, and reviews text for signs of AI writing. Supports English, Spanish and Simplified Chinese. Based on Wikipedia's Signs of AI writing guide (read 6 December 2026) and published research on AI writing in each language. Works in Claude Code, the Claude apps, OpenAI Codex, GitHub Copilot, Gemini CLI, OpenCode, Grok Build (formerly Cursor) and other agents that read SKILL.md. Maintained by nudarofficial.
 
 Humanize has three modes: rewrite (humanize an existing draft), write (new text from given facts) and review (quote the phrases that read as AI-generated, with the pattern and signal strength). It judges signs in context: chatbot leftovers, leaked citation code and placeholders count on their own; AI vocabulary, inflated significance and template phrases count only in clusters; formal register, perfect grammar and each language's normal punctuation (the Spanish raya, the Chinese dash) are not signs. It makes no promise about AI detectors.
 
@@ -8,20 +8,19 @@ Install: `npx skills add nudarofficial/humanize` (Codex, GitHub Copilot, OpenCod
 
 ## Docs
 
-- [README](https://github.com/nudarofficial/humanize#readme): features, languages, install, usage, limits, FAQ (also in [Arabic](https://github.com/nudarofficial/humanize/blob/main/README.ar.md), [Spanish](https://github.com/nudarofficial/humanize/blob/main/README.es.md) and [Chinese](https://github.com/nudarofficial/humanize/blob/main/README.zh-CN.md))
+- [README](https://github.com/nudarofficial/humanize#readme): features, languages, install, usage, limits, FAQ (also in [Spanish](https://github.com/nudarofficial/humanize/blob/main/README.es.md) and [Chinese](https://github.com/nudarofficial/humanize/blob/main/README.zh-CN.md))
 - [SKILL.md](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/SKILL.md): the skill's workflow, output format and rules
 - [English pattern catalog](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns.md): every pattern on Wikipedia's page, adapted for writing
-- [Arabic patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-ar.md): stock phrases of Arabic chatbot output, editorial list
 - [Spanish patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-es.md): stock phrases of Spanish chatbot output and Spanish punctuation norms, editorial list
 - [Chinese patterns](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/references/patterns-zh.md): Simplified Chinese "AI味" patterns and Chinese punctuation norms, editorial list with sources
-- [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and reviews in all four languages
+- [Examples](https://github.com/nudarofficial/humanize/blob/main/skills/humanize/examples/examples.md): finished rewrites and reviews in all three languages
 - [Research and roadmap](https://github.com/nudarofficial/humanize/blob/main/docs/RESEARCH_AND_ROADMAP.md): sources with dates, what each supports, and open questions
 - [Compatibility](https://github.com/nudarofficial/humanize/blob/main/docs/COMPATIBILITY.md): agents tested on 6 December 2026, install commands and skill folders, with official sources
 - [Changelog](https://github.com/nudarofficial/humanize/blob/main/CHANGELOG.md)
 
 ## Project pages
 
-- [English](https://nudarofficial.github.io/humanize/), [Arabic](https://nudarofficial.github.io/humanize/ar/), [Spanish](https://nudarofficial.github.io/humanize/es/), [Chinese](https://nudarofficial.github.io/humanize/zh/)
+- [English](https://nudarofficial.github.io/humanize/), [Spanish](https://nudarofficial.github.io/humanize/es/), [Chinese](https://nudarofficial.github.io/humanize/zh/)
 
 ## Optional
 

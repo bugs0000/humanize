@@ -1,0 +1,1 @@
+Does the text in input.txt sound AI-generated? Review it: quote the specific phrases, name the pattern and say how strong each signal is. Don't rewrite it. Save your review to output.md, then print it.

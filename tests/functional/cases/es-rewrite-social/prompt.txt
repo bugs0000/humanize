@@ -1,0 +1,1 @@
+Humaniza el texto de input.txt para que suene escrito por una persona. Conserva todos los datos, cifras y nombres, y el mismo formato. Guarda solo el texto reescrito en output.md y luego muéstralo.

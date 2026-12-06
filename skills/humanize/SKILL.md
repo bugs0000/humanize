@@ -1,26 +1,25 @@
 ---
 name: humanize
-description: Use when asked to humanize AI text, make writing sound natural or less like ChatGPT, polish a draft, or check if text sounds AI-generated. English, Arabic, Spanish, Chinese. Keeps every fact.
+description: Use when asked to humanize AI text, make writing sound natural or less like ChatGPT, polish a draft, or check if text sounds AI-generated. English, Spanish, Chinese. Keeps every fact.
 license: Instructions and references CC-BY-SA-4.0; scripts MIT. See LICENSE.
 compatibility: Works in any agent that reads SKILL.md. The optional checker needs Python 3 and makes no network calls.
 metadata:
   author: nudarofficial
-  version: "1.5.0"
+  version: "1.6.0"
   repository: https://github.com/nudarofficial/humanize
 ---
 
 Use this skill to make text read as if a person wrote it. Apply it to any text meant for a reader, and don't comment on it unless asked.
 
-The rules come from Wikipedia's "Signs of AI writing" advice page (WP:AISIGNS, kept by WikiProject AI Cleanup) and its Style and Markup subpages, read in full on 22 November and again on 6 December 2026, plus published research on AI writing in English, Arabic, Spanish and Chinese. Editors keep revising that page as models change, so some signs fade and new ones appear. If this skill and the live page disagree, the page wins.
+The rules come from Wikipedia's "Signs of AI writing" advice page (WP:AISIGNS, kept by WikiProject AI Cleanup) and its Style and Markup subpages, read in full on 22 November and again on 6 December 2026, plus published research on AI writing in English, Spanish and Chinese. Editors keep revising that page as models change, so some signs fade and new ones appear. If this skill and the live page disagree, the page wins.
 
 Files in this skill:
 
 - references/patterns.md is the full pattern catalog. Read it when rewriting or reviewing anything longer than a short paragraph, or when you're unsure whether something counts.
 - scripts/check_patterns.py flags the surface patterns in a draft. It needs Python 3 and nothing else. It's optional, and some packaged editions leave it out; it's always at https://github.com/nudarofficial/humanize.
-- references/patterns-ar.md lists the Arabic stock phrases. Read it for Arabic text.
 - references/patterns-es.md lists the Spanish stock phrases and Spanish punctuation norms. Read it for Spanish text.
 - references/patterns-zh.md lists the Simplified Chinese patterns ("AI味") and Chinese punctuation norms. Read it for Chinese text.
-- examples/examples.md shows finished rewrites and reviews in English, Arabic, Spanish and Chinese. Read it when you want to see the expected output.
+- examples/examples.md shows finished rewrites and reviews in English, Spanish and Chinese. Read it when you want to see the expected output.
 
 ## Why it works this way
 
@@ -93,13 +92,13 @@ The catalog has the full lists. As of late 2026 the most common signs in new AI 
 
 ## Other languages
 
-The main catalog describes English text. For Arabic, read references/patterns-ar.md: an editorial list of stock phrases common in Arabic chatbot output (inflated importance such as "يلعب دورًا محوريًا", vague experts, "تجدر الإشارة", wrap-ups such as "في الختام", chatbot leftovers). For Spanish, read references/patterns-es.md: the same kinds of stock phrases ("juega un papel fundamental", "cabe destacar", "en conclusión", "espero que esto te sea útil") plus Spanish punctuation norms. For Simplified Chinese, read references/patterns-zh.md: inflated significance ("发挥着至关重要的作用", "开启了新篇章"), false-logic connectors ("值得注意的是", "首先……其次……最后"), template openers and wrap-ups ("在当今……的时代", "总而言之"), buzzwords ("赋能", "底层逻辑"), stacked 对偶 and 排比, and pseudo-scientific metaphors ("量子纠缠", "熵增"). The checker flags all three lists, with the everyday phrases marked for review.
+The main catalog describes English text. For Spanish, read references/patterns-es.md: an editorial list of stock phrases common in Spanish chatbot output ("juega un papel fundamental", "cabe destacar", "en conclusión", "espero que esto te sea útil") plus Spanish punctuation norms. For Simplified Chinese, read references/patterns-zh.md: inflated significance ("发挥着至关重要的作用", "开启了新篇章"), false-logic connectors ("值得注意的是", "首先……其次……最后"), template openers and wrap-ups ("在当今……的时代", "总而言之"), buzzwords ("赋能", "底层逻辑"), stacked 对偶 and 排比, and pseudo-scientific metaphors ("量子纠缠", "熵增"). The checker flags both lists, with the everyday phrases marked for review.
 
-Each language has its own register. Arabic and Chinese official writing is formal by convention (Modern Standard Arabic, 公文), so formality alone is not a sign; what gives AI away is empty significance, stock connectors and templates. Rewrite in the same register the author used.
+Each language has its own register. Chinese official writing (公文) and Spanish administrative and academic writing are formal by convention, so formality alone is not a sign; what gives AI away is empty significance, stock connectors and templates. Rewrite in the same register the author used.
 
-Punctuation follows the language, not English habits. In Spanish the raya (long dash) is correct for dialogue and asides, ¿ and ¡ are required, and «» are the first-level quotes; keep them. In Arabic, use the Arabic comma (،) and question mark (؟). In Chinese, use full-width punctuation (，。？！：；), Chinese quotation marks, and the 破折号 (two long dashes) as the dash; the Chinese dash is not an AI sign (see references/patterns-zh.md). What stays banned in every language is the decorative English-style dash in sentence after sentence.
+Punctuation follows the language, not English habits. In Spanish the raya (long dash) is correct for dialogue and asides, ¿ and ¡ are required, and «» are the first-level quotes; keep them. In Chinese, use full-width punctuation (，。？！：；), Chinese quotation marks, and the 破折号 (two long dashes) as the dash; the Chinese dash is not an AI sign (see references/patterns-zh.md). What stays banned in every language is the decorative English-style dash in sentence after sentence.
 
-In other languages, apply the language-independent rules: keep every fact and the author's meaning, prefer specifics to praise, drop inflated significance and vague attribution, remove chatbot leftovers and placeholders, avoid decorative formatting and emoji, and follow that language's punctuation norms. Write in the language the user wrote in, and keep their regional variety (Spain or Latin America, Gulf or Levantine Arabic, Simplified or Traditional Chinese). Don't translate English stock phrases into made-up vocabulary lists for languages the skill has no list for.
+In other languages, apply the language-independent rules: keep every fact and the author's meaning, prefer specifics to praise, drop inflated significance and vague attribution, remove chatbot leftovers and placeholders, avoid decorative formatting and emoji, and follow that language's punctuation norms. Write in the language the user wrote in, and keep their regional variety (Spain or Latin America, Simplified or Traditional Chinese). Don't translate English stock phrases into made-up vocabulary lists for languages the skill has no list for.
 
 ## Guardrails
 

@@ -15,7 +15,6 @@ MAXW = 860  # widest a sentence may be
 SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONTS = {
     'en': SANS, 'es': SANS,
-    'ar': "'Segoe UI', 'Geeza Pro', 'Noto Naskh Arabic', 'Noto Sans Arabic', Tahoma, sans-serif",
     'zh': "'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif",
 }
 TEXT = {
@@ -27,17 +26,13 @@ TEXT = {
                labels=('Antes', 'Después'),
                before=('', 'Desempeña un papel crucial en el panorama académico', '.'),
                after=('', 'Tiene un peso importante en la vida académica', '.')),
-    'ar': dict(rtl=True, tag='Agent Skill', tagline='يعيد كتابة نصوص الذكاء الاصطناعي لتبدو بقلم إنسان، مع الحفاظ على كل المعلومات.',
-               labels=('قبل', 'بعد'),
-               before=('تلعب الجامعة ', 'دورًا محوريًا في المشهد التعليمي المتطور', '.'),
-               after=('للجامعة ', 'دور مهم في التعليم', '.')),
     'zh': dict(rtl=False, tag='Agent Skill', tagline='把AI生成的文字改写得像人写的一样，保留每一个事实。',
                labels=('改写前', '改写后'),
                before=('它在高等教育发展进程中', '扮演着举足轻重的角色', '。'),
                after=('它在高等教育的发展中', '有重要地位', '。')),
 }
 WIDTHS = {  # natural width at 32px, measured in Chrome
-    'en': (762, 545), 'es': (857, 737), 'ar': (733, 368), 'zh': (704, 512),
+    'en': (762, 545), 'es': (857, 737), 'zh': (704, 512),
 }
 THEMES = {
     'light': dict(bg='#f6f6f2', card='#ffffff', line='#e2e2da', ink='#1d1f24', mute='#5b6070', bad='#c2410c',
@@ -45,7 +40,7 @@ THEMES = {
     'dark': dict(bg='#111318', card='#1d1f24', line='#2c3038', ink='#f3f4ef', mute='#a3a8b4', bad='#fb923c',
                  badbg='#3a2418', good='#86efac', bar='#7ccf9a', mark='#f3f4ef', markink='#1d1f24'),
 }
-LANG_ROW = 'English · العربية · Español · 中文'
+LANG_ROW = 'English · Español · 中文'
 
 
 def svg(lang, theme):
