@@ -104,6 +104,8 @@ npx skills add nudarofficial/humanize
 
 ## يعمل مع
 
+<div dir="ltr">
+
 | الوكيل | التثبيت | الحالة |
 | --- | --- | --- |
 | Claude Code | `/plugin marketplace add nudarofficial/humanize`<br>`/plugin install humanize@humanize` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
@@ -114,6 +116,8 @@ npx skills add nudarofficial/humanize
 | OpenCode | `npx skills add nudarofficial/humanize -a opencode` | <img src="assets/dot-tested.svg" width="10" height="10" alt=""> مُختبَر |
 | Grok Build (اسمه سابقًا Cursor) | `npx skills add nudarofficial/humanize -a cursor` | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> حسب التوثيق |
 | وكلاء آخرون يدعمون Agent Skills | انسخ `skills/humanize` إلى مجلد المهارات لدى الوكيل | <img src="assets/dot-docs.svg" width="10" height="10" alt=""> حسب التوثيق |
+
+</div>
 
 «مُختبَر» تعني أن أداة الوكيل نفسه ثبّتت المهارة أو أدرجتها في قائمة مهاراته يوم 6 ديسمبر 2026 (دون تسجيل دخول، فالاختبار يغطي التحميل لا تشغيل النموذج). «حسب التوثيق» تعني أننا راجعنا التوثيق الرسمي فقط. الإصدارات والأوامر والمصادر في [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) (بالإنجليزية).
 
@@ -137,6 +141,8 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 
 انسخ المجلد كاملًا لا ملف `SKILL.md` وحده، فقوائم الأنماط وأداة الفحص موجودة بجانبه.
 
+<div dir="ltr">
+
 | الوكيل | مهاراتك (لكل المشاريع) | مشروع واحد |
 | --- | --- | --- |
 | Claude Code | `~/.claude/skills` | `.claude/skills` |
@@ -146,11 +152,22 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 | OpenCode | `~/.config/opencode/skills`, `~/.agents/skills` | `.opencode/skills`, `.agents/skills` |
 | Grok Build | `~/.agents/skills`, `~/.cursor/skills` | `.agents/skills`, `.cursor/skills` |
 
+</div>
+
 </details>
 
 ## طريقة الاستخدام
 
-تعمل المهارة تلقائيًا حين يتوافق طلبك معها. لاستدعائها بالاسم اكتب `/humanize` في Claude Code أو GitHub Copilot، أو `$humanize` في Codex. اكتب طلبك بلغة النص نفسه.
+تعمل المهارة تلقائيًا حين يتوافق طلبك معها. لاستدعائها بالاسم في Claude Code أو GitHub Copilot اكتب الأمر الأول، وفي Codex الأمر الثاني. اكتب طلبك بلغة النص نفسه.
+
+<div dir="ltr">
+
+```text
+/humanize
+$humanize
+```
+
+</div>
 
 ```text
 أعد صياغة هذا المنشور بأسلوب طبيعي، واحتفظ بكل الأرقام والأسماء.
