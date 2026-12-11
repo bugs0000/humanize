@@ -1,4 +1,4 @@
-# Records daily repository stats on the `stats` branch and opens an issue at each star milestone.
+# Records daily repository stats on the `stats` branch.
 # Copyright (c) 2026 nudarofficial. MIT License, see LICENSE.
 name: growth-stats
 on:
@@ -11,7 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # push stats.csv to the stats branch
-      issues: write # open an issue at a star milestone
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -38,13 +37,3 @@ jobs:
           cp "$RUNNER_TEMP/stats.csv" stats.csv
           git add stats.csv && git commit -q -m "Stats for $(date -u +%F)"
           git push -f "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats
-      - name: Announce a milestone
-        if: steps.collect.outputs.milestone != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MILESTONE: ${{ steps.collect.outputs.milestone }}
-          STARS: ${{ steps.collect.outputs.stars }}
-        run: |
-          gh issue create --repo "$GITHUB_REPOSITORY" \
-            --title "Milestone: $MILESTONE stars" \
-            --body "Humanize reached $STARS stars. Growth dashboard: https://nudarofficial.github.io/humanize/growth.html"
