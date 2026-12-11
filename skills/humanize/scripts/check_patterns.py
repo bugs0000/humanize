@@ -417,12 +417,16 @@ if __name__ == '__main__':
             stream.reconfigure(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
             pass
-    if len(sys.argv) > 1:
+    # --fix-only: exit 1 only for hits to fix, so review-only hits don't fail a script or CI job.
+    args = sys.argv[1:]
+    fix_only = '--fix-only' in args
+    paths = [a for a in args if a != '--fix-only']
+    if paths:
         try:
-            with open(sys.argv[1], 'rb') as fh:
+            with open(paths[0], 'rb') as fh:
                 raw = fh.read()
         except OSError as err:
-            print('Cannot read ' + sys.argv[1] + ': ' + (err.strerror or str(err)), file=sys.stderr)
+            print('Cannot read ' + paths[0] + ': ' + (err.strerror or str(err)), file=sys.stderr)
             sys.exit(2)
     else:
         raw = sys.stdin.buffer.read() if hasattr(sys.stdin, 'buffer') else sys.stdin.read().encode('utf-8', errors='replace')
@@ -431,10 +435,12 @@ if __name__ == '__main__':
     for n, tag, s in found:
         print('L' + str(n).ljust(4), '[' + tag + ']', s[:100])
     print()
+    judge = sum('(review' in t for _, t, _ in found)
     if found:
-        judge = sum('(review' in t for _, t, _ in found)
         print(str(len(found)) + (' hit' if len(found) == 1 else ' hits') + ': ' + str(len(found) - judge)
               + ' to fix, ' + str(judge) + ' to judge in context.')
     else:
         print('No hits. Reread for inflated significance, vague claims and synonym cycling.')
+    if fix_only:
+        sys.exit(1 if len(found) > judge else 0)
     sys.exit(1 if found else 0)
