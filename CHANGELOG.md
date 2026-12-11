@@ -2,7 +2,6 @@
 
 ## 1.6.0 (6 December 2026)
 
-- Maintenance: GitHub workflows now use actions/checkout 7.0.1 and actions/setup-python 7.1.0.
 - Languages: Arabic support was removed at the maintainer's request. Humanize now supports English, Spanish and Simplified Chinese. Removed: references/patterns-ar.md, the Arabic checker rules, Arabic examples and test cases, README.ar.md, the Arabic project page and banner, and Arabic entries in hreflang, the sitemap, llms.txt, structured data and manifests. The old /ar/ address now sends visitors to the home page and asks search engines not to index it. Text in other languages, Arabic included, still gets the language-independent checks.
 - Functional tests: a test kit runs real rewrite and review tasks in each agent's own CLI and grades the answers (facts kept, no invented numbers, no AI patterns left, code blocks untouched). Results are in docs/COMPATIBILITY.md.
 - New social preview image naming the supported agents and languages.
