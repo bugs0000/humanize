@@ -180,7 +180,11 @@ cp -r humanize/skills/humanize ~/.agents/skills/humanize
 python3 skills/humanize/scripts/check_patterns.py draft.txt
 ```
 
-退出码：0 表示没有问题，1 表示有提示，2 表示文件无法读取，因此也能用在脚本和 CI 里。
+退出码：0 表示没有问题，1 表示有提示，2 表示文件无法读取，因此也能用在脚本和 CI 里。加上 `--fix-only` 后，只有出现“需要改”的问题才返回 1，只有“结合语境判断”的提示不会让构建失败：
+
+```bash
+python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
+```
 
 ## 局限
 
