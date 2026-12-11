@@ -180,7 +180,7 @@ Wikipedia's editors stress that their list is "descriptive, not prescriptive": p
 - Strong only in clusters: AI vocabulary, inflated significance, vague attribution, template openers and wrap-ups. A single "crucial" or "landscape" is marked for review, not for deletion.
 - Not signs at all: perfect grammar, formal register, a single transition word, the Chinese dash, the Spanish raya.
 
-The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" passes.
+The checker reports hits in two groups, "to fix" and "to judge in context", so an ordinary email with "let me know" or "¿quieres que...?" gets review notes, not fixes.
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py draft.txt
@@ -203,7 +203,11 @@ L0    [ai-vocab cluster: crucial, intricate, landscape, tapestry, vibrant]
 
 Each word alone is only marked for review; the cluster of five in one short text is what counts.
 
-Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts and CI.
+Exit codes: 0 no hits, 1 hits, 2 unreadable file, so it also works in scripts and CI. Add `--fix-only` to exit 1 only when there are hits to fix, so review notes alone don't fail a build:
+
+```bash
+python3 skills/humanize/scripts/check_patterns.py --fix-only draft.txt
+```
 
 ## Limits
 
