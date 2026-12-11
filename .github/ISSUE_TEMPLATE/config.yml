@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and examples
+    url: https://github.com/nudarofficial/humanize/discussions
+    about: Ask how to use Humanize or share a before/after example.
+  - name: Security
+    url: https://github.com/nudarofficial/humanize/blob/main/SECURITY.md
+    about: Read the security policy before reporting a vulnerability.
