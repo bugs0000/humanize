@@ -67,6 +67,22 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(clean.returncode, 0)
         self.assertEqual(dirty.returncode, 1)
 
+    def test_cli_fix_only(self):
+        # --fix-only exits 1 only when there are hits to fix; review-only hits exit 0.
+        import subprocess, sys
+        script = str(SKILL / 'scripts' / 'check_patterns.py')
+        def run(text, *flags):
+            return subprocess.run([sys.executable, script, *flags], input=text, capture_output=True, text=True)
+        review_only = 'Thanks, I fixed the typo on page 3. Let me know if the date works.'
+        self.assertTrue(tags(review_only))
+        self.assertEqual(hard(review_only), [])
+        self.assertEqual(run(review_only).returncode, 1)
+        self.assertEqual(run(review_only, '--fix-only').returncode, 0)
+        self.assertEqual(run('This is a pivotal moment.', '--fix-only').returncode, 1)
+        self.assertEqual(run('We met on Thursday.', '--fix-only').returncode, 0)
+        missing = subprocess.run([sys.executable, script, '--fix-only', 'no-such-file.txt'], capture_output=True, text=True)
+        self.assertEqual(missing.returncode, 2)
+
 
 class ModeTests(unittest.TestCase):
     def test_rewrite_and_write_cases(self):
