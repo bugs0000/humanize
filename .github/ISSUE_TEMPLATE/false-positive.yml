@@ -1,0 +1,35 @@
+name: False positive
+description: The checker or the skill flagged normal human writing
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - English
+        - Spanish
+        - Chinese (Simplified)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Text that was flagged
+      description: Paste the shortest sample. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Checker output or agent reply
+      description: "For the checker, paste the output of: python3 skills/humanize/scripts/check_patterns.py sample.txt"
+      render: text
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is normal writing
+    validations:
+      required: true
