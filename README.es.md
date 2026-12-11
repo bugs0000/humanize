@@ -176,13 +176,17 @@ Los editores de Wikipedia insisten en que su lista "describe, no prescribe": cua
 - Fuertes solo cuando se acumulan: vocabulario de IA, importancia inflada, atribuciones vagas, aperturas y cierres de plantilla. Un "crucial" suelto se marca para revisar, no para borrar.
 - No son señales: una gramática perfecta, un registro formal, un conector aislado, la raya en un diálogo.
 
-El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" pasa sin problemas.
+El verificador separa los avisos en "para corregir" y "para juzgar en contexto", así que un correo normal con "¿quieres que...?" o "no dudes en" recibe notas para revisar, no correcciones.
 
 ```bash
 python3 skills/humanize/scripts/check_patterns.py borrador.txt
 ```
 
-Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve también en scripts y en CI.
+Códigos de salida: 0 sin avisos, 1 con avisos, 2 archivo ilegible; sirve también en scripts y en CI. Con `--fix-only` solo devuelve 1 si hay avisos para corregir, así las notas para revisar no hacen fallar un build:
+
+```bash
+python3 skills/humanize/scripts/check_patterns.py --fix-only borrador.txt
+```
 
 ## Límites
 
